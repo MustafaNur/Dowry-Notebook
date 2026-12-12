@@ -24,4 +24,22 @@ public class InviteCodeTests
     {
         Assert.Null(InviteCode.Normalize(input));
     }
+
+    [Fact]
+    public void ToSlots_KisaKod_BuyukHarfVeBosKutular()
+    {
+        Assert.Equal(["4", "R", "N", "B", "", ""], InviteCode.ToSlots(" 4r nb"));
+    }
+
+    [Fact]
+    public void ToSlots_Bos_AltiBosKutu()
+    {
+        Assert.Equal(["", "", "", "", "", ""], InviteCode.ToSlots(null));
+    }
+
+    [Fact]
+    public void ToSlots_UzunKod_AltiyaKesilir()
+    {
+        Assert.Equal(["A", "B", "C", "1", "2", "3"], InviteCode.ToSlots("abc1234"));
+    }
 }

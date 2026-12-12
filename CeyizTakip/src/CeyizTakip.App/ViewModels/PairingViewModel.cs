@@ -1,6 +1,8 @@
+using CeyizTakip.App.Resources.Strings;
 using CeyizTakip.App.Services;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
+using InviteCodeRules = CeyizTakip.Core.Models.InviteCode;
 
 namespace CeyizTakip.App.ViewModels;
 
@@ -10,11 +12,24 @@ public sealed partial class PairingViewModel(
     IAuthService auth,
     INavigationService navigation) : BaseViewModel
 {
+    public int InviteCodeLength => InviteCodeRules.Length;
+
+    /// <summary>"Hoş geldin, Ayşe" (ad bilinmiyorsa yalnızca "Hoş geldin").</summary>
+    public string Greeting => auth.CurrentDisplayName?.Split(' ', StringSplitOptions.RemoveEmptyEntries) is [var first, ..]
+        ? string.Format(Strings.PairingGreetingFormat, first)
+        : Strings.PairingGreeting;
+
     [ObservableProperty]
     public partial string CoupleName { get; set; } = string.Empty;
 
     [ObservableProperty]
     public partial string InviteCode { get; set; } = string.Empty;
+
+    /// <summary>Davet kodunun 6 kutucukta gösterilen karakterleri.</summary>
+    [ObservableProperty]
+    public partial IReadOnlyList<InviteCodeSlot> InviteSlots { get; set; } = ToSlots(string.Empty);
+
+    partial void OnInviteCodeChanged(string value) => InviteSlots = ToSlots(value);
 
     [RelayCommand]
     private Task CreateAsync() => RunAsync(async () =>
@@ -36,4 +51,13 @@ public sealed partial class PairingViewModel(
         await auth.SignOutAsync();
         await navigation.GoToLoginAsync();
     });
+
+    private static IReadOnlyList<InviteCodeSlot> ToSlots(string code) =>
+        InviteCodeRules.ToSlots(code).Select(c => new InviteCodeSlot(c)).ToList();
+}
+
+/// <summary>Davet kodu kutucuklarından biri.</summary>
+public sealed record InviteCodeSlot(string Text)
+{
+    public bool IsFilled => Text.Length > 0;
 }

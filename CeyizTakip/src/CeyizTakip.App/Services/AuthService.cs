@@ -15,6 +15,11 @@ public sealed class AuthService(
     public Guid? CurrentUserId =>
         Guid.TryParse(client.Auth.CurrentUser?.Id, out var id) ? id : null;
 
+    public string? CurrentDisplayName =>
+        client.Auth.CurrentUser?.UserMetadata?.TryGetValue("display_name", out var value) == true
+            ? value?.ToString()?.Trim() is { Length: > 0 } name ? name : null
+            : null;
+
     public async Task InitializeAsync()
     {
         if (_initialized)

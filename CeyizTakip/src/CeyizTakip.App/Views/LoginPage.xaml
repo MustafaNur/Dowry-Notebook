@@ -1,28 +1,165 @@
 <?xml version="1.0" encoding="utf-8" ?>
+<!-- Giriş / Kayıt ekranı (tasarım: docs/tasarim/ekranlar.html, "Giriş / Kayıt") -->
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:toolkit="http://schemas.microsoft.com/dotnet/2022/maui/toolkit"
+             xmlns:controls="clr-namespace:CeyizTakip.App.Controls"
              xmlns:vm="clr-namespace:CeyizTakip.App.ViewModels"
              xmlns:s="clr-namespace:CeyizTakip.App.Resources.Strings"
              x:Class="CeyizTakip.App.Views.LoginPage"
-             x:DataType="vm:LoginViewModel">
+             x:DataType="vm:LoginViewModel"
+             Shell.NavBarIsVisible="False"
+             Title="{x:Static s:Strings.LoginTitle}">
+
     <ScrollView>
-        <VerticalStackLayout Padding="28,64,28,28" Spacing="14" MaximumWidthRequest="480">
-            <Label Text="{x:Static s:Strings.AppName}" Style="{StaticResource Title}" />
-            <Label Text="{Binding Title}" Style="{StaticResource Header}" Margin="0,8,0,8" />
+        <VerticalStackLayout Padding="20,36,20,32" Spacing="0" MaximumWidthRequest="480">
 
-            <Entry Placeholder="{x:Static s:Strings.DisplayName}" Text="{Binding DisplayName}"
-                   IsVisible="{Binding IsRegisterMode}" />
-            <Entry Placeholder="{x:Static s:Strings.Email}" Text="{Binding Email}"
-                   Keyboard="Email" IsSpellCheckEnabled="False" IsTextPredictionEnabled="False" />
-            <Entry Placeholder="{x:Static s:Strings.Password}" Text="{Binding Password}"
-                   IsPassword="True" ReturnCommand="{Binding SubmitCommand}" />
+            <!-- ===== Logo: kalp ve uygulama adı ===== -->
+            <Grid WidthRequest="70" HeightRequest="56" HorizontalOptions="Center">
+                <Path Data="M35 50C20 40 10 31 10 20c0-7 5-12 12-12 5 0 9 3 13 8 4-5 8-8 13-8 7 0 12 5 12 12 0 11-10 20-25 30z"
+                      Stroke="{toolkit:AppThemeResource Primary}" StrokeThickness="2.2"
+                      StrokeLineCap="Round" StrokeLineJoin="Round" />
+                <Path Data="M47 8c3-4 8-5 11-2M23 8c-3-4-8-5-11-2 M55 6a3 3 0 1 0 6 0a3 3 0 1 0 -6 0"
+                      Stroke="{toolkit:AppThemeResource Accent}" StrokeThickness="2.2" StrokeLineCap="Round" />
+            </Grid>
 
-            <Label Text="{Binding ErrorMessage}" IsVisible="{Binding HasError}" Style="{StaticResource ErrorText}" />
-            <Label Text="{Binding InfoMessage}" IsVisible="{Binding HasInfo}" Style="{StaticResource Muted}" />
+            <Label Text="{x:Static s:Strings.AppName}" Style="{StaticResource DisplayTitle}"
+                   FontFamily="SerifSemiBold" FontSize="46" HorizontalOptions="Center" Margin="0,4,0,0" />
+            <Label Text="{x:Static s:Strings.AppTagline}" Style="{StaticResource Muted}"
+                   HorizontalTextAlignment="Center" HorizontalOptions="Center" Margin="0,6,0,0" />
 
-            <Button Text="{Binding SubmitText}" Command="{Binding SubmitCommand}" IsEnabled="{Binding IsNotBusy}" />
-            <ActivityIndicator IsRunning="{Binding IsBusy}" IsVisible="{Binding IsBusy}" />
-            <Button Text="{Binding SwitchText}" Command="{Binding ToggleModeCommand}" Style="{StaticResource LinkButton}" />
+            <!-- ===== Çeyiz sandığı çizimi (yalnızca süs) ===== -->
+            <Grid WidthRequest="250" HeightRequest="170" HorizontalOptions="Center" Margin="0,14,0,8"
+                  AutomationProperties.IsInAccessibleTree="False">
+                <Path Data="M15 150a110 14 0 1 0 220 0a110 14 0 1 0 -220 0"
+                      Fill="{toolkit:AppThemeResource IllustrationShadow}" />
+                <!-- Gövde -->
+                <Path Data="M55 82h140v58a8 8 0 0 1 -8 8H63a8 8 0 0 1 -8 -8z"
+                      Fill="{toolkit:AppThemeResource IllustrationBody}"
+                      Stroke="{toolkit:AppThemeResource Primary}" StrokeThickness="2" />
+                <!-- Açık kapak -->
+                <Path Data="M55 82c0-26 20-40 70-40s70 14 70 40z"
+                      Fill="{toolkit:AppThemeResource IllustrationLid}"
+                      Stroke="{toolkit:AppThemeResource Primary}" StrokeThickness="2">
+                    <Path.RenderTransform>
+                        <RotateTransform Angle="-14" CenterX="55" CenterY="82" />
+                    </Path.RenderTransform>
+                </Path>
+                <!-- İçindeki örtüler -->
+                <Path Data="M82 70h32a4 4 0 0 1 4 4v12a4 4 0 0 1 -4 4h-32a4 4 0 0 1 -4 -4v-12a4 4 0 0 1 4 -4z"
+                      Fill="{toolkit:AppThemeResource IllustrationPaper}"
+                      Stroke="{toolkit:AppThemeResource Accent}" StrokeThickness="1.5" />
+                <Path Data="M122 64h36a4 4 0 0 1 4 4v18a4 4 0 0 1 -4 4h-36a4 4 0 0 1 -4 -4v-18a4 4 0 0 1 4 -4z"
+                      Fill="{toolkit:AppThemeResource IllustrationPaper}"
+                      Stroke="{toolkit:AppThemeResource Accent}" StrokeThickness="1.5" />
+                <!-- Kenar çizgisi ve kilit -->
+                <Path Data="M55 100h140" Stroke="{toolkit:AppThemeResource Primary}" StrokeThickness="2" />
+                <Path Data="M120 96h10a3 3 0 0 1 3 3v10a3 3 0 0 1 -3 3h-10a3 3 0 0 1 -3 -3v-10a3 3 0 0 1 3 -3z"
+                      Fill="{toolkit:AppThemeResource Accent}" />
+                <!-- Fiyonk -->
+                <Path Data="M125 60c-10-14-26-12-22-2 3 7 15 5 22 2zm0 0c10-14 26-12 22-2-3 7-15 5-22 2z"
+                      Fill="{toolkit:AppThemeResource PrimaryTint}"
+                      Stroke="{toolkit:AppThemeResource Primary}" StrokeThickness="1.6" />
+                <!-- Alyanslar ve yaprak -->
+                <Path Data="M189 142a9 9 0 1 0 18 0a9 9 0 1 0 -18 0 M201 143a9 9 0 1 0 18 0a9 9 0 1 0 -18 0"
+                      Stroke="{toolkit:AppThemeResource Accent}" StrokeThickness="2.4" />
+                <Path Data="M30 140c-2-20 6-34 16-40M30 140c6-16 14-22 22-24"
+                      Stroke="{toolkit:AppThemeResource Sage}" StrokeThickness="2" StrokeLineCap="Round" />
+            </Grid>
+
+            <!-- ===== Giriş yap / Kayıt ol sekmesi ===== -->
+            <Border Style="{StaticResource SegmentContainer}" Margin="0,0,0,14">
+                <Grid ColumnDefinitions="*,*" ColumnSpacing="4">
+                    <Button Text="{x:Static s:Strings.LoginButton}" Command="{Binding ShowLoginCommand}"
+                            Style="{StaticResource SegmentButton}">
+                        <Button.Triggers>
+                            <DataTrigger TargetType="Button" Binding="{Binding IsLoginMode}" Value="True">
+                                <Setter Property="BackgroundColor" Value="{toolkit:AppThemeResource Surface}" />
+                                <Setter Property="TextColor" Value="{toolkit:AppThemeResource TextPrimary}" />
+                                <Setter Property="FontFamily" Value="SansSemiBold" />
+                            </DataTrigger>
+                        </Button.Triggers>
+                    </Button>
+                    <Button Grid.Column="1" Text="{x:Static s:Strings.RegisterButton}"
+                            Command="{Binding ShowRegisterCommand}" Style="{StaticResource SegmentButton}">
+                        <Button.Triggers>
+                            <DataTrigger TargetType="Button" Binding="{Binding IsRegisterMode}" Value="True">
+                                <Setter Property="BackgroundColor" Value="{toolkit:AppThemeResource Surface}" />
+                                <Setter Property="TextColor" Value="{toolkit:AppThemeResource TextPrimary}" />
+                                <Setter Property="FontFamily" Value="SansSemiBold" />
+                            </DataTrigger>
+                        </Button.Triggers>
+                    </Button>
+                </Grid>
+            </Border>
+
+            <VerticalStackLayout Spacing="12">
+                <!-- Ad (yalnızca kayıtta) -->
+                <Border Style="{StaticResource FieldBorder}" IsVisible="{Binding IsRegisterMode}">
+                    <Grid ColumnDefinitions="Auto,*" ColumnSpacing="10">
+                        <Path Data="{StaticResource IconUser}" Style="{StaticResource FieldIcon}" />
+                        <controls:PlainEntry Grid.Column="1" Text="{Binding DisplayName}"
+                                             Placeholder="{x:Static s:Strings.DisplayName}"
+                                             MaxLength="60" Keyboard="Text" />
+                    </Grid>
+                </Border>
+
+                <Border Style="{StaticResource FieldBorder}">
+                    <Grid ColumnDefinitions="Auto,*" ColumnSpacing="10">
+                        <Path Data="{StaticResource IconMail}" Style="{StaticResource FieldIcon}" />
+                        <controls:PlainEntry Grid.Column="1" Text="{Binding Email}"
+                                             Placeholder="{x:Static s:Strings.Email}"
+                                             Keyboard="Email" IsSpellCheckEnabled="False"
+                                             IsTextPredictionEnabled="False" />
+                    </Grid>
+                </Border>
+
+                <Border Style="{StaticResource FieldBorder}">
+                    <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="10">
+                        <Path Data="{StaticResource IconLock}" Style="{StaticResource FieldIcon}" />
+                        <controls:PlainEntry Grid.Column="1" Text="{Binding Password}"
+                                             Placeholder="{x:Static s:Strings.Password}"
+                                             IsPassword="{Binding IsPasswordHidden}"
+                                             ReturnCommand="{Binding SubmitCommand}" />
+                        <!-- Şifreyi göster / gizle -->
+                        <Grid Grid.Column="2" WidthRequest="40" HeightRequest="36" VerticalOptions="Center"
+                              SemanticProperties.Description="{Binding PasswordToggleText}">
+                            <Grid.GestureRecognizers>
+                                <TapGestureRecognizer Command="{Binding TogglePasswordVisibilityCommand}" />
+                            </Grid.GestureRecognizers>
+                            <Path Data="{StaticResource IconEye}" Style="{StaticResource Icon}"
+                                  IsVisible="{Binding IsPasswordHidden}" />
+                            <Path Data="{StaticResource IconEyeOff}" Style="{StaticResource Icon}"
+                                  IsVisible="{Binding IsPasswordVisible}" />
+                        </Grid>
+                    </Grid>
+                </Border>
+
+                <Label Text="{Binding ErrorMessage}" IsVisible="{Binding HasError}" Style="{StaticResource ErrorText}" />
+
+                <Border Style="{StaticResource SuccessNote}" IsVisible="{Binding HasInfo}">
+                    <Label Text="{Binding InfoMessage}" FontSize="14"
+                           TextColor="{toolkit:AppThemeResource Success}" />
+                </Border>
+
+                <Button Text="{Binding SubmitText}" Command="{Binding SubmitCommand}"
+                        IsEnabled="{Binding IsNotBusy}" Margin="0,4,0,0" />
+                <ActivityIndicator IsRunning="{Binding IsBusy}" IsVisible="{Binding IsBusy}" />
+
+                <!-- "Hesabın yok mu? Kayıt ol" -->
+                <Label HorizontalOptions="Center" Padding="8,6" Style="{StaticResource Muted}">
+                    <Label.FormattedText>
+                        <FormattedString>
+                            <Span Text="{Binding SwitchPrefix}" />
+                            <Span Text="{Binding SwitchLink}" FontFamily="SansBold"
+                                  TextColor="{toolkit:AppThemeResource Primary}" />
+                        </FormattedString>
+                    </Label.FormattedText>
+                    <Label.GestureRecognizers>
+                        <TapGestureRecognizer Command="{Binding ToggleModeCommand}" />
+                    </Label.GestureRecognizers>
+                </Label>
+            </VerticalStackLayout>
         </VerticalStackLayout>
     </ScrollView>
 </ContentPage>

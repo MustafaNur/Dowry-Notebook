@@ -8,6 +8,9 @@ public interface IAuthService
     bool IsSignedIn { get; }
     Guid? CurrentUserId { get; }
 
+    /// <summary>Kayıtta girilen ad (oturum bilgisinden); yoksa null.</summary>
+    string? CurrentDisplayName { get; }
+
     Task SignInAsync(string email, string password);
 
     /// <summary>Kayıt olur. E-posta onayı gerekiyorsa false döner (oturum açılmaz).</summary>

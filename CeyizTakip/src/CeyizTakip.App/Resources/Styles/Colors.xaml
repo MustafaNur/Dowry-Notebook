@@ -38,6 +38,13 @@
          tema değişince sabit "Transparent" değeri ezilebiliyor. -->
     <toolkit:AppThemeColor x:Key="Clear" Light="Transparent" Dark="Transparent" />
 
+    <!-- Giriş ekranındaki çeyiz sandığı çizimi -->
+    <toolkit:AppThemeColor x:Key="IllustrationBody" Light="#E7BFB8" Dark="#5A3A3F" />
+    <toolkit:AppThemeColor x:Key="IllustrationLid" Light="#EDCAC3" Dark="#6A4449" />
+    <toolkit:AppThemeColor x:Key="IllustrationPaper" Light="#FFF8F5" Dark="#3A2C30" />
+    <toolkit:AppThemeColor x:Key="IllustrationShadow" Light="#F1E1DC" Dark="#251B1E" />
+    <toolkit:AppThemeColor x:Key="Sage" Light="#9BAF8E" Dark="#8FA383" />
+
     <!-- Durum renkleri -->
     <toolkit:AppThemeColor x:Key="Success" Light="#4C7A45" Dark="#9CCB92" />
     <toolkit:AppThemeColor x:Key="SuccessTint" Light="#E4EFDF" Dark="#1F3320" />

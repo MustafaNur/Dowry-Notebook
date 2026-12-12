@@ -26,8 +26,11 @@ public static class Strings
     public const string DisplayName = "Adınız";
     public const string LoginButton = "Giriş yap";
     public const string RegisterButton = "Kayıt ol";
-    public const string SwitchToRegister = "Hesabın yok mu? Kayıt ol";
-    public const string SwitchToLogin = "Zaten hesabın var mı? Giriş yap";
+    public const string AppTagline = "Evlilik yolculuğunda her detay\nelinin altında";
+    public const string SwitchToRegisterPrefix = "Hesabın yok mu? ";
+    public const string SwitchToLoginPrefix = "Zaten hesabın var mı? ";
+    public const string ShowPassword = "Şifreyi göster";
+    public const string HidePassword = "Şifreyi gizle";
     public const string FillAllFields = "Lütfen tüm alanları doldurun.";
     public const string PasswordTooShort = "Şifre en az 6 karakter olmalı.";
     public const string CheckEmailToConfirm = "Kayıt tamam. E-postanıza gelen bağlantıyla hesabınızı onaylayıp giriş yapın.";
@@ -38,28 +41,33 @@ public static class Strings
     public const string TooManyRequests = "Çok fazla deneme yapıldı. Birkaç dakika bekleyip tekrar deneyin.";
 
     // Eşleşme
-    public const string PairingTitle = "Çeyizinizi bağlayın";
-    public const string PairingIntro = "Eşinizle aynı listeyi görmek için biriniz yeni çeyiz oluşturur, diğeri davet koduyla katılır.";
+    public const string PairingGreeting = "Hoş geldin";
+    public const string PairingGreetingFormat = "Hoş geldin, {0}";
+    public const string PairingTitle = "Çeyizinizi birlikte hazırlayın";
+    public const string PairingIntro = "Bir kişi çeyizi oluşturur, diğeri davet koduyla katılır. Listeyi ikiniz de anında görürsünüz.";
     public const string CreateCoupleHeader = "Yeni çeyiz oluştur";
-    public const string CoupleName = "Çeyiz adı (ör. Ayşe & Mehmet)";
+    public const string CreateCoupleHint = "Davet kodu otomatik üretilir";
+    public const string CoupleName = "Çeyizin adı (ör. Ayşe & Can)";
     public const string CreateCoupleButton = "Oluştur";
+    public const string PairingOr = "ya da";
     public const string JoinCoupleHeader = "Davet koduyla katıl";
-    public const string InviteCode = "6 haneli davet kodu";
+    public const string JoinCoupleHint = "Eşinin paylaştığı 6 haneli kod";
     public const string JoinCoupleButton = "Katıl";
     public const string InviteCodeInvalidFormat = "Davet kodu 6 harf/rakamdan oluşmalı.";
 
     // Kurulum
-    public const string SetupTitle = "Çeyizinizi hazırlayalım";
-    public const string SetupIntro = "Düğün tarihinizi ve bütçenizi girin, hazır listeden almak istediklerinizi seçin. Hepsini daha sonra değiştirebilirsiniz.";
+    public const string SetupTitle = "Çeyizinizi kuralım";
+    public const string SetupIntro = "Tarih ve bütçe, aylık hedefinizi belirler.";
     public const string WeddingDate = "Düğün tarihi";
-    public const string TotalBudget = "Toplam bütçe (₺)";
+    public const string TotalBudget = "Toplam bütçe";
     public const string TotalBudgetPlaceholder = "ör. 250.000";
-    public const string TemplateHeader = "Hazır çeyiz listesi";
-    public const string TemplateHint = "İşaretli ürünler alınacaklar listenize eklenir.";
-    public const string SelectAll = "Tümünü seç";
-    public const string SelectNone = "Hiçbirini seçme";
-    public const string SelectedCountFormat = "{0} ürün seçildi";
-    public const string FinishSetup = "Kaydet ve başla";
+    public const string TemplateHeader = "Hazır listeden seç";
+    public const string TemplateHint = "Seçtikleriniz alınacaklar listenize eklenir; hepsini sonra değiştirebilirsiniz.";
+    public const string SelectAll = "Bu kategoride tümü";
+    public const string SelectNone = "Hiçbiri";
+    public const string SelectedCountFormat = "{0} ürün seçili";
+    public const string CategoryChipFormat = "{0} {1}";
+    public const string FinishSetup = "Kurulumu tamamla";
     public const string BudgetInvalid = "Bütçeyi rakamla yazın (ör. 250.000 veya 1.250,50).";
     public const string WeddingDateRequired = "Lütfen düğün tarihini seçin.";
     public const string WeddingDateInPast = "Düğün tarihi bugünden önce olamaz.";

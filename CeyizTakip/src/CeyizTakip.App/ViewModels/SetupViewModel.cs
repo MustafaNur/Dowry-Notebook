@@ -10,7 +10,7 @@ using CommunityToolkit.Mvvm.Input;
 namespace CeyizTakip.App.ViewModels;
 
 /// <summary>
-/// Kurulum: düğün tarihi, toplam bütçe ve hazır listeden ürün seçimi.
+/// Kurulum: düğün tarihi, toplam bütçe ve hazır listeden ürün seçimi (kategori çipleriyle).
 /// Kaydedilince çeyiz "kurulmuş" sayılır (wedding_date dolu) ve ana sayfaya geçilir.
 /// </summary>
 public sealed partial class SetupViewModel : BaseViewModel
@@ -27,20 +27,23 @@ public sealed partial class SetupViewModel : BaseViewModel
         _navigation = navigation;
 
         // Varsayılan seçim: düşük öncelikliler hariç hepsi işaretli.
-        Groups = TemplateCatalog.Default
-            .Select(category => new TemplateGroup(category, category.Items.Select(item =>
+        Categories = TemplateCatalog.Default
+            .Select(category => new TemplateCategoryChoice(category, category.Items.Select(item =>
                 new TemplateChoice(category, item) { IsSelected = item.Priority != ItemPriority.Low })))
             .ToList();
 
-        foreach (var choice in AllChoices)
-            choice.PropertyChanged += OnChoiceChanged;
+        foreach (var category in Categories)
+            category.PropertyChanged += OnCategoryChanged;
 
-        SelectedCount = AllChoices.Count(c => c.IsSelected);
+        SelectedCount = Categories.Sum(c => c.SelectedCount);
+        SelectCategory(Categories.FirstOrDefault());
     }
 
-    public IReadOnlyList<TemplateGroup> Groups { get; }
+    public IReadOnlyList<TemplateCategoryChoice> Categories { get; }
 
-    private IEnumerable<TemplateChoice> AllChoices => Groups.SelectMany(g => g);
+    /// <summary>Seçili kategorinin ürünleri (listede gösterilenler).</summary>
+    [ObservableProperty]
+    public partial IReadOnlyList<TemplateChoice> VisibleChoices { get; set; } = [];
 
     public DateTime MinimumWeddingDate => DateTime.Today;
 
@@ -71,10 +74,23 @@ public sealed partial class SetupViewModel : BaseViewModel
     });
 
     [RelayCommand]
-    private void SelectAll() => SetAll(true);
+    private void SelectCategory(TemplateCategoryChoice? category)
+    {
+        if (category is null)
+            return;
 
+        foreach (var c in Categories)
+            c.IsCurrent = ReferenceEquals(c, category);
+        VisibleChoices = category.Choices;
+    }
+
+    /// <summary>Gösterilen kategorideki ürünlerin hepsini seçer.</summary>
     [RelayCommand]
-    private void SelectNone() => SetAll(false);
+    private void SelectAll() => SetVisible(true);
+
+    /// <summary>Gösterilen kategorideki ürünlerin seçimini kaldırır.</summary>
+    [RelayCommand]
+    private void SelectNone() => SetVisible(false);
 
     [RelayCommand]
     private Task SaveAsync() => RunAsync(async () =>
@@ -89,22 +105,25 @@ public sealed partial class SetupViewModel : BaseViewModel
         var coupleId = _coupleId ?? throw new AppException(Strings.CoupleNotFound);
         var userId = _auth.CurrentUserId ?? throw new AppException(Strings.CoupleNotFound);
 
-        var selected = AllChoices.Where(c => c.IsSelected).Select(c => (c.Category, c.Item));
+        var selected = Categories
+            .SelectMany(c => c.Choices)
+            .Where(c => c.IsSelected)
+            .Select(c => (c.Category, c.Item));
         var (categories, items) = TemplateCatalog.CreateForCouple(coupleId, userId, selected, DateTimeOffset.UtcNow);
 
         await _couples.CompleteSetupAsync(coupleId, DateOnly.FromDateTime(date), budget, categories, items);
         await _navigation.GoToMainAsync();
     });
 
-    private void SetAll(bool value)
+    private void SetVisible(bool value)
     {
-        foreach (var choice in AllChoices)
+        foreach (var choice in VisibleChoices)
             choice.IsSelected = value;
     }
 
-    private void OnChoiceChanged(object? sender, PropertyChangedEventArgs e)
+    private void OnCategoryChanged(object? sender, PropertyChangedEventArgs e)
     {
-        if (e.PropertyName == nameof(TemplateChoice.IsSelected))
-            SelectedCount = AllChoices.Count(c => c.IsSelected);
+        if (e.PropertyName == nameof(TemplateCategoryChoice.SelectedCount))
+            SelectedCount = Categories.Sum(c => c.SelectedCount);
     }
 }

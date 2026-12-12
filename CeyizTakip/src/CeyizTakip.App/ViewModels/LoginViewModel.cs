@@ -5,12 +5,13 @@ using CommunityToolkit.Mvvm.Input;
 
 namespace CeyizTakip.App.ViewModels;
 
+/// <summary>Giriş / kayıt: üstteki sekmeyle iki mod arasında geçilir.</summary>
 public sealed partial class LoginViewModel(IAuthService auth, INavigationService navigation) : BaseViewModel
 {
     public const int MinPasswordLength = 6;
 
     [ObservableProperty]
-    [NotifyPropertyChangedFor(nameof(Title), nameof(SubmitText), nameof(SwitchText))]
+    [NotifyPropertyChangedFor(nameof(IsLoginMode), nameof(SubmitText), nameof(SwitchPrefix), nameof(SwitchLink))]
     public partial bool IsRegisterMode { get; set; }
 
     [ObservableProperty]
@@ -23,22 +24,33 @@ public sealed partial class LoginViewModel(IAuthService auth, INavigationService
     public partial string DisplayName { get; set; } = string.Empty;
 
     [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(IsPasswordHidden), nameof(PasswordToggleText))]
+    public partial bool IsPasswordVisible { get; set; }
+
+    [ObservableProperty]
     [NotifyPropertyChangedFor(nameof(HasInfo))]
     public partial string? InfoMessage { get; set; }
 
     public bool HasInfo => !string.IsNullOrEmpty(InfoMessage);
+    public bool IsLoginMode => !IsRegisterMode;
+    public bool IsPasswordHidden => !IsPasswordVisible;
+    public string PasswordToggleText => IsPasswordVisible ? Strings.HidePassword : Strings.ShowPassword;
 
-    public string Title => IsRegisterMode ? Strings.RegisterTitle : Strings.LoginTitle;
     public string SubmitText => IsRegisterMode ? Strings.RegisterButton : Strings.LoginButton;
-    public string SwitchText => IsRegisterMode ? Strings.SwitchToLogin : Strings.SwitchToRegister;
+    public string SwitchPrefix => IsRegisterMode ? Strings.SwitchToLoginPrefix : Strings.SwitchToRegisterPrefix;
+    public string SwitchLink => IsRegisterMode ? Strings.LoginButton : Strings.RegisterButton;
 
     [RelayCommand]
-    private void ToggleMode()
-    {
-        IsRegisterMode = !IsRegisterMode;
-        ErrorMessage = null;
-        InfoMessage = null;
-    }
+    private void ShowLogin() => SetMode(register: false);
+
+    [RelayCommand]
+    private void ShowRegister() => SetMode(register: true);
+
+    [RelayCommand]
+    private void ToggleMode() => SetMode(!IsRegisterMode);
+
+    [RelayCommand]
+    private void TogglePasswordVisibility() => IsPasswordVisible = !IsPasswordVisible;
 
     [RelayCommand]
     private Task SubmitAsync() => RunAsync(async () =>
@@ -71,4 +83,14 @@ public sealed partial class LoginViewModel(IAuthService auth, INavigationService
         Password = string.Empty;
         await navigation.GoToStartAsync();
     });
+
+    private void SetMode(bool register)
+    {
+        if (IsBusy || IsRegisterMode == register)
+            return;
+
+        IsRegisterMode = register;
+        ErrorMessage = null;
+        InfoMessage = null;
+    }
 }

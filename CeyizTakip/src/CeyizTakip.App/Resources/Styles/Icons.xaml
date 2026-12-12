@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!--
+    Çizgi simgeler (24×24 çizim alanı). Yollar Tabler Icons'tan alınmıştır (MIT lisansı, tabler.io/icons),
+    tasarım çizimleri de bu simgeleri kullanır.
+    Kullanım: <Path Data="{StaticResource IconMail}" Style="{StaticResource FieldIcon}" />
+-->
+<ResourceDictionary xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+                    xmlns:toolkit="http://schemas.microsoft.com/dotnet/2022/maui/toolkit">
+
+    <x:String x:Key="IconMail">M3 7a2 2 0 0 1 2 -2h14a2 2 0 0 1 2 2v10a2 2 0 0 1 -2 2h-14a2 2 0 0 1 -2 -2v-10z M3 7l9 6l9 -6</x:String>
+    <x:String x:Key="IconLock">M5 13a2 2 0 0 1 2 -2h10a2 2 0 0 1 2 2v6a2 2 0 0 1 -2 2h-10a2 2 0 0 1 -2 -2v-6z M11 16a1 1 0 1 0 2 0a1 1 0 0 0 -2 0 M8 11v-4a4 4 0 1 1 8 0v4</x:String>
+    <x:String x:Key="IconEye">M10 12a2 2 0 1 0 4 0a2 2 0 0 0 -4 0 M21 12c-2.4 4 -5.4 6 -9 6c-3.6 0 -6.6 -2 -9 -6c2.4 -4 5.4 -6 9 -6c3.6 0 6.6 2 9 6</x:String>
+    <x:String x:Key="IconEyeOff">M10.585 10.587a2 2 0 0 0 2.829 2.828 M16.681 16.673a8.717 8.717 0 0 1 -4.681 1.327c-3.6 0 -6.6 -2 -9 -6c1.272 -2.12 2.712 -3.678 4.32 -4.674m2.86 -1.146a9.055 9.055 0 0 1 1.82 -.18c3.6 0 6.6 2 9 6c-.666 1.11 -1.379 2.067 -2.138 2.87 M3 3l18 18</x:String>
+    <x:String x:Key="IconUser">M8 7a4 4 0 1 0 8 0a4 4 0 0 0 -8 0 M6 21v-2a4 4 0 0 1 4 -4h4a4 4 0 0 1 4 4v2</x:String>
+    <x:String x:Key="IconUsers">M5 7a4 4 0 1 0 8 0a4 4 0 1 0 -8 0 M3 21v-2a4 4 0 0 1 4 -4h4a4 4 0 0 1 4 4v2 M16 3.13a4 4 0 0 1 0 7.75 M21 21v-2a4 4 0 0 0 -3 -3.85</x:String>
+    <x:String x:Key="IconPencil">M4 20h4l10.5 -10.5a2.828 2.828 0 1 0 -4 -4l-10.5 10.5v4 M13.5 6.5l4 4</x:String>
+    <x:String x:Key="IconHeartPlus">M12 20l-7.5 -7.428a5 5 0 1 1 7.5 -6.566a5 5 0 1 1 7.96 6.053 M16 19h6 M19 16v6</x:String>
+    <x:String x:Key="IconCalendar">M4 7a2 2 0 0 1 2 -2h12a2 2 0 0 1 2 2v12a2 2 0 0 1 -2 2h-12a2 2 0 0 1 -2 -2v-12z M16 3v4 M8 3v4 M4 11h16</x:String>
+    <x:String x:Key="IconCheck">M5 12l5 5l10 -10</x:String>
+
+    <!-- Simge çizgisi: çizim alanına sığdırılır, kalınlık ekranda sabit kalır -->
+    <Style x:Key="Icon" TargetType="Path">
+        <Setter Property="Stroke" Value="{toolkit:AppThemeResource TextSecondary}" />
+        <Setter Property="StrokeThickness" Value="1.8" />
+        <Setter Property="StrokeLineCap" Value="Round" />
+        <Setter Property="StrokeLineJoin" Value="Round" />
+        <Setter Property="Aspect" Value="Uniform" />
+        <Setter Property="WidthRequest" Value="20" />
+        <Setter Property="HeightRequest" Value="20" />
+        <Setter Property="VerticalOptions" Value="Center" />
+        <Setter Property="HorizontalOptions" Value="Center" />
+    </Style>
+
+    <!-- FieldBorder içindeki alanın solundaki simge -->
+    <Style x:Key="FieldIcon" TargetType="Path" BasedOn="{StaticResource Icon}">
+        <Setter Property="Margin" Value="2,0,0,0" />
+    </Style>
+
+    <!-- IconTile içindeki büyük simge -->
+    <Style x:Key="TileIcon" TargetType="Path" BasedOn="{StaticResource Icon}">
+        <Setter Property="Stroke" Value="{toolkit:AppThemeResource Primary}" />
+        <Setter Property="WidthRequest" Value="22" />
+        <Setter Property="HeightRequest" Value="22" />
+    </Style>
+</ResourceDictionary>

@@ -17,4 +17,22 @@ public static class InviteCode
         var code = new string(input.Where(c => !char.IsWhiteSpace(c)).ToArray()).ToUpperInvariant();
         return code.Length == Length && code.All(char.IsAsciiLetterOrDigit) ? code : null;
     }
+
+    /// <summary>
+    /// Ekrandaki 6 kutucuk için yazılan kodun karakterleri: boşluklar atılır, büyük harfe çevrilir,
+    /// eksik kutular boş metin olur, fazlası kesilir.
+    /// </summary>
+    public static IReadOnlyList<string> ToSlots(string? input)
+    {
+        var chars = (input ?? string.Empty)
+            .Where(c => !char.IsWhiteSpace(c))
+            .Select(c => char.ToUpperInvariant(c).ToString())
+            .Take(Length)
+            .ToList();
+
+        while (chars.Count < Length)
+            chars.Add(string.Empty);
+
+        return chars;
+    }
 }

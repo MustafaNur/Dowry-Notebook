@@ -1,4 +1,5 @@
 using System.Globalization;
+using CeyizTakip.App.Controls;
 using CeyizTakip.App.Data.Local;
 using CeyizTakip.App.Services;
 using CeyizTakip.App.ViewModels;
@@ -36,6 +37,8 @@ public static class MauiProgram
                 fonts.AddFont("DMSans-SemiBold.ttf", "SansSemiBold");
                 fonts.AddFont("DMSans-Bold.ttf", "SansBold");
             });
+
+        PlainFields.Configure();
 
 #if DEBUG
         builder.Logging.AddDebug();
