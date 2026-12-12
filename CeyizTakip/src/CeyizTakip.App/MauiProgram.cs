@@ -1,3 +1,4 @@
+using System.Globalization;
 using CeyizTakip.App.Data.Local;
 using CeyizTakip.App.Services;
 using CeyizTakip.App.ViewModels;
@@ -11,6 +12,14 @@ public static class MauiProgram
 {
     public static MauiApp CreateMauiApp()
     {
+        // Uygulama telefonun dilinden bağımsız olarak Türkçe biçim kullanır
+        // (ay adları, ₺1.250,00 gibi para ve tarih gösterimi).
+        var turkish = CultureInfo.GetCultureInfo("tr-TR");
+        CultureInfo.DefaultThreadCurrentCulture = turkish;
+        CultureInfo.DefaultThreadCurrentUICulture = turkish;
+        CultureInfo.CurrentCulture = turkish;
+        CultureInfo.CurrentUICulture = turkish;
+
         var builder = MauiApp.CreateBuilder();
         builder
             .UseMauiApp<App>()
