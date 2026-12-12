@@ -154,6 +154,10 @@ dotnet test tests/CeyizTakip.Core.Tests
 
 - MAUI işlerinde `.claude/skills/` altındaki resmî `dotnet/skills` skill'leri uygulanır: `maui-theming` (açık/koyu tema), `maui-data-binding`, `maui-collectionview`, `maui-shell-navigation`, `maui-dependency-injection`, `maui-app-lifecycle`, `maui-safe-area`, `dotnet-maui-doctor` (ortam sorunları; kurulum komutlarını kullanıcıya sormadan çalıştırma).
 - Kaynak ve lisans: `.claude/skills/KAYNAK.md`.
+- Projeye özel skill'ler (bu depoda yazıldı):
+  - `yeni-migration`: Supabase şema/RLS/RPC değişikliği kontrol listesi ve `apply_migration` adımları.
+  - `android-calistir`: Ceyiz_Defteri emülatöründe derle, kur, aç, log ve ekran görüntüsü; iki cihazlı test.
+  - `yeni-ekran`: View + ViewModel + DI + Shell rotası + `Strings.cs` + tasarıma uyum kalıbı.
 
 ## 11.1 Supabase kuralları
 

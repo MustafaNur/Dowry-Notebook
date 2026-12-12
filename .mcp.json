@@ -1,0 +1,16 @@
+{
+  "mcpServers": {
+    "microsoft-learn": {
+      "type": "http",
+      "url": "https://learn.microsoft.com/api/mcp"
+    },
+    "mobile-mcp": {
+      "command": "npx",
+      "args": ["-y", "@mobilenext/mobile-mcp@1.0.21"],
+      "env": {
+        "MOBILEMCP_DISABLE_TELEMETRY": "1",
+        "DO_NOT_TRACK": "1"
+      }
+    }
+  }
+}
