@@ -27,15 +27,18 @@ public static class MauiProgram
             .UseMauiCommunityToolkit()
             .ConfigureFonts(fonts =>
             {
-                // Başlıklar: Cormorant Garamond (serif). Gövde: DM Sans.
+                // "Contemporary Heirloom" tasarım dili.
+                // Başlıklar: Crimson Pro (serif). Gövde: Lato. Tutarlar ve sayılar: Spline Sans Mono.
                 // Her kalınlık ayrı adla kayıtlı; stillerde FontAttributes="Bold" yerine bu adlar kullanılır.
-                fonts.AddFont("CormorantGaramond-Medium.ttf", "SerifMedium");
-                fonts.AddFont("CormorantGaramond-SemiBold.ttf", "SerifSemiBold");
-                fonts.AddFont("CormorantGaramond-Bold.ttf", "SerifBold");
-                fonts.AddFont("DMSans-Regular.ttf", "Sans");
-                fonts.AddFont("DMSans-Medium.ttf", "SansMedium");
-                fonts.AddFont("DMSans-SemiBold.ttf", "SansSemiBold");
-                fonts.AddFont("DMSans-Bold.ttf", "SansBold");
+                // Lato'nun orta / yarı kalın kesimi yok: SansMedium normal, SansSemiBold kalın kesime gider.
+                fonts.AddFont("CrimsonPro-Medium.ttf", "SerifMedium");
+                fonts.AddFont("CrimsonPro-SemiBold.ttf", "SerifSemiBold");
+                fonts.AddFont("CrimsonPro-Bold.ttf", "SerifBold");
+                fonts.AddFont("Lato-Regular.ttf", "Sans");
+                fonts.AddFont("Lato-Regular.ttf", "SansMedium");
+                fonts.AddFont("Lato-Bold.ttf", "SansSemiBold");
+                fonts.AddFont("Lato-Bold.ttf", "SansBold");
+                fonts.AddFont("SplineSansMono-Medium.ttf", "Mono");
             });
 
         PlainFields.Configure();

@@ -1,53 +1,61 @@
 <?xml version="1.0" encoding="UTF-8" ?>
 <!--
     Uygulamanın tüm renkleri burada, tek yerde.
+    Palet: "Contemporary Heirloom" (Dowry-Notebook-Design/contemporary_heirloom_design_system.md).
+      Fildişi #F5F0E8 zemin · Mürdüm #44313F ana renk · Adaçayı #A0A994 ilerleme / alındı
+      Yulaf #D9CBB9 çizgi ve gömülü alanlar · Kiremit #B77F68 seyrek vurgu · Mürekkep #292725 metin
+    Kural: Fildişi ve mürekkep ağırlığı taşır; mürdüm ana odak; adaçayı ve kiremit az kullanılır.
+    Tasarımda yalnızca açık tema var; koyu tema tonları aynı paletten türetildi.
     Her renk açık (Light) ve koyu (Dark) tonuyla tanımlıdır; telefon koyu moddaysa koyu ton kullanılır.
     Sayfalarda sabit renk yazılmaz: {toolkit:AppThemeResource AnahtarAdı} ya da hazır stiller kullanılır.
-    Renk paletini değiştirmek için yalnızca bu dosyayı düzenlemek yeterlidir.
 -->
 <ResourceDictionary xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
                     xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
                     xmlns:toolkit="http://schemas.microsoft.com/dotnet/2022/maui/toolkit">
 
-    <!-- Ana renk: gül kurusu -->
-    <toolkit:AppThemeColor x:Key="Primary" Light="#A85862" Dark="#D48A93" />
+    <!-- Ana renk: koyu mürdüm (düğmeler, seçili sekme, başlıklar) -->
+    <toolkit:AppThemeColor x:Key="Primary" Light="#44313F" Dark="#D9B8CF" />
     <!-- Ana rengin üstündeki yazı (düğme yazısı) -->
-    <toolkit:AppThemeColor x:Key="OnPrimary" Light="#FFFBF9" Dark="#2A1A1D" />
-    <!-- Başlıklar ve vurgulu metin: şarap -->
-    <toolkit:AppThemeColor x:Key="PrimaryDark" Light="#7F3E48" Dark="#F0B9C0" />
+    <toolkit:AppThemeColor x:Key="OnPrimary" Light="#F5F0E8" Dark="#2E1F2A" />
+    <!-- Başlıklar ve vurgulu metin -->
+    <toolkit:AppThemeColor x:Key="PrimaryDark" Light="#44313F" Dark="#EBD3E3" />
     <!-- Ana rengin açık zemini (simge kutuları, "Öncelikli" rozeti) -->
-    <toolkit:AppThemeColor x:Key="PrimaryTint" Light="#F4E3E1" Dark="#3E262A" />
+    <toolkit:AppThemeColor x:Key="PrimaryTint" Light="#EFE0CE" Dark="#3A3029" />
 
-    <!-- İkincil vurgu: altın (aylık hedef, son tarih) -->
-    <toolkit:AppThemeColor x:Key="Accent" Light="#C49A5C" Dark="#D9B47A" />
-    <toolkit:AppThemeColor x:Key="AccentTint" Light="#F6EBDA" Dark="#3A2E1C" />
-    <toolkit:AppThemeColor x:Key="AccentText" Light="#98621F" Dark="#E6C38C" />
+    <!-- İkincil vurgu: kiremit (öncelik noktası, kilometre taşı, son tarih) -->
+    <toolkit:AppThemeColor x:Key="Accent" Light="#B77F68" Dark="#D49A82" />
+    <toolkit:AppThemeColor x:Key="AccentTint" Light="#FFDBCD" Dark="#4A2E22" />
+    <toolkit:AppThemeColor x:Key="AccentText" Light="#7A4630" Dark="#F0BFA8" />
 
     <!-- Zeminler -->
-    <toolkit:AppThemeColor x:Key="Background" Light="#F8F0EC" Dark="#1A1214" />
-    <toolkit:AppThemeColor x:Key="Surface" Light="#FFFBF9" Dark="#251B1E" />
-    <!-- Sekme anahtarı gibi gömülü alanların zemini -->
-    <toolkit:AppThemeColor x:Key="SurfaceSunken" Light="#EFE2DE" Dark="#33262A" />
-    <toolkit:AppThemeColor x:Key="Border" Light="#EEDFDB" Dark="#3A2C30" />
+    <toolkit:AppThemeColor x:Key="Background" Light="#F5F0E8" Dark="#1C1A18" />
+    <!-- Kartlar: zeminden bir ton açık -->
+    <toolkit:AppThemeColor x:Key="Surface" Light="#FFFBFF" Dark="#262320" />
+    <!-- Gömülü alanlar ve yumuşak paneller (bütçe özeti, sekme anahtarı) -->
+    <toolkit:AppThemeColor x:Key="SurfaceSunken" Light="#EFE0CE" Dark="#322D29" />
+    <!-- İnce çizgiler: gölge yerine ayraç kullanılır -->
+    <toolkit:AppThemeColor x:Key="Border" Light="#D9CBB9" Dark="#433C35" />
 
     <!-- Metin -->
-    <toolkit:AppThemeColor x:Key="TextPrimary" Light="#3B2B2E" Dark="#F3E7E9" />
-    <toolkit:AppThemeColor x:Key="TextSecondary" Light="#77626A" Dark="#B9A3A8" />
+    <toolkit:AppThemeColor x:Key="TextPrimary" Light="#292725" Dark="#EDE6DC" />
+    <toolkit:AppThemeColor x:Key="TextSecondary" Light="#4F4538" Dark="#B8AC9C" />
 
     <!-- Saydam. Stillerde "Transparent" yerine bu kullanılır: genel düğme stili temaya bağlı olduğundan,
          tema değişince sabit "Transparent" değeri ezilebiliyor. -->
     <toolkit:AppThemeColor x:Key="Clear" Light="Transparent" Dark="Transparent" />
 
     <!-- Giriş ekranındaki çeyiz sandığı çizimi -->
-    <toolkit:AppThemeColor x:Key="IllustrationBody" Light="#E7BFB8" Dark="#5A3A3F" />
-    <toolkit:AppThemeColor x:Key="IllustrationLid" Light="#EDCAC3" Dark="#6A4449" />
-    <toolkit:AppThemeColor x:Key="IllustrationPaper" Light="#FFF8F5" Dark="#3A2C30" />
-    <toolkit:AppThemeColor x:Key="IllustrationShadow" Light="#F1E1DC" Dark="#251B1E" />
-    <toolkit:AppThemeColor x:Key="Sage" Light="#9BAF8E" Dark="#8FA383" />
+    <toolkit:AppThemeColor x:Key="IllustrationBody" Light="#D9CBB9" Dark="#4A4038" />
+    <toolkit:AppThemeColor x:Key="IllustrationLid" Light="#E7DAC8" Dark="#564A40" />
+    <toolkit:AppThemeColor x:Key="IllustrationPaper" Light="#FFFBFF" Dark="#322D29" />
+    <toolkit:AppThemeColor x:Key="IllustrationShadow" Light="#EFE0CE" Dark="#262320" />
 
-    <!-- Durum renkleri -->
-    <toolkit:AppThemeColor x:Key="Success" Light="#4C7A45" Dark="#9CCB92" />
-    <toolkit:AppThemeColor x:Key="SuccessTint" Light="#E4EFDF" Dark="#1F3320" />
-    <toolkit:AppThemeColor x:Key="Danger" Light="#B03A3A" Dark="#F08A8A" />
-    <toolkit:AppThemeColor x:Key="DangerTint" Light="#FBE9E9" Dark="#3D1E1F" />
+    <!-- Adaçayı: ilerleme çubuğu dolgusu, tamamlanan kategori -->
+    <toolkit:AppThemeColor x:Key="Sage" Light="#A0A994" Dark="#A0A994" />
+
+    <!-- Durum renkleri. "Alındı" adaçayı tonlarıyla gösterilir. -->
+    <toolkit:AppThemeColor x:Key="Success" Light="#55604A" Dark="#C3CEB3" />
+    <toolkit:AppThemeColor x:Key="SuccessTint" Light="#DDE6CF" Dark="#2C3325" />
+    <toolkit:AppThemeColor x:Key="Danger" Light="#BA1A1A" Dark="#FFB4AB" />
+    <toolkit:AppThemeColor x:Key="DangerTint" Light="#FFDAD6" Dark="#5C1A16" />
 </ResourceDictionary>

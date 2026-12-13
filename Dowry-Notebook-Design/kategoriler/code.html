@@ -1,0 +1,280 @@
+<!DOCTYPE html><html lang="tr"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kategoriler — Contemporary Heirloom</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'warm-ivory': '#F5F0E8',
+        'deep-plum': '#44313F',
+        'soft-sage': '#A0A994',
+        'oat-beige': '#D9CBB9',
+        'muted-terracotta': '#B77F68',
+        'soft-ink': '#292725',
+        'light-primary': '#44313F',
+        'light-on-primary': '#F5F0E8',
+        'light-primary-container': '#F7DAED',
+        'light-on-primary-container': '#271623',
+        'light-secondary': '#A0A994',
+        'light-on-secondary': '#161E10',
+        'light-secondary-container': '#DDE6CF',
+        'light-on-secondary-container': '#161E10',
+        'light-tertiary': '#B77F68',
+        'light-on-tertiary': '#211A0F',
+        'light-tertiary-container': '#FFDBCD',
+        'light-on-tertiary-container': '#331203',
+        'light-surface': '#F5F0E8',
+        'light-surface-container-lowest': '#FFFBFF',
+        'light-surface-container-low': '#EFE0CE',
+        'light-surface-container': '#E7DAC8',
+        'light-surface-container-high': '#D9CBB9',
+        'light-on-surface': '#292725',
+        'light-on-surface-variant': '#4F4538',
+        'light-outline': '#817566',
+        'light-outline-variant': '#D9CBB9',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#410002',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '20px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Crimson Pro"', 'sans-serif'],
+        'headline': ['"Crimson Pro"', 'sans-serif'],
+        'title': ['"Lato"', 'sans-serif'],
+        'body': ['"Lato"', 'sans-serif'],
+        'label': ['"Lato"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '500' }],
+        'display-lg-mobile': ['30px', { lineHeight: '34px', letterSpacing: '-0.4px', fontWeight: '500' }],
+        'headline-lg': ['34px', { lineHeight: '40px', letterSpacing: '-0.3px', fontWeight: '500' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '31px', letterSpacing: '-0.2px', fontWeight: '500' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '-0.1px', fontWeight: '500' }],
+        'headline-sm': ['20px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['17px', { lineHeight: '23px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-sm': ['15px', { lineHeight: '21px', letterSpacing: '0.1px', fontWeight: '700' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '22px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0.15px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.5px', fontWeight: '600' }],
+        'mono-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '280ms',
+        'surface-exit': '180ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-enter': 'cubic-bezier(0.16, 1, 0.3, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:ital,wght@0,400;0,500;0,600;1,400&amp;family=Lato:wght@400;600;700&amp;family=Spline+Sans+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-[884px] flex flex-col bg-light-surface text-light-on-surface pb-24" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Shared Header -->
+    <header class="px-page-margin pt-gutter-lg pb-gutter-md flex items-center justify-between gap-gutter-sm border-b border-light-outline-variant">
+      <a href="../home-journey-overview/HomeJourneyOverview.html" class="font-headline text-title-md text-light-primary tracking-tight shrink-0" data-design-text-token="title-md">
+        Contemporary Heirloom
+      </a>
+      <button id="mode-toggle" type="button" data-component-id="chip-action" data-component-type="chip" data-component-variant="action" aria-pressed="true" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs min-h-11 rounded-full border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface font-body text-body-sm shrink-0 transition-colors duration-state-change ease-state-change hover:bg-light-surface-container-low">
+        <span class="material-symbols-outlined text-base text-light-primary" aria-hidden="true">group</span>
+        <span id="mode-label" data-design-text-token="body-sm">Defne &amp; Kerem</span>
+      </button>
+    </header>
+
+    <!-- Main Visual Discovery Content -->
+    <main class="flex-1 px-page-margin pt-gutter-lg flex flex-col gap-gutter-xl">
+
+      <!-- Page Header -->
+      <section class="flex flex-col gap-gutter-xs">
+        <span class="font-body text-label-sm uppercase tracking-wider text-light-on-surface-variant" data-design-text-token="label-sm">
+          Odalar &amp; Bölümler
+        </span>
+        <div class="flex items-baseline justify-between gap-gutter-md">
+          <h1 class="font-headline text-headline-lg-mobile text-light-primary" data-design-text-token="headline-lg-mobile">
+            Yaşam Alanları
+          </h1>
+          <span class="font-mono text-mono-sm tabular-nums text-light-on-surface-variant" data-design-text-token="mono-sm">
+            4 bölüm • 52 parça
+          </span>
+        </div>
+        <p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">
+          Her oda için seçtiğiniz malzemeleri, renk uyumlarını ve kalan ihtiyaçları keşfedin.
+        </p>
+      </section>
+
+      <!-- Featured Chapter (Asymmetric Full-Width Visual Discovery Card) -->
+      <section class="flex flex-col gap-gutter-md">
+        <a href="../shopping-list/ShoppingList.html" class="rounded-xl overflow-hidden bg-light-surface-container-lowest border border-light-outline-variant flex flex-col transition-colors duration-state-change hover:bg-light-surface-container-low">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrCDGEsLt8pRYxE2YVDmCzjVtwja04tJ6GkNPs4oDBD-2pgQ3nlApFYaOWUrB2FaRJpKu5cYQTOk-3zu4yRF1CWoKUwgd-TqbVqn2Yz7-w6sy_BoShPiKkCa5l1qZx4FZHigPpQPnXqpQ-y2tNTIgxDRYSziyzJW_1xkUBIwuMi1X1vj6QPSZgK1teRAwM2xuBczqz5Dh-2v1-ey8HJliHbKdFaTRPigLEnYW4zEFqT8upZSm-g" alt="Bakır çaydanlık, mat seramik tabaklar ve ceviz kesme tahtasıyla düzenlenmiş mutfak tezgahı" class="w-full h-48 object-cover">
+          <div class="p-gutter-md flex flex-col gap-gutter-sm">
+            <div class="flex items-baseline justify-between gap-gutter-sm">
+              <h2 class="font-headline text-headline-md text-light-primary" data-design-text-token="headline-md">
+                Mutfak &amp; Kiler
+              </h2>
+              <span class="font-mono text-mono-md tabular-nums text-light-primary shrink-0" data-design-text-token="mono-md">
+                42.800 ₺
+              </span>
+            </div>
+            <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">
+              Döküm tencereler, bakır demlikler ve günlük taş seramikler.
+            </p>
+            <div class="flex items-center justify-between gap-gutter-md pt-gutter-xs">
+              <div class="flex-1 h-2 rounded-full bg-light-surface-container-high overflow-hidden">
+                <div class="h-full w-2/3 rounded-full bg-light-secondary"></div>
+              </div>
+              <span class="font-mono text-mono-sm tabular-nums text-light-on-surface-variant shrink-0" data-design-text-token="mono-sm">
+                12 / 18 alındı
+              </span>
+            </div>
+          </div>
+        </a>
+      </section>
+
+      <!-- Secondary Visual Chapters -->
+      <section class="flex flex-col gap-gutter-md">
+        <a href="../shopping-list/ShoppingList.html" class="rounded-xl overflow-hidden bg-light-surface-container-lowest border border-light-outline-variant flex items-stretch transition-colors duration-state-change hover:bg-light-surface-container-low">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrDco3LwYERvknc9U-sEqzbqI9h2LTRJVWmP0UgIBHb5OBbSQKjrNH2VTtiGISf3RExXl8Kg2gim66iR7Ird1ECkvavfuXPKfP1JjfBj7_NREqXeQu5BNuCHngX1b2nItaiaJol7SF6nbXOYE_yCfn5LijooiatUaCMVcjL7QATkV5Z_zQwcfBuMxLkkhPIMGcC4u_s9jpUk5-6WF-jef4OhP5oWVSFV4FApNQ53CC0kyA8w6Yg" alt="Sabah güneşinde taş yıkama keten nevresimli yatak odası" class="w-32 h-36 object-cover shrink-0">
+          <div class="flex-1 p-gutter-md flex flex-col justify-between gap-gutter-sm">
+            <div class="flex flex-col gap-gutter-xs">
+              <span class="font-body text-label-sm uppercase tracking-wider text-light-on-surface-variant" data-design-text-token="label-sm">
+                9 / 12 alındı
+              </span>
+              <h3 class="font-headline text-headline-sm text-light-primary" data-design-text-token="headline-sm">
+                Yatak Odası
+              </h3>
+              <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">
+                Belçika keteni, yün örtüler
+              </p>
+            </div>
+            <div class="flex items-center justify-between gap-gutter-sm">
+              <span class="font-mono text-mono-md tabular-nums text-light-primary" data-design-text-token="mono-md">37.200 ₺</span>
+              <span class="material-symbols-outlined text-lg text-light-on-surface-variant" aria-hidden="true">arrow_forward</span>
+            </div>
+          </div>
+        </a>
+
+        <a href="../shopping-list/ShoppingList.html" class="rounded-xl overflow-hidden bg-light-surface-container-lowest border border-light-outline-variant flex items-stretch transition-colors duration-state-change hover:bg-light-surface-container-low">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrDXivcveNatyKdjitIZYZkwdeCnJLPw3rUvjOFk5snva7dTtOnzeffc9Uo6Stw-_RFkO0tgz3D3BK7PRRFXjK3B5UlwURTSOLZJaX6VPRRQPh9j7JSKhi6TB0HZL4VymPuZlLUNczAreGJwJv7WK5__YvowvYy0oeDg39-X2gJDjvb8MGBDlirY3zZbTH_WJ-Z999nikiB_2ASQkDz930aEHC6DLUD8mjCfauy-cJPzbYglNg" alt="Mat seramik yemek takımı ve keten peçetelerle hazırlanmış sofra" class="w-32 h-36 object-cover shrink-0">
+          <div class="flex-1 p-gutter-md flex flex-col justify-between gap-gutter-sm">
+            <div class="flex flex-col gap-gutter-xs">
+              <span class="font-body text-label-sm uppercase tracking-wider text-light-on-surface-variant" data-design-text-token="label-sm">
+                8 / 12 alındı
+              </span>
+              <h3 class="font-headline text-headline-sm text-light-primary" data-design-text-token="headline-sm">
+                Sofra &amp; Sunum
+              </h3>
+              <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">
+                El yapımı seramik ve cam
+              </p>
+            </div>
+            <div class="flex items-center justify-between gap-gutter-sm">
+              <span class="font-mono text-mono-md tabular-nums text-light-primary" data-design-text-token="mono-md">30.800 ₺</span>
+              <span class="material-symbols-outlined text-lg text-light-on-surface-variant" aria-hidden="true">arrow_forward</span>
+            </div>
+          </div>
+        </a>
+
+        <a href="../shopping-list/ShoppingList.html" class="rounded-xl overflow-hidden bg-light-surface-container-lowest border border-light-outline-variant flex items-stretch transition-colors duration-state-change hover:bg-light-surface-container-low">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrCRMvYssLNgorJsFXnU8AF1MMUb1DqzHWdcymuAJ9rOLu_DVqpvWkWbtbRpqnuUqFk0ZyjdH_xmnlmfWsy-Q6nzP-81vhV2_neSyMSCcwwFtBTJAgnWS7ntA4rytaKFmq8EAe55r53Zk7qQjQQgd7bTpUojP2VpNTb1DtG0BOJ8HEYjBbwNjAnWybf7DEJsjo3fuZ6WrSsSqvTU6xHQcezegfzXaUdGbd0grX0aRIJ-5I-b" alt="Meşe bank üzerinde katlanmış organik pamuklu banyo havluları" class="w-32 h-36 object-cover shrink-0">
+          <div class="flex-1 p-gutter-md flex flex-col justify-between gap-gutter-sm">
+            <div class="flex flex-col gap-gutter-xs">
+              <span class="font-body text-label-sm uppercase tracking-wider text-light-on-surface-variant" data-design-text-token="label-sm">
+                5 / 10 alındı
+              </span>
+              <h3 class="font-headline text-headline-sm text-light-primary" data-design-text-token="headline-sm">
+                Banyo &amp; Tekstil
+              </h3>
+              <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">
+                Organik pamuk havlu setleri
+              </p>
+            </div>
+            <div class="flex items-center justify-between gap-gutter-sm">
+              <span class="font-mono text-mono-md tabular-nums text-light-primary" data-design-text-token="mono-md">17.600 ₺</span>
+              <span class="material-symbols-outlined text-lg text-light-on-surface-variant" aria-hidden="true">arrow_forward</span>
+            </div>
+          </div>
+        </a>
+      </section>
+
+    </main>
+
+    <!-- Shared Bottom Navigation (4 Destinations) -->
+    <nav aria-label="Ana gezinme" class="fixed bottom-0 inset-x-0 bg-light-surface border-t border-light-outline-variant z-30">
+      <div class="max-w-sm mx-auto grid grid-cols-4 h-16">
+        <a href="../home-journey-overview/HomeJourneyOverview.html" class="flex flex-col items-center justify-center gap-gutter-xs text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-xl" aria-hidden="true">home</span>
+          <span class="font-body text-label-sm" data-design-text-token="label-sm">Yolculuk</span>
+        </a>
+        <a href="CategoriesShoppingList.html" aria-current="page" class="flex flex-col items-center justify-center gap-gutter-xs text-light-primary">
+          <span class="material-symbols-outlined text-xl" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">grid_view</span>
+          <span class="font-body text-label-sm" data-design-text-token="label-sm">Kategoriler</span>
+        </a>
+        <a href="../shopping-list/ShoppingList.html" class="flex flex-col items-center justify-center gap-gutter-xs text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-xl" aria-hidden="true">checklist</span>
+          <span class="font-body text-label-sm" data-design-text-token="label-sm">Liste</span>
+        </a>
+        <a href="../budget-purchase-tracker/BudgetPurchaseTracker.html" class="flex flex-col items-center justify-center gap-gutter-xs text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-xl" aria-hidden="true">receipt_long</span>
+          <span class="font-body text-label-sm" data-design-text-token="label-sm">Bütçe</span>
+        </a>
+      </div>
+    </nav>
+
+  </div>
+
+  <script>
+    (function () {
+      const modeToggle = document.getElementById('mode-toggle');
+      const modeLabel = document.getElementById('mode-label');
+      let together = true;
+      modeToggle.addEventListener('click', function () {
+        together = !together;
+        modeToggle.setAttribute('aria-pressed', String(together));
+        modeLabel.textContent = together ? 'Defne & Kerem' : 'Kişisel';
+      });
+    })();
+  </script>
+
+
+</body></html>
