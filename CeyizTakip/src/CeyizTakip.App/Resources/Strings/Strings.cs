@@ -41,6 +41,7 @@ public static class Strings
     public const string TooManyRequests = "Çok fazla deneme yapıldı. Birkaç dakika bekleyip tekrar deneyin.";
 
     // Eşleşme
+    public const string PairingOverline = "EŞLEŞME";
     public const string PairingGreeting = "Hoş geldin";
     public const string PairingGreetingFormat = "Hoş geldin, {0}";
     public const string PairingTitle = "Çeyizinizi birlikte hazırlayın";
@@ -56,6 +57,7 @@ public static class Strings
     public const string InviteCodeInvalidFormat = "Davet kodu 6 harf/rakamdan oluşmalı.";
 
     // Kurulum
+    public const string SetupOverline = "SON ADIM";
     public const string SetupTitle = "Çeyizinizi kuralım";
     public const string SetupIntro = "Tarih ve bütçe, aylık hedefinizi belirler.";
     public const string WeddingDate = "Düğün tarihi";

@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8" ?>
-<!-- Giriş / Kayıt ekranı (tasarım: docs/tasarim/ekranlar.html, "Giriş / Kayıt") -->
+<!-- Giriş / Kayıt ekranı (tasarımda yok; Dowry-Notebook-Design dilinde uyarlandı) -->
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              xmlns:toolkit="http://schemas.microsoft.com/dotnet/2022/maui/toolkit"
@@ -12,7 +12,7 @@
              Title="{x:Static s:Strings.LoginTitle}">
 
     <ScrollView>
-        <VerticalStackLayout Padding="20,36,20,32" Spacing="0" MaximumWidthRequest="480">
+        <VerticalStackLayout Padding="24,40,24,32" Spacing="0" MaximumWidthRequest="480">
 
             <!-- ===== Logo: kalp ve uygulama adı ===== -->
             <Grid WidthRequest="70" HeightRequest="56" HorizontalOptions="Center">
@@ -24,7 +24,7 @@
             </Grid>
 
             <Label Text="{x:Static s:Strings.AppName}" Style="{StaticResource DisplayTitle}"
-                   FontFamily="SerifSemiBold" FontSize="46" HorizontalOptions="Center" Margin="0,4,0,0" />
+                   FontSize="42" HorizontalOptions="Center" Margin="0,4,0,0" />
             <Label Text="{x:Static s:Strings.AppTagline}" Style="{StaticResource Muted}"
                    HorizontalTextAlignment="Center" HorizontalOptions="Center" Margin="0,6,0,0" />
 
@@ -67,33 +67,34 @@
                       Stroke="{toolkit:AppThemeResource Sage}" StrokeThickness="2" StrokeLineCap="Round" />
             </Grid>
 
-            <!-- ===== Giriş yap / Kayıt ol sekmesi ===== -->
-            <Border Style="{StaticResource SegmentContainer}" Margin="0,0,0,14">
-                <Grid ColumnDefinitions="*,*" ColumnSpacing="4">
+            <!-- ===== Giriş yap / Kayıt ol: alt çizgili sekmeler (Listeler ekranıyla aynı) ===== -->
+            <Grid ColumnDefinitions="*,*" Margin="0,0,0,20">
+                <BoxView Grid.ColumnSpan="2" Style="{StaticResource Divider}" VerticalOptions="End" />
+                <Grid>
                     <Button Text="{x:Static s:Strings.LoginButton}" Command="{Binding ShowLoginCommand}"
-                            Style="{StaticResource SegmentButton}">
+                            Style="{StaticResource UnderlineTab}">
                         <Button.Triggers>
                             <DataTrigger TargetType="Button" Binding="{Binding IsLoginMode}" Value="True">
-                                <Setter Property="BackgroundColor" Value="{toolkit:AppThemeResource Surface}" />
-                                <Setter Property="TextColor" Value="{toolkit:AppThemeResource TextPrimary}" />
-                                <Setter Property="FontFamily" Value="SansSemiBold" />
+                                <Setter Property="TextColor" Value="{toolkit:AppThemeResource Primary}" />
                             </DataTrigger>
                         </Button.Triggers>
                     </Button>
-                    <Button Grid.Column="1" Text="{x:Static s:Strings.RegisterButton}"
-                            Command="{Binding ShowRegisterCommand}" Style="{StaticResource SegmentButton}">
+                    <BoxView Style="{StaticResource TabIndicator}" IsVisible="{Binding IsLoginMode}" />
+                </Grid>
+                <Grid Grid.Column="1">
+                    <Button Text="{x:Static s:Strings.RegisterButton}" Command="{Binding ShowRegisterCommand}"
+                            Style="{StaticResource UnderlineTab}">
                         <Button.Triggers>
                             <DataTrigger TargetType="Button" Binding="{Binding IsRegisterMode}" Value="True">
-                                <Setter Property="BackgroundColor" Value="{toolkit:AppThemeResource Surface}" />
-                                <Setter Property="TextColor" Value="{toolkit:AppThemeResource TextPrimary}" />
-                                <Setter Property="FontFamily" Value="SansSemiBold" />
+                                <Setter Property="TextColor" Value="{toolkit:AppThemeResource Primary}" />
                             </DataTrigger>
                         </Button.Triggers>
                     </Button>
+                    <BoxView Style="{StaticResource TabIndicator}" IsVisible="{Binding IsRegisterMode}" />
                 </Grid>
-            </Border>
+            </Grid>
 
-            <VerticalStackLayout Spacing="12">
+            <VerticalStackLayout Spacing="14">
                 <!-- Ad (yalnızca kayıtta) -->
                 <Border Style="{StaticResource FieldBorder}" IsVisible="{Binding IsRegisterMode}">
                     <Grid ColumnDefinitions="Auto,*" ColumnSpacing="10">
@@ -143,7 +144,7 @@
                 </Border>
 
                 <Button Text="{Binding SubmitText}" Command="{Binding SubmitCommand}"
-                        IsEnabled="{Binding IsNotBusy}" Margin="0,4,0,0" />
+                        IsEnabled="{Binding IsNotBusy}" Margin="0,8,0,0" />
                 <ActivityIndicator IsRunning="{Binding IsBusy}" IsVisible="{Binding IsBusy}" />
 
                 <!-- "Hesabın yok mu? Kayıt ol" -->

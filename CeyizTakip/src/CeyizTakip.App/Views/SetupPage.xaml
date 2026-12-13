@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8" ?>
-<!-- Kurulum ekranı (tasarım: docs/tasarim/ekranlar.html, "Kurulum") -->
+<!-- Kurulum ekranı (tasarımda yok; Dowry-Notebook-Design dilinde uyarlandı) -->
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              xmlns:toolkit="http://schemas.microsoft.com/dotnet/2022/maui/toolkit"
@@ -18,17 +18,10 @@
         <CollectionView ItemsSource="{Binding VisibleChoices}" SelectionMode="None">
 
             <CollectionView.Header>
-                <VerticalStackLayout Padding="20,20,20,4" Spacing="0">
+                <VerticalStackLayout Padding="24,24,24,4" Spacing="0">
 
-                    <!-- Adım çubuğu: giriş ve eşleşme bitti, kurulum son adım -->
-                    <Grid ColumnDefinitions="*,*,*" ColumnSpacing="6" Margin="0,0,0,18"
-                          AutomationProperties.IsInAccessibleTree="False">
-                        <BoxView HeightRequest="5" CornerRadius="3" Color="{toolkit:AppThemeResource Primary}" />
-                        <BoxView Grid.Column="1" HeightRequest="5" CornerRadius="3" Color="{toolkit:AppThemeResource Primary}" />
-                        <BoxView Grid.Column="2" HeightRequest="5" CornerRadius="3" Color="{toolkit:AppThemeResource SurfaceSunken}" />
-                    </Grid>
-
-                    <Label Text="{x:Static s:Strings.SetupTitle}" Style="{StaticResource Title}" />
+                    <Label Text="{x:Static s:Strings.SetupOverline}" Style="{StaticResource Overline}" />
+                    <Label Text="{x:Static s:Strings.SetupTitle}" Style="{StaticResource Title}" Margin="0,4,0,0" />
                     <Label Text="{x:Static s:Strings.SetupIntro}" Style="{StaticResource Muted}" Margin="0,4,0,16" />
 
                     <!-- ===== Düğün tarihi ve toplam bütçe ===== -->
@@ -41,7 +34,7 @@
                                           Stroke="{toolkit:AppThemeResource Primary}" />
                                     <controls:PlainDatePicker Grid.Column="1" Date="{Binding WeddingDate}"
                                                               MinimumDate="{Binding MinimumWeddingDate}"
-                                                              Format="dd.MM.yyyy" FontFamily="SansSemiBold" />
+                                                              Format="dd.MM.yyyy" FontFamily="Mono" FontSize="15" />
                                 </Grid>
                             </Border>
                         </VerticalStackLayout>
@@ -50,27 +43,27 @@
                             <Label Text="{x:Static s:Strings.TotalBudget}" Style="{StaticResource FieldLabel}" />
                             <Border Style="{StaticResource FieldBorder}">
                                 <Grid ColumnDefinitions="Auto,*" ColumnSpacing="8">
-                                    <Label Text="₺" Style="{StaticResource Muted}" FontSize="17"
+                                    <Label Text="₺" Style="{StaticResource Muted}" FontSize="16"
                                            VerticalOptions="Center" Margin="4,0,0,0" />
                                     <controls:PlainEntry Grid.Column="1" Text="{Binding BudgetText}"
                                                          Placeholder="{x:Static s:Strings.TotalBudgetPlaceholder}"
-                                                         Keyboard="Numeric" FontFamily="SansSemiBold" />
+                                                         Keyboard="Numeric" FontFamily="Mono" FontSize="15" />
                                 </Grid>
                             </Border>
                         </VerticalStackLayout>
                     </Grid>
 
                     <!-- ===== Hazır listeden seç ===== -->
-                    <Grid ColumnDefinitions="*,Auto" Margin="0,20,0,2">
-                        <Label Text="{x:Static s:Strings.TemplateHeader}" Style="{StaticResource Header}" FontSize="19" />
-                        <Label Grid.Column="1" Text="{Binding SelectedCountText}" Style="{StaticResource Muted}"
+                    <Grid ColumnDefinitions="*,Auto" Margin="0,28,0,4">
+                        <Label Text="{x:Static s:Strings.TemplateHeader}" Style="{StaticResource Header}" />
+                        <Label Grid.Column="1" Text="{Binding SelectedCountText}" Style="{StaticResource Muted}" FontSize="13"
                                VerticalOptions="Center" />
                     </Grid>
-                    <Label Text="{x:Static s:Strings.TemplateHint}" Style="{StaticResource Caption}" Margin="0,0,0,10" />
+                    <Label Text="{x:Static s:Strings.TemplateHint}" Style="{StaticResource Caption}" Margin="0,0,0,12" />
 
                     <!-- Kategori çipleri -->
-                    <ScrollView Orientation="Horizontal" HorizontalScrollBarVisibility="Never" Margin="-20,0">
-                        <HorizontalStackLayout Spacing="6" Padding="20,0"
+                    <ScrollView Orientation="Horizontal" HorizontalScrollBarVisibility="Never" Margin="-24,0">
+                        <HorizontalStackLayout Spacing="8" Padding="24,0"
                                                BindableLayout.ItemsSource="{Binding Categories}">
                             <BindableLayout.ItemTemplate>
                                 <DataTemplate x:DataType="vm:TemplateCategoryChoice">
@@ -102,44 +95,49 @@
 
             <CollectionView.ItemTemplate>
                 <DataTemplate x:DataType="vm:TemplateChoice">
-                    <!-- Satıra dokunmak seçimi değiştirir -->
-                    <Border Style="{StaticResource ListRow}" Margin="20,0,20,8" Padding="12,0"
-                            MinimumHeightRequest="54">
-                        <Border.GestureRecognizers>
+                    <!-- Satıra dokunmak seçimi değiştirir; satırlar ince çizgiyle ayrılır (Listeler gibi) -->
+                    <Grid RowDefinitions="*,Auto" Padding="24,0">
+                        <Grid.GestureRecognizers>
                             <TapGestureRecognizer Command="{Binding ToggleCommand}" />
-                        </Border.GestureRecognizers>
-                        <Grid ColumnDefinitions="Auto,*,Auto,Auto" ColumnSpacing="12">
+                        </Grid.GestureRecognizers>
+                        <Grid ColumnDefinitions="Auto,*,Auto,Auto" ColumnSpacing="12" Padding="0,12"
+                              MinimumHeightRequest="56">
                             <!-- Seçim dairesi -->
-                            <Border WidthRequest="26" HeightRequest="26" StrokeShape="Ellipse" StrokeThickness="2"
-                                    Stroke="{toolkit:AppThemeResource Primary}"
+                            <Border WidthRequest="24" HeightRequest="24" StrokeShape="Ellipse" StrokeThickness="1.5"
+                                    Stroke="{toolkit:AppThemeResource TextSecondary}"
                                     BackgroundColor="{toolkit:AppThemeResource Clear}" VerticalOptions="Center">
                                 <Border.Triggers>
                                     <DataTrigger TargetType="Border" Binding="{Binding IsSelected}" Value="True">
                                         <Setter Property="BackgroundColor" Value="{toolkit:AppThemeResource Primary}" />
+                                        <Setter Property="Stroke" Value="{toolkit:AppThemeResource Primary}" />
                                     </DataTrigger>
                                 </Border.Triggers>
                                 <Path Data="{StaticResource IconCheck}" Style="{StaticResource Icon}"
                                       Stroke="{toolkit:AppThemeResource OnPrimary}" StrokeThickness="2.2"
-                                      WidthRequest="13" HeightRequest="13" IsVisible="{Binding IsSelected}" />
+                                      WidthRequest="12" HeightRequest="12" IsVisible="{Binding IsSelected}" />
                             </Border>
 
-                            <Label Grid.Column="1" Text="{Binding Name}" FontSize="16" VerticalOptions="Center"
+                            <Label Grid.Column="1" Text="{Binding Name}" FontSize="15" VerticalOptions="Center"
                                    TextColor="{toolkit:AppThemeResource TextSecondary}">
                                 <Label.Triggers>
                                     <DataTrigger TargetType="Label" Binding="{Binding IsSelected}" Value="True">
                                         <Setter Property="TextColor" Value="{toolkit:AppThemeResource TextPrimary}" />
+                                        <Setter Property="FontFamily" Value="SansSemiBold" />
                                     </DataTrigger>
                                 </Label.Triggers>
                             </Label>
 
-                            <Label Grid.Column="2" Text="{Binding QuantityText}" Style="{StaticResource Muted}"
+                            <Label Grid.Column="2" Text="{Binding QuantityText}" Style="{StaticResource MoneySmall}"
+                                   TextColor="{toolkit:AppThemeResource TextSecondary}"
                                    IsVisible="{Binding HasQuantity}" VerticalOptions="Center" />
 
-                            <Border Grid.Column="3" Style="{StaticResource Badge}" IsVisible="{Binding IsHighPriority}">
-                                <Label Text="{x:Static s:Strings.PriorityHighBadge}" Style="{StaticResource BadgeText}" />
+                            <Border Grid.Column="3" Style="{StaticResource BadgeAccent}" IsVisible="{Binding IsHighPriority}"
+                                    VerticalOptions="Center">
+                                <Label Text="{x:Static s:Strings.PriorityHighBadge}" Style="{StaticResource BadgeAccentText}" />
                             </Border>
                         </Grid>
-                    </Border>
+                        <BoxView Grid.Row="1" Style="{StaticResource Divider}" />
+                    </Grid>
                 </DataTemplate>
             </CollectionView.ItemTemplate>
 
@@ -149,10 +147,10 @@
         </CollectionView>
 
         <!-- ===== Alt çubuk ===== -->
-        <Border Grid.Row="1" StrokeThickness="0" Padding="20,12,20,16"
-                BackgroundColor="{toolkit:AppThemeResource Surface}">
+        <Border Grid.Row="1" StrokeThickness="0" Padding="24,12,24,16"
+                BackgroundColor="{toolkit:AppThemeResource Background}">
             <VerticalStackLayout Spacing="8">
-                <BoxView Style="{StaticResource Divider}" Margin="-20,-12,-20,4" />
+                <BoxView Style="{StaticResource Divider}" Margin="-24,-12,-24,4" />
                 <Label Text="{Binding ErrorMessage}" IsVisible="{Binding HasError}" Style="{StaticResource ErrorText}" />
                 <ActivityIndicator IsRunning="{Binding IsBusy}" IsVisible="{Binding IsBusy}" />
                 <Button Text="{x:Static s:Strings.FinishSetup}" Command="{Binding SaveCommand}"
