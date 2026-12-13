@@ -9,6 +9,12 @@ public sealed class PlainEntry : Entry;
 /// <summary>Alt çizgisiz tarih seçici (bkz. <see cref="PlainEntry"/>).</summary>
 public sealed class PlainDatePicker : DatePicker;
 
+/// <summary>Alt çizgisiz seçim listesi (bkz. <see cref="PlainEntry"/>).</summary>
+public sealed class PlainPicker : Picker;
+
+/// <summary>Alt çizgisiz çok satırlı metin alanı (bkz. <see cref="PlainEntry"/>).</summary>
+public sealed class PlainEditor : Editor;
+
 public static class PlainFields
 {
     /// <summary>Plain* alanlarının Android alt çizgisini kaldırır. Diğer alanlara dokunmaz.</summary>
@@ -27,6 +33,24 @@ public static class PlainFields
         {
 #if ANDROID
             if (view is PlainDatePicker)
+                handler.PlatformView.BackgroundTintList =
+                    Android.Content.Res.ColorStateList.ValueOf(Android.Graphics.Color.Transparent);
+#endif
+        });
+
+        Microsoft.Maui.Handlers.PickerHandler.Mapper.AppendToMapping("PlainField", (handler, view) =>
+        {
+#if ANDROID
+            if (view is PlainPicker)
+                handler.PlatformView.BackgroundTintList =
+                    Android.Content.Res.ColorStateList.ValueOf(Android.Graphics.Color.Transparent);
+#endif
+        });
+
+        Microsoft.Maui.Handlers.EditorHandler.Mapper.AppendToMapping("PlainField", (handler, view) =>
+        {
+#if ANDROID
+            if (view is PlainEditor)
                 handler.PlatformView.BackgroundTintList =
                     Android.Content.Res.ColorStateList.ValueOf(Android.Graphics.Color.Transparent);
 #endif

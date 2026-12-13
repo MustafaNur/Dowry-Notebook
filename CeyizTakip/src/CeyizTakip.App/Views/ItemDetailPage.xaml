@@ -1,72 +1,127 @@
 <?xml version="1.0" encoding="utf-8" ?>
+<!-- Ürün ekle / düzenle. Tasarımdaki okuma görünümü (Dowry-Notebook-Design/r_n_detay) fotoğraf, marka ve malzeme içerir; bunlar MVP dışında.
+     Bu form aynı dili kullanır: geri düğmeli sade başlık, çerçeveli alanlar, hap düğmeler. -->
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              xmlns:toolkit="http://schemas.microsoft.com/dotnet/2022/maui/toolkit"
              xmlns:vm="clr-namespace:CeyizTakip.App.ViewModels"
+             xmlns:controls="clr-namespace:CeyizTakip.App.Controls"
              xmlns:s="clr-namespace:CeyizTakip.App.Resources.Strings"
              x:Class="CeyizTakip.App.Views.ItemDetailPage"
              x:DataType="vm:ItemDetailViewModel"
+             Shell.NavBarIsVisible="False"
              Title="{Binding PageTitle}">
     <ScrollView>
-        <VerticalStackLayout Padding="16" Spacing="12" MaximumWidthRequest="560">
+        <VerticalStackLayout Padding="24,16,24,40" Spacing="20" MaximumWidthRequest="560">
 
+            <!-- ===== Başlık: geri düğmesi, üst etiket, sayfa adı ===== -->
+            <VerticalStackLayout Spacing="16">
+                <Border Style="{StaticResource IconButton}" HorizontalOptions="Start"
+                        SemanticProperties.Description="{x:Static s:Strings.Back}">
+                    <Border.GestureRecognizers>
+                        <TapGestureRecognizer Command="{Binding GoBackCommand}" />
+                    </Border.GestureRecognizers>
+                    <Path Data="{StaticResource IconArrowLeft}" Style="{StaticResource ButtonIcon}" />
+                </Border>
+                <VerticalStackLayout Spacing="4">
+                    <Label Text="{x:Static s:Strings.ItemOverline}" Style="{StaticResource Overline}" />
+                    <Label Text="{Binding PageTitle}" Style="{StaticResource Title}" />
+                </VerticalStackLayout>
+            </VerticalStackLayout>
+
+            <!-- ===== Ad, kategori, adet ===== -->
             <Border Style="{StaticResource Card}">
                 <VerticalStackLayout Spacing="6">
-                    <Label Text="{x:Static s:Strings.ItemName}" Style="{StaticResource Muted}" />
-                    <Entry Text="{Binding Name}" MaxLength="120" />
+                    <Label Text="{x:Static s:Strings.ItemName}" Style="{StaticResource FieldLabel}" />
+                    <Border Style="{StaticResource FieldBorder}">
+                        <controls:PlainEntry Text="{Binding Name}" MaxLength="120" />
+                    </Border>
 
-                    <Label Text="{x:Static s:Strings.Category}" Style="{StaticResource Muted}" Margin="0,6,0,0" />
-                    <Picker ItemsSource="{Binding Categories}" SelectedItem="{Binding SelectedCategory}"
-                            Title="{x:Static s:Strings.Category}" />
+                    <Label Text="{x:Static s:Strings.Category}" Style="{StaticResource FieldLabel}" Margin="2,8,0,2" />
+                    <Border Style="{StaticResource FieldBorder}">
+                        <controls:PlainPicker ItemsSource="{Binding Categories}" SelectedItem="{Binding SelectedCategory}"
+                                              Title="{x:Static s:Strings.Category}" />
+                    </Border>
 
-                    <Label Text="{x:Static s:Strings.Quantity}" Style="{StaticResource Muted}" Margin="0,6,0,0" />
-                    <HorizontalStackLayout Spacing="16">
-                        <Label Text="{Binding QuantityText}" FontSize="20" FontFamily="SansBold"
-                               VerticalOptions="Center" MinimumWidthRequest="32" />
-                        <Stepper Value="{Binding Quantity}" Minimum="1" Maximum="999" Increment="1" VerticalOptions="Center" />
-                    </HorizontalStackLayout>
+                    <!-- Adet: yuvarlak − / + düğmeleri (Android Stepper tasarıma uymuyor) -->
+                    <Grid ColumnDefinitions="*,Auto,Auto,Auto" ColumnSpacing="12" Margin="0,8,0,0">
+                        <Label Text="{x:Static s:Strings.Quantity}" FontFamily="SansSemiBold" VerticalOptions="Center" />
+                        <Border Grid.Column="1" Style="{StaticResource IconButton}"
+                                SemanticProperties.Description="{x:Static s:Strings.QuantityDecrease}">
+                            <Border.GestureRecognizers>
+                                <TapGestureRecognizer Command="{Binding DecreaseQuantityCommand}" />
+                            </Border.GestureRecognizers>
+                            <!-- Tek yatay çizginin yüksekliği sıfır: Uniform ölçek bozar, 24×24 çizim alanında ölçeksiz çizilir -->
+                            <Path Data="{StaticResource IconMinus}" Style="{StaticResource ButtonIcon}"
+                                  Aspect="None" WidthRequest="24" HeightRequest="24" />
+                        </Border>
+                        <Label Grid.Column="2" Text="{Binding QuantityText}" Style="{StaticResource Money}" FontSize="20"
+                               VerticalOptions="Center" HorizontalTextAlignment="Center" MinimumWidthRequest="40" />
+                        <Border Grid.Column="3" Style="{StaticResource IconButton}"
+                                SemanticProperties.Description="{x:Static s:Strings.QuantityIncrease}">
+                            <Border.GestureRecognizers>
+                                <TapGestureRecognizer Command="{Binding IncreaseQuantityCommand}" />
+                            </Border.GestureRecognizers>
+                            <Path Data="{StaticResource IconPlus}" Style="{StaticResource ButtonIcon}" />
+                        </Border>
+                    </Grid>
                 </VerticalStackLayout>
             </Border>
 
+            <!-- ===== Fiyat ve durum ===== -->
             <Border Style="{StaticResource Card}">
                 <VerticalStackLayout Spacing="6">
-                    <Label Text="{x:Static s:Strings.EstimatedPrice}" Style="{StaticResource Muted}" />
-                    <Entry Text="{Binding EstimatedPriceText}" Placeholder="{x:Static s:Strings.PricePlaceholder}" Keyboard="Numeric" />
+                    <Label Text="{x:Static s:Strings.EstimatedPrice}" Style="{StaticResource FieldLabel}" />
+                    <Border Style="{StaticResource FieldBorder}">
+                        <controls:PlainEntry Text="{Binding EstimatedPriceText}" Placeholder="{x:Static s:Strings.PricePlaceholder}"
+                                             Keyboard="Numeric" FontFamily="Mono" />
+                    </Border>
 
-                    <Grid ColumnDefinitions="*,Auto" Margin="0,6,0,0">
+                    <Grid ColumnDefinitions="*,Auto" Margin="0,8,0,0">
                         <Label Text="{x:Static s:Strings.IsBought}" FontFamily="SansSemiBold" VerticalOptions="Center" />
                         <Switch Grid.Column="1" IsToggled="{Binding IsBought}" />
                     </Grid>
 
-                    <Label Text="{x:Static s:Strings.ActualPrice}" Style="{StaticResource Muted}" IsVisible="{Binding IsBought}" />
-                    <Entry Text="{Binding ActualPriceText}" Placeholder="{x:Static s:Strings.PricePlaceholder}" Keyboard="Numeric"
-                           IsVisible="{Binding IsBought}" />
+                    <Label Text="{x:Static s:Strings.ActualPrice}" Style="{StaticResource FieldLabel}" IsVisible="{Binding IsBought}" />
+                    <Border Style="{StaticResource FieldBorder}" IsVisible="{Binding IsBought}">
+                        <controls:PlainEntry Text="{Binding ActualPriceText}" Placeholder="{x:Static s:Strings.PricePlaceholder}"
+                                             Keyboard="Numeric" FontFamily="Mono" />
+                    </Border>
                 </VerticalStackLayout>
             </Border>
 
+            <!-- ===== Öncelik, son tarih, not ===== -->
             <Border Style="{StaticResource Card}">
                 <VerticalStackLayout Spacing="6">
-                    <Label Text="{x:Static s:Strings.Priority}" Style="{StaticResource Muted}" />
-                    <Picker ItemsSource="{Binding Priorities}" SelectedItem="{Binding SelectedPriority}"
-                            Title="{x:Static s:Strings.Priority}" />
+                    <Label Text="{x:Static s:Strings.Priority}" Style="{StaticResource FieldLabel}" />
+                    <Border Style="{StaticResource FieldBorder}">
+                        <controls:PlainPicker ItemsSource="{Binding Priorities}" SelectedItem="{Binding SelectedPriority}"
+                                              Title="{x:Static s:Strings.Priority}" />
+                    </Border>
 
-                    <Grid ColumnDefinitions="*,Auto" Margin="0,6,0,0">
-                        <Label Text="{x:Static s:Strings.HasNeededBy}" VerticalOptions="Center" />
+                    <Grid ColumnDefinitions="*,Auto" Margin="0,8,0,0">
+                        <Label Text="{x:Static s:Strings.HasNeededBy}" FontFamily="SansSemiBold" VerticalOptions="Center" />
                         <Switch Grid.Column="1" IsToggled="{Binding HasNeededBy}" />
                     </Grid>
-                    <DatePicker Date="{Binding NeededBy}" Format="dd.MM.yyyy" IsVisible="{Binding HasNeededBy}" />
+                    <Border Style="{StaticResource FieldBorder}" IsVisible="{Binding HasNeededBy}">
+                        <controls:PlainDatePicker Date="{Binding NeededBy}" Format="d MMMM yyyy" />
+                    </Border>
 
-                    <Label Text="{x:Static s:Strings.Note}" Style="{StaticResource Muted}" Margin="0,6,0,0" />
-                    <Editor Text="{Binding Note}" AutoSize="TextChanges" MinimumHeightRequest="80" MaxLength="1000" />
+                    <Label Text="{x:Static s:Strings.Note}" Style="{StaticResource FieldLabel}" Margin="2,8,0,2" />
+                    <Border Style="{StaticResource FieldBorder}" Padding="12,4">
+                        <controls:PlainEditor Text="{Binding Note}" AutoSize="TextChanges" MinimumHeightRequest="88" MaxLength="1000" />
+                    </Border>
                 </VerticalStackLayout>
             </Border>
 
             <Label Text="{Binding ErrorMessage}" IsVisible="{Binding HasError}" Style="{StaticResource ErrorText}" />
             <ActivityIndicator IsRunning="{Binding IsBusy}" IsVisible="{Binding IsBusy}" />
 
-            <Button Text="{x:Static s:Strings.Save}" Command="{Binding SaveCommand}" IsEnabled="{Binding IsNotBusy}" />
-            <Button Text="{x:Static s:Strings.Delete}" Command="{Binding DeleteCommand}" IsVisible="{Binding IsExisting}"
-                    Style="{StaticResource LinkButton}" TextColor="{toolkit:AppThemeResource Danger}" />
+            <VerticalStackLayout Spacing="12">
+                <Button Text="{x:Static s:Strings.Save}" Command="{Binding SaveCommand}" IsEnabled="{Binding IsNotBusy}" />
+                <Button Text="{x:Static s:Strings.Delete}" Command="{Binding DeleteCommand}" IsVisible="{Binding IsExisting}"
+                        Style="{StaticResource DangerButton}" IsEnabled="{Binding IsNotBusy}" />
+            </VerticalStackLayout>
         </VerticalStackLayout>
     </ScrollView>
 </ContentPage>

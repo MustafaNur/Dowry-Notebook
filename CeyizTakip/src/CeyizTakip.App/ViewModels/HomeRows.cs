@@ -4,13 +4,29 @@ using CeyizTakip.Core.Models;
 
 namespace CeyizTakip.App.ViewModels;
 
-/// <summary>Ana sayfadaki kategori kutucuğu: simge, ad, alınan/toplam.</summary>
+/// <summary>Ana sayfadaki "Kategori yolculuğu" satırı: ad, ilerleme çubuğu, alınan / kalan.</summary>
 public sealed class CategoryTile(string icon, string name, CategoryProgress progress)
 {
+    private readonly double _ratio = progress.Total == 0 ? 0 : (double)progress.Bought / progress.Total;
+
     public string Icon { get; } = icon;
     public string Name { get; } = name;
     public string CountText { get; } = string.Format(Strings.CategoryCountFormat, progress.Bought, progress.Total);
     public bool IsComplete { get; } = progress.Total > 0 && progress.Bought == progress.Total;
+
+    /// <summary>Kategoride hiç ürün yok: kesik çizgili boş satır gösterilir.</summary>
+    public bool IsEmpty => progress.Total == 0;
+    public bool HasItems => !IsEmpty;
+    public bool IsInProgress => HasItems && !IsComplete;
+
+    public int Percent => (int)Math.Round(_ratio * 100, MidpointRounding.AwayFromZero);
+    public string PercentText => string.Format(Strings.PercentFormat, Percent);
+    public string CompleteText => string.Format(Strings.CategoryCompleteFormat, Percent);
+    public string BoughtText => string.Format(Strings.CategoryBoughtFormat, progress.Bought);
+    public string RemainingText => string.Format(Strings.CategoryRemainingFormat, progress.Total - progress.Bought);
+
+    public GridLength DoneWidth => new(_ratio, GridUnitType.Star);
+    public GridLength RestWidth => new(1 - _ratio, GridUnitType.Star);
 }
 
 /// <summary>Ana sayfadaki öne çıkan alınacak satırı.</summary>

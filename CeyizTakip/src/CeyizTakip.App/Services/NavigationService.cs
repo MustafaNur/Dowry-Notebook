@@ -19,6 +19,8 @@ public sealed class NavigationService(
 
     public Task GoToListsAsync() => GoAsync($"//{Routes.Main}/{Routes.Lists}");
 
+    public Task GoToBudgetAsync() => GoAsync($"//{Routes.Main}/{Routes.Budget}");
+
     public Task GoToItemAsync(Guid? id) =>
         GoAsync(id is { } value ? $"{Routes.Item}?id={value}" : Routes.Item);
 
@@ -54,6 +56,7 @@ public static class Routes
     public const string Setup = "setup";
     public const string Main = "main";
     public const string Lists = "lists";
+    public const string Budget = "budget";
 
     /// <summary>Sekmelerin üstüne açılan ürün detayı (AppShell.xaml.cs'te kayıtlı).</summary>
     public const string Item = "item";

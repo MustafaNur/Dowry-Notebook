@@ -90,6 +90,20 @@ public static class Strings
     public const string MonthlyTargetFormat = "Ayda {0}";
     public const string OverBudgetFormat = "Alınacakların tahmini tutarı kalan bütçeyi {0} aşıyor.";
     public const string CategoriesHeader = "Kategoriler";
+    public const string JourneyTitle = "Çeyiz yolculuğumuz";
+    public const string JourneySubtitle = "Yeni evimize doğru…";
+    public const string JourneyTotal = "Toplam ürün";
+    public const string JourneyBought = "Alınan";
+    public const string JourneyRemaining = "Kalan";
+    public const string CategoryJourneyHeader = "Kategori yolculuğu";
+    public const string CategoryJourneyCountFormat = "{0} kategori";
+    public const string CategoryBoughtFormat = "{0} alındı";
+    public const string CategoryRemainingFormat = "{0} kalan";
+    public const string CategoryCompleteFormat = "Tamamlandı • %{0}";
+    public const string CategoryEmpty = "Henüz ürün eklenmedi";
+    public const string BudgetSnapshotOverline = "BÜTÇE ÖZETİ";
+    public const string BudgetDetail = "Detay";
+    public const string GoToList = "Listeye git";
     public const string SeeAll = "Tümü";
     public const string CategoryCountFormat = "{0}/{1}";
     public const string FeaturedHeader = "Öne çıkan alınacaklar";
@@ -100,6 +114,10 @@ public static class Strings
     public const string UrgentBadge = "Acil";
 
     // Bütçe
+    public const string BudgetOverline = "EV BÜTÇESİ";
+    public const string BudgetSpentSuffix = "harcandı";
+    public const string BudgetMonthlyTargetOverline = "AYLIK HEDEF";
+    public const string BudgetMonthlyTargetHint = "Kalan süre";
     public const string BudgetTotalHeader = "Toplam bütçe";
     public const string BudgetSpent = "Harcanan";
     public const string BudgetPlanned = "Planlanan";
@@ -114,21 +132,33 @@ public static class Strings
     public const string PercentFormat = "%{0}";
 
     // Listeler
+    public const string ListsOverline = "ÇEYİZ & EV LİSTESİ";
+    public const string ListsTitle = "Alışveriş listesi";
+    public const string ListsSummaryFormat = "{0} eksik • {1} alındı";
+    public const string QuantityNeededFormat = "{0} adet gerekli";
+    public const string QuantityFormat = "{0} adet";
+    public const string BoughtBadge = "Alındı";
+    public const string PriorityHighLabel = "Yüksek öncelik";
+    public const string GroupCountFormat = "{0} ürün";
     public const string ToBuyTabFormat = "Alınacaklar ({0})";
     public const string BoughtTabFormat = "Alınanlar ({0})";
     public const string AddItem = "Ekle";
     public const string Uncategorized = "Diğer";
-    public const string EmptyToBuy = "Alınacak ürün kalmadı. Yeni ürün eklemek için \"Ekle\"ye dokunun.";
+    public const string EmptyToBuy = "Alınacak ürün kalmadı. Yeni ürün eklemek için sağ üstteki + düğmesine dokunun.";
     public const string EmptyBought = "Henüz alınan ürün yok. Bir ürünü aldığınızda yanındaki daireye dokunun.";
     public const string NeededByFormat = "Son tarih: {0}";
     public const string SyncFailed = "Eşitlenemedi. Değişiklikleriniz telefonda saklandı, bağlantı gelince gönderilecek.";
 
     // Ürün detayı
+    public const string ItemOverline = "ÇEYİZ LİSTESİ";
+    public const string Back = "Geri";
     public const string NewItemTitle = "Yeni ürün";
     public const string EditItemTitle = "Ürünü düzenle";
     public const string ItemName = "Ürün adı";
     public const string Category = "Kategori";
     public const string Quantity = "Adet";
+    public const string QuantityDecrease = "Adedi azalt";
+    public const string QuantityIncrease = "Adedi artır";
     public const string EstimatedPrice = "Tahmini birim fiyat (₺)";
     public const string ActualPrice = "Ödenen birim fiyat (₺)";
     public const string PricePlaceholder = "ör. 1.250";
@@ -156,6 +186,7 @@ public static class Strings
     public const string SignOut = "Çıkış yap";
     public const string Copy = "Kopyala";
     public const string Copied = "Kopyalandı";
+    public const string SettingsOverline = "HESAP & ÇEYİZ";
     public const string SettingsCoupleSection = "Çeyiz";
     public const string SettingsName = "Çeyiz adı";
     public const string SettingsNamePlaceholder = "ör. Ayşe & Can";

@@ -67,8 +67,11 @@ public sealed partial class BudgetViewModel(
     public partial string? OverBudgetText { get; set; }
 
     [ObservableProperty]
-    [NotifyPropertyChangedFor(nameof(IsWithinBudget))]
+    [NotifyPropertyChangedFor(nameof(IsWithinBudget), nameof(HasBudget))]
     public partial bool IsBudgetMissing { get; set; }
+
+    /// <summary>Toplam bütçe girildiyse aylık hedef paneli görünür.</summary>
+    public bool HasBudget => !IsBudgetMissing;
 
     public bool IsOverBudget => OverBudgetText is not null;
     public bool IsWithinBudget => !IsOverBudget && !IsBudgetMissing;

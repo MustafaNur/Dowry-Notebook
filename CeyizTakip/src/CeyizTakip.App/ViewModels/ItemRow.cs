@@ -35,10 +35,25 @@ public sealed class ItemRow(Item item)
         : string.Empty;
 
     public bool HasNeededBy => NeededByText.Length > 0;
+
+    /// <summary>Adın altındaki satır: "2 adet gerekli • Son tarih: 3 Mart" ya da "1 adet".</summary>
+    public string DetailText
+    {
+        get
+        {
+            var quantity = string.Format(IsBought ? Strings.QuantityFormat : Strings.QuantityNeededFormat, item.Quantity);
+            return HasNeededBy ? $"{quantity} • {NeededByText}" : quantity;
+        }
+    }
 }
 
 /// <summary>Kategori başlığı ve altındaki ürünler.</summary>
 public sealed class ItemGroup(string title, IEnumerable<ItemRow> rows) : List<ItemRow>(rows)
 {
     public string Title { get; } = title;
+
+    /// <summary>Başlık büyük harfle, Türkçe kurala göre ("EV TEKSTİLİ").</summary>
+    public string HeaderText => TurkishText.ToUpper(Title);
+
+    public string CountText => string.Format(Strings.GroupCountFormat, Count);
 }

@@ -83,6 +83,14 @@ public sealed partial class ItemDetailViewModel(
 
     partial void OnQuantityChanged(double value) => OnPropertyChanged(nameof(QuantityText));
 
+    private const int MaxQuantity = 999;
+
+    [RelayCommand]
+    private void IncreaseQuantity() => Quantity = Math.Min(MaxQuantity, (int)Quantity + 1);
+
+    [RelayCommand]
+    private void DecreaseQuantity() => Quantity = Math.Max(1, (int)Quantity - 1);
+
     public void ApplyQueryAttributes(IDictionary<string, object> query)
     {
         Guid? id = query.TryGetValue("id", out var value) && Guid.TryParse(value?.ToString(), out var parsed)
@@ -156,6 +164,9 @@ public sealed partial class ItemDetailViewModel(
         await items.SaveItemAsync(item);
         await navigation.GoBackAsync();
     });
+
+    [RelayCommand]
+    private Task GoBackAsync() => navigation.GoBackAsync();
 
     [RelayCommand]
     private Task DeleteAsync() => RunAsync(async () =>

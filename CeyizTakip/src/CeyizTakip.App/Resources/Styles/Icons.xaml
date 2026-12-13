@@ -18,6 +18,9 @@
     <x:String x:Key="IconHeartPlus">M12 20l-7.5 -7.428a5 5 0 1 1 7.5 -6.566a5 5 0 1 1 7.96 6.053 M16 19h6 M19 16v6</x:String>
     <x:String x:Key="IconCalendar">M4 7a2 2 0 0 1 2 -2h12a2 2 0 0 1 2 2v12a2 2 0 0 1 -2 2h-12a2 2 0 0 1 -2 -2v-12z M16 3v4 M8 3v4 M4 11h16</x:String>
     <x:String x:Key="IconCheck">M5 12l5 5l10 -10</x:String>
+    <x:String x:Key="IconPlus">M12 5l0 14 M5 12l14 0</x:String>
+    <x:String x:Key="IconMinus">M5 12l14 0</x:String>
+    <x:String x:Key="IconArrowLeft">M5 12l14 0 M5 12l6 6 M5 12l6 -6</x:String>
 
     <!-- Simge çizgisi: çizim alanına sığdırılır, kalınlık ekranda sabit kalır -->
     <Style x:Key="Icon" TargetType="Path">
@@ -30,6 +33,11 @@
         <Setter Property="HeightRequest" Value="20" />
         <Setter Property="VerticalOptions" Value="Center" />
         <Setter Property="HorizontalOptions" Value="Center" />
+    </Style>
+
+    <!-- IconButton (yuvarlak çerçeveli düğme) içindeki simge -->
+    <Style x:Key="ButtonIcon" TargetType="Path" BasedOn="{StaticResource Icon}">
+        <Setter Property="Stroke" Value="{toolkit:AppThemeResource TextPrimary}" />
     </Style>
 
     <!-- FieldBorder içindeki alanın solundaki simge -->

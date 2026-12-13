@@ -31,6 +31,10 @@ public sealed partial class ListsViewModel(IItemService items, INavigationServic
     [ObservableProperty]
     public partial string BoughtTabText { get; set; } = string.Format(Strings.BoughtTabFormat, 0);
 
+    /// <summary>Başlığın yanındaki özet: "18 eksik • 34 alındı".</summary>
+    [ObservableProperty]
+    public partial string SummaryText { get; set; } = string.Format(Strings.ListsSummaryFormat, 0, 0);
+
     [ObservableProperty]
     public partial bool IsEmpty { get; set; }
 
@@ -134,6 +138,7 @@ public sealed partial class ListsViewModel(IItemService items, INavigationServic
         var toBuy = _items.Count(i => i.Status == ItemStatus.ToBuy);
         ToBuyTabText = string.Format(Strings.ToBuyTabFormat, toBuy);
         BoughtTabText = string.Format(Strings.BoughtTabFormat, _items.Count - toBuy);
+        SummaryText = string.Format(Strings.ListsSummaryFormat, toBuy, _items.Count - toBuy);
 
         var status = ShowBought ? ItemStatus.Bought : ItemStatus.ToBuy;
         var visible = _items.Where(i => i.Status == status);
@@ -151,7 +156,7 @@ public sealed partial class ListsViewModel(IItemService items, INavigationServic
             .GroupBy(i => i.CategoryId is { } id && categoryById.ContainsKey(id) ? id : (Guid?)null)
             .OrderBy(g => g.Key is { } id ? categoryById[id].SortOrder : int.MaxValue)
             .Select(g => new ItemGroup(
-                g.Key is { } id ? $"{categoryById[id].Icon} {categoryById[id].Name}".Trim() : Strings.Uncategorized,
+                g.Key is { } id ? categoryById[id].Name : Strings.Uncategorized,
                 g.Select(i => new ItemRow(i))))
             .ToList();
 

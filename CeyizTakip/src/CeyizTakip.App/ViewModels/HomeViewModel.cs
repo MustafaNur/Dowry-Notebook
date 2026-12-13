@@ -36,8 +36,31 @@ public sealed partial class HomeViewModel(
     public partial string CountdownSuffix { get; set; } = string.Empty;
 
     /// <summary>Gösterge için 0–1 arası oran.</summary>
+    /// <summary>Başlık üstündeki etiket: "DÜĞÜNE 182 GÜN KALDI" (Türkçe büyük harf).</summary>
+    [ObservableProperty]
+    public partial string CountdownOverline { get; set; } = string.Empty;
+
     [ObservableProperty]
     public partial double CompletionRatio { get; set; }
+
+    // İlerleme çizgisi: dolu ve boş kısmın oranı (yıldız genişlik)
+    [ObservableProperty]
+    public partial GridLength CompletionWidth { get; set; } = new(0, GridUnitType.Star);
+
+    [ObservableProperty]
+    public partial GridLength CompletionRestWidth { get; set; } = new(1, GridUnitType.Star);
+
+    [ObservableProperty]
+    public partial int TotalCount { get; set; }
+
+    [ObservableProperty]
+    public partial int BoughtCount { get; set; }
+
+    [ObservableProperty]
+    public partial int RemainingCount { get; set; }
+
+    [ObservableProperty]
+    public partial string CategoryCountText { get; set; } = string.Empty;
 
     [ObservableProperty]
     public partial string CompletionPercentText { get; set; } = string.Format(Strings.CompletionPercentFormat, 0);
@@ -123,6 +146,9 @@ public sealed partial class HomeViewModel(
     [RelayCommand]
     private Task OpenListsAsync() => navigation.GoToListsAsync();
 
+    [RelayCommand]
+    private Task OpenBudgetAsync() => navigation.GoToBudgetAsync();
+
     /// <summary>Çeyiz bilgisini (tarih, bütçe) ve ürünleri sunucudan çeker.</summary>
     private async Task SyncAsync(bool showError)
     {
@@ -185,12 +211,18 @@ public sealed partial class HomeViewModel(
             0 => (Strings.WeddingIsToday, string.Empty, string.Empty),
             int days => (Strings.DaysLeftPrefix, string.Format(Strings.DaysLeftFormat, days), Strings.DaysLeftSuffix)
         };
+        CountdownOverline = TurkishText.ToUpper((CountdownPrefix + CountdownValue + CountdownSuffix).Trim());
 
         // Tamamlanma
         var completion = BudgetCalculator.CompletionOf(allItems);
         CompletionRatio = completion.Total == 0 ? 0 : (double)completion.Bought / completion.Total;
         CompletionPercentText = string.Format(Strings.CompletionPercentFormat, completion.Percent);
         CompletionCountText = string.Format(Strings.CompletionCountFormat, completion.Bought, completion.Total);
+        CompletionWidth = new GridLength(CompletionRatio, GridUnitType.Star);
+        CompletionRestWidth = new GridLength(1 - CompletionRatio, GridUnitType.Star);
+        TotalCount = completion.Total;
+        BoughtCount = completion.Bought;
+        RemainingCount = completion.Total - completion.Bought;
 
         // Bütçe
         SpentText = Money.FormatWhole(summary.Spent);
@@ -209,6 +241,7 @@ public sealed partial class HomeViewModel(
                 ? new CategoryTile(c.Icon ?? string.Empty, c.Name, p)
                 : new CategoryTile("📦", Strings.Uncategorized, p))
             .ToList();
+        CategoryCountText = string.Format(Strings.CategoryJourneyCountFormat, Categories.Count);
 
         // Öne çıkan alınacaklar
         Featured = BudgetCalculator.FeaturedToBuy(allItems, couple.WeddingDate, today)

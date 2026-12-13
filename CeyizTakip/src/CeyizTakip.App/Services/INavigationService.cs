@@ -11,6 +11,9 @@ public interface INavigationService
     /// <summary>Alt menüde "Listeler" sekmesine geçer.</summary>
     Task GoToListsAsync();
 
+    /// <summary>Alt menüde "Bütçe" sekmesine geçer.</summary>
+    Task GoToBudgetAsync();
+
     /// <summary>Ürün detayını açar. id boşsa yeni ürün.</summary>
     Task GoToItemAsync(Guid? id);
 
