@@ -9,8 +9,10 @@ namespace CeyizTakip.App.ViewModels;
 /// <summary>
 /// Listeler: üstte "Alınacaklar / Alınanlar" sekmeleri, altta kategoriye göre gruplu ürünler.
 /// Veri cihazdaki kopyadan okunur; aşağı çekince sunucuyla eşitlenir.
+/// Kategoriler ekranından gelinirse liste o kategoriye süzülür (sorgu parametresi "category").
 /// </summary>
-public sealed partial class ListsViewModel(IItemService items, INavigationService navigation) : BaseViewModel
+public sealed partial class ListsViewModel(IItemService items, INavigationService navigation)
+    : BaseViewModel, IQueryAttributable
 {
     private IReadOnlyList<Item> _items = [];
     private IReadOnlyList<Category> _categories = [];
@@ -42,6 +44,28 @@ public sealed partial class ListsViewModel(IItemService items, INavigationServic
     public partial bool IsRefreshing { get; set; }
 
     public string EmptyText => ShowBought ? Strings.EmptyBought : Strings.EmptyToBuy;
+
+    /// <summary>Süzülen kategori. <see cref="Guid.Empty"/> = kategorisiz ürünler; boşsa süzgeç yok.</summary>
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(HasCategoryFilter))]
+    public partial Guid? FilterCategoryId { get; set; }
+
+    public bool HasCategoryFilter => FilterCategoryId is not null;
+
+    [ObservableProperty]
+    public partial string FilterCategoryName { get; set; } = string.Empty;
+
+    /// <summary>Shell, "//main/lists?category=..." ile gelindiğinde çağırır.</summary>
+    public void ApplyQueryAttributes(IDictionary<string, object> query)
+    {
+        if (query.TryGetValue(Routes.CategoryParameter, out var value))
+            FilterCategoryId = Guid.TryParse(value?.ToString(), out var id) ? id : null;
+    }
+
+    partial void OnFilterCategoryIdChanged(Guid? value) => Rebuild();
+
+    [RelayCommand]
+    private void ClearCategoryFilter() => FilterCategoryId = null;
 
     /// <summary>Sayfa görünürken çağrılır: yerel veriyi gösterir, ilk seferde arka planda eşitler.</summary>
     public async Task OnAppearingAsync()
@@ -135,13 +159,27 @@ public sealed partial class ListsViewModel(IItemService items, INavigationServic
 
     private void Rebuild()
     {
-        var toBuy = _items.Count(i => i.Status == ItemStatus.ToBuy);
+        var categoryById = _categories.ToDictionary(c => c.Id);
+
+        // Kategori süzgeci: sayılar ve liste yalnızca o kategoriden
+        var filtered = FilterCategoryId switch
+        {
+            null => _items,
+            { } id when id == Guid.Empty =>
+                _items.Where(i => i.CategoryId is not { } c || !categoryById.ContainsKey(c)).ToList(),
+            { } id => _items.Where(i => i.CategoryId == id).ToList()
+        };
+        FilterCategoryName = FilterCategoryId is { } fid && categoryById.TryGetValue(fid, out var fc)
+            ? fc.Name
+            : Strings.Uncategorized;
+
+        var toBuy = filtered.Count(i => i.Status == ItemStatus.ToBuy);
         ToBuyTabText = string.Format(Strings.ToBuyTabFormat, toBuy);
-        BoughtTabText = string.Format(Strings.BoughtTabFormat, _items.Count - toBuy);
-        SummaryText = string.Format(Strings.ListsSummaryFormat, toBuy, _items.Count - toBuy);
+        BoughtTabText = string.Format(Strings.BoughtTabFormat, filtered.Count - toBuy);
+        SummaryText = string.Format(Strings.ListsSummaryFormat, toBuy, filtered.Count - toBuy);
 
         var status = ShowBought ? ItemStatus.Bought : ItemStatus.ToBuy;
-        var visible = _items.Where(i => i.Status == status);
+        var visible = filtered.Where(i => i.Status == status);
 
         // Alınacaklarda: yaklaşan son tarih önce, sonra öncelik, sonra ad.
         var ordered = ShowBought
@@ -151,7 +189,6 @@ public sealed partial class ListsViewModel(IItemService items, INavigationServic
                 .ThenBy(i => i.Priority)   // High, Normal, Low
                 .ThenBy(i => i.Name, StringComparer.Create(TurkishCulture, true));
 
-        var categoryById = _categories.ToDictionary(c => c.Id);
         Groups = ordered
             .GroupBy(i => i.CategoryId is { } id && categoryById.ContainsKey(id) ? id : (Guid?)null)
             .OrderBy(g => g.Key is { } id ? categoryById[id].SortOrder : int.MaxValue)

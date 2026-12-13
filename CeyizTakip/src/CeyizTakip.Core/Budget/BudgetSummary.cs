@@ -32,3 +32,10 @@ public sealed record Completion(int Bought, int Total)
 
 /// <summary>Bir kategorideki alınan / toplam ürün sayısı.</summary>
 public sealed record CategoryProgress(Guid? CategoryId, int Bought, int Total);
+
+/// <summary>
+/// Kategoriler ekranındaki kart: alınan / toplam ürün sayısı ve tutar
+/// (alınanlar gerçek fiyatla, alınacaklar tahmini fiyatla; adetle çarpılmış).
+/// <see cref="CategoryId"/> boşsa kategorisiz ürünlerdir.
+/// </summary>
+public sealed record CategoryOverview(Guid? CategoryId, int Bought, int Total, decimal Amount);

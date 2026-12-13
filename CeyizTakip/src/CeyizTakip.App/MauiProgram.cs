@@ -25,6 +25,13 @@ public static class MauiProgram
         builder
             .UseMauiApp<App>()
             .UseMauiCommunityToolkit()
+            .ConfigureMauiHandlers(handlers =>
+            {
+#if ANDROID
+                // Alt menü yazıları Lato olsun (bkz. Platforms/Android/TabBarFontShellRenderer.cs)
+                handlers.AddHandler<Shell, TabBarFontShellRenderer>();
+#endif
+            })
             .ConfigureFonts(fonts =>
             {
                 // "Contemporary Heirloom" tasarım dili.
@@ -101,6 +108,8 @@ public static class MauiProgram
         services.AddTransient<ItemDetailViewModel>();
         services.AddTransient<BudgetPage>();
         services.AddTransient<BudgetViewModel>();
+        services.AddTransient<CategoriesPage>();
+        services.AddTransient<CategoriesViewModel>();
         services.AddTransient<SettingsPage>();
         services.AddTransient<SettingsViewModel>();
     }

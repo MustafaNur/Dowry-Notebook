@@ -21,6 +21,8 @@
     <x:String x:Key="IconPlus">M12 5l0 14 M5 12l14 0</x:String>
     <x:String x:Key="IconMinus">M5 12l14 0</x:String>
     <x:String x:Key="IconArrowLeft">M5 12l14 0 M5 12l6 6 M5 12l6 -6</x:String>
+    <x:String x:Key="IconArrowRight">M5 12l14 0 M13 18l6 -6 M13 6l6 6</x:String>
+    <x:String x:Key="IconX">M18 6l-12 12 M6 6l12 12</x:String>
 
     <!-- Simge çizgisi: çizim alanına sığdırılır, kalınlık ekranda sabit kalır -->
     <Style x:Key="Icon" TargetType="Path">

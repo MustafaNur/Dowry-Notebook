@@ -12,8 +12,9 @@ public static class Strings
     public const string Retry = "Tekrar dene";
 
     // Sekmeler
-    public const string TabHome = "Ana sayfa";
-    public const string TabLists = "Listeler";
+    public const string TabHome = "Yolculuk";
+    public const string TabCategories = "Kategoriler";
+    public const string TabLists = "Liste";
     public const string TabBudget = "Bütçe";
     public const string TabSettings = "Ayarlar";
     public const string ComingSoon = "Bu ekran bir sonraki adımda hazırlanacak.";
@@ -97,17 +98,11 @@ public static class Strings
     public const string JourneyTotal = "Toplam ürün";
     public const string JourneyBought = "Alınan";
     public const string JourneyRemaining = "Kalan";
-    public const string CategoryJourneyHeader = "Kategori yolculuğu";
-    public const string CategoryJourneyCountFormat = "{0} kategori";
-    public const string CategoryBoughtFormat = "{0} alındı";
-    public const string CategoryRemainingFormat = "{0} kalan";
-    public const string CategoryCompleteFormat = "Tamamlandı • %{0}";
     public const string CategoryEmpty = "Henüz ürün eklenmedi";
     public const string BudgetSnapshotOverline = "BÜTÇE ÖZETİ";
     public const string BudgetDetail = "Detay";
     public const string GoToList = "Listeye git";
     public const string SeeAll = "Tümü";
-    public const string CategoryCountFormat = "{0}/{1}";
     public const string FeaturedHeader = "Öne çıkan alınacaklar";
     public const string FeaturedEmpty = "Alınacak ürün kalmadı. Tebrikler!";
     public const string ItemDaysLeftFormat = "{0} gün kaldı";
@@ -133,7 +128,15 @@ public static class Strings
     public const string BudgetCategoriesEmpty = "Fiyatı girilmiş ürün yok. Ürünlere tahmini fiyat ekledikçe dağılım burada görünür.";
     public const string PercentFormat = "%{0}";
 
+    // Kategoriler
+    public const string CategoriesOverline = "ÇEYİZ KATEGORİLERİ";
+    public const string CategoriesTitle = "Kategoriler";
+    public const string CategoriesSummaryFormat = "{0} kategori • {1} ürün";
+    public const string CategoryProgressFormat = "{0} / {1} alındı";
+    public const string CategoriesEmpty = "Henüz kategori yok. Kurulumda hazır listeden seçtiğiniz kategoriler burada görünür.";
+
     // Listeler
+    public const string ClearCategoryFilter = "Kategori süzgecini kaldır";
     public const string ListsOverline = "ÇEYİZ & EV LİSTESİ";
     public const string ListsTitle = "Alışveriş listesi";
     public const string ListsSummaryFormat = "{0} eksik • {1} alındı";

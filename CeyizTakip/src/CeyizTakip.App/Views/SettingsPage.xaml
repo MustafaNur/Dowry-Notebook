@@ -14,6 +14,14 @@
     <ScrollView>
         <VerticalStackLayout Padding="24,20,24,40" Spacing="16">
 
+            <Border Style="{StaticResource IconButton}" HorizontalOptions="Start"
+                    SemanticProperties.Description="{x:Static s:Strings.Back}">
+                <Border.GestureRecognizers>
+                    <TapGestureRecognizer Command="{Binding GoBackCommand}" />
+                </Border.GestureRecognizers>
+                <Path Data="{StaticResource IconArrowLeft}" Style="{StaticResource ButtonIcon}" />
+            </Border>
+
             <VerticalStackLayout Spacing="4">
                 <Label Text="{x:Static s:Strings.SettingsOverline}" Style="{StaticResource Overline}" />
                 <Label Text="{x:Static s:Strings.TabSettings}" Style="{StaticResource Title}" />

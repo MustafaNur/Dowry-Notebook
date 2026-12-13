@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Kategoriler (tasarım: Dowry-Notebook-Design/kategoriler). Tasarımdaki oda açıklamaları MVP dışında;
+     karta dokununca Liste sekmesi o kategoriye süzülür. -->
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:toolkit="http://schemas.microsoft.com/dotnet/2022/maui/toolkit"
+             xmlns:vm="clr-namespace:CeyizTakip.App.ViewModels"
+             xmlns:s="clr-namespace:CeyizTakip.App.Resources.Strings"
+             x:Class="CeyizTakip.App.Views.CategoriesPage"
+             x:DataType="vm:CategoriesViewModel"
+             Shell.NavBarIsVisible="False"
+             Title="{x:Static s:Strings.TabCategories}">
+
+    <Grid RowDefinitions="Auto,Auto,*">
+
+        <!-- ===== Başlık: üst etiket, sayfa adı, özet ===== -->
+        <VerticalStackLayout Padding="24,20,24,8" Spacing="4">
+            <Label Text="{x:Static s:Strings.CategoriesOverline}" Style="{StaticResource Overline}" />
+            <Label Text="{x:Static s:Strings.CategoriesTitle}" Style="{StaticResource Title}" />
+            <Label Text="{Binding SummaryText}" Style="{StaticResource MoneySmall}"
+                   TextColor="{toolkit:AppThemeResource TextSecondary}" />
+        </VerticalStackLayout>
+
+        <Label Grid.Row="1" Text="{Binding ErrorMessage}" IsVisible="{Binding HasError}"
+               Style="{StaticResource ErrorText}" Padding="24,8" />
+
+        <!-- Aşağı çekince sunucuyla eşitler -->
+        <RefreshView Grid.Row="2" IsRefreshing="{Binding IsRefreshing}" Command="{Binding RefreshCommand}">
+            <CollectionView ItemsSource="{Binding Categories}" SelectionMode="None">
+
+                <CollectionView.EmptyView>
+                    <Label Text="{x:Static s:Strings.CategoriesEmpty}" Style="{StaticResource Muted}"
+                           HorizontalTextAlignment="Center" Padding="32,48" />
+                </CollectionView.EmptyView>
+
+                <!-- Kategori kartı: ad ve tutar · ilerleme çizgisi · alınan / toplam ve ok -->
+                <CollectionView.ItemTemplate>
+                    <DataTemplate x:DataType="vm:CategoryCard">
+                        <Grid Padding="24,6">
+                            <Border Style="{StaticResource Card}" Padding="20">
+                                <Border.GestureRecognizers>
+                                    <TapGestureRecognizer
+                                        Command="{Binding OpenCategoryCommand, Source={RelativeSource AncestorType={x:Type vm:CategoriesViewModel}}, x:DataType=vm:CategoriesViewModel}"
+                                        CommandParameter="{Binding .}" />
+                                </Border.GestureRecognizers>
+
+                                <VerticalStackLayout Spacing="14">
+                                    <Grid ColumnDefinitions="*,Auto" ColumnSpacing="12">
+                                        <Label Text="{Binding Name}" Style="{StaticResource Header}"
+                                               LineBreakMode="TailTruncation" VerticalOptions="Center" />
+                                        <Label Grid.Column="1" Text="{Binding AmountText}" Style="{StaticResource Money}"
+                                               TextColor="{toolkit:AppThemeResource Primary}" VerticalOptions="Center" />
+                                    </Grid>
+
+                                    <!-- İlerleme: yulaf zemin üstünde adaçayı dolgu -->
+                                    <Border StrokeThickness="0" StrokeShape="RoundRectangle 3" HeightRequest="6"
+                                            BackgroundColor="{toolkit:AppThemeResource Border}">
+                                        <Grid ColumnSpacing="0">
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="{Binding DoneWidth}" />
+                                                <ColumnDefinition Width="{Binding RestWidth}" />
+                                            </Grid.ColumnDefinitions>
+                                            <BoxView Color="{toolkit:AppThemeResource Sage}" />
+                                        </Grid>
+                                    </Border>
+
+                                    <Grid ColumnDefinitions="*,Auto" ColumnSpacing="12">
+                                        <HorizontalStackLayout Spacing="6" VerticalOptions="Center">
+                                            <Path Data="{StaticResource IconCheck}" Style="{StaticResource Icon}"
+                                                  Stroke="{toolkit:AppThemeResource Success}" WidthRequest="16" HeightRequest="16"
+                                                  IsVisible="{Binding IsComplete}" />
+                                            <Label Text="{Binding ProgressText}" Style="{StaticResource Muted}" FontSize="13"
+                                                   IsVisible="{Binding HasItems}" VerticalOptions="Center" />
+                                            <Label Text="{x:Static s:Strings.CategoryEmpty}" Style="{StaticResource Muted}" FontSize="13"
+                                                   IsVisible="{Binding IsEmpty}" VerticalOptions="Center" />
+                                        </HorizontalStackLayout>
+                                        <Path Grid.Column="1" Data="{StaticResource IconArrowRight}" Style="{StaticResource Icon}"
+                                              Stroke="{toolkit:AppThemeResource Primary}" WidthRequest="18" HeightRequest="18" />
+                                    </Grid>
+                                </VerticalStackLayout>
+                            </Border>
+                        </Grid>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+
+                <CollectionView.Footer>
+                    <BoxView HeightRequest="16" Color="{toolkit:AppThemeResource Clear}" />
+                </CollectionView.Footer>
+            </CollectionView>
+        </RefreshView>
+    </Grid>
+</ContentPage>

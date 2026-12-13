@@ -300,4 +300,60 @@ public class BudgetCalculatorTests
         Assert.Contains(new CategoryProgress(bedroom, 1, 1), result);
         Assert.Contains(new CategoryProgress(null, 0, 1), result);
     }
+
+    // --- Kategoriler ekranı ---
+
+    private static Category NewCategory(int sortOrder, bool deleted = false) => new()
+    {
+        Id = Guid.NewGuid(), Name = "Kategori", SortOrder = sortOrder,
+        DeletedAt = deleted ? DateTimeOffset.UtcNow : null
+    };
+
+    [Fact]
+    public void Overview_ListsAllCategoriesInSortOrderWithCountsAndAmount()
+    {
+        var bedroom = NewCategory(2);
+        var kitchen = NewCategory(1);
+        var empty = NewCategory(3);
+        var items = new[]
+        {
+            NewItem(ItemStatus.Bought, est: 100m, act: 80m, qty: 2, categoryId: kitchen.Id),   // 160
+            NewItem(ItemStatus.ToBuy, est: 50m, qty: 3, categoryId: kitchen.Id),               // 150
+            NewItem(ItemStatus.ToBuy, est: 999m, categoryId: kitchen.Id, deleted: true),       // sayılmaz
+            NewItem(ItemStatus.ToBuy, categoryId: bedroom.Id)                                  // fiyatsız
+        };
+
+        var result = BudgetCalculator.Overview([bedroom, kitchen, empty], items);
+
+        Assert.Equal(
+            [
+                new CategoryOverview(kitchen.Id, 1, 2, 310m),
+                new CategoryOverview(bedroom.Id, 0, 1, 0m),
+                new CategoryOverview(empty.Id, 0, 0, 0m)
+            ],
+            result);
+    }
+
+    [Fact]
+    public void Overview_PutsUncategorizedAndOrphanItemsLast()
+    {
+        var kitchen = NewCategory(1);
+        var removed = NewCategory(2, deleted: true);
+        var items = new[]
+        {
+            NewItem(ItemStatus.Bought, est: 10m),                            // kategorisiz
+            NewItem(ItemStatus.ToBuy, est: 20m, categoryId: removed.Id),     // silinmiş kategori
+            NewItem(ItemStatus.ToBuy, est: 5m, categoryId: Guid.NewGuid())   // bilinmeyen kategori
+        };
+
+        var result = BudgetCalculator.Overview([kitchen, removed], items);
+
+        Assert.Equal(2, result.Count);
+        Assert.Equal(new CategoryOverview(kitchen.Id, 0, 0, 0m), result[0]);
+        Assert.Equal(new CategoryOverview(null, 1, 3, 35m), result[1]);
+    }
+
+    [Fact]
+    public void Overview_WithoutUncategorizedItems_HasNoExtraRow()
+        => Assert.Single(BudgetCalculator.Overview([NewCategory(1)], []));
 }

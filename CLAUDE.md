@@ -119,13 +119,14 @@ Bu fonksiyonların hepsinin birim testi olmalıdır.
 1. **Giriş / Kayıt**
 2. **Eşleşme**: "Yeni çeyiz oluştur" veya "Davet koduyla katıl"
 3. **Kurulum**: düğün tarihi, bütçe, şablondan kategori/ürün seçimi
-4. **Ana sayfa**: geri sayım, bütçe kartı, öne çıkan alınacaklar
-5. **Listeler**: üstte "Alınacaklar / Alınanlar" sekmeleri, kategoriye göre gruplu; tek dokunuşla durum değiştirme
-6. **Ürün detayı**: ekle / düzenle / sil
-7. **Bütçe**: özet + kategori dağılımı
-8. **Ayarlar**: düğün tarihi, bütçe, davet kodunu gösterme, çıkış
+4. **Yolculuk** (ana sayfa): geri sayım, tamamlanma, bütçe özeti, öne çıkan alınacaklar
+5. **Kategoriler**: her kategori için tutar ve alınan / toplam; karta dokununca Liste o kategoriye süzülür
+6. **Liste**: üstte "Alınacaklar / Alınanlar" sekmeleri, kategoriye göre gruplu; tek dokunuşla durum değiştirme
+7. **Ürün detayı**: ekle / düzenle / sil
+8. **Bütçe**: özet + kategori dağılımı
+9. **Ayarlar**: düğün tarihi, bütçe, davet kodunu gösterme, çıkış. Sekme değil; Yolculuk'taki baş harf düğmesinden açılır.
 
-Alt menü (TabBar): Ana sayfa · Listeler · Bütçe · Ayarlar.
+Alt menü (TabBar): Yolculuk · Kategoriler · Liste · Bütçe (tasarım: `Dowry-Notebook-Design/`).
 
 ## 10. Kod kuralları
 

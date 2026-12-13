@@ -17,7 +17,11 @@ public sealed class NavigationService(
         return GoAsync($"//{Routes.Main}");
     }
 
-    public Task GoToListsAsync() => GoAsync($"//{Routes.Main}/{Routes.Lists}");
+    // Süzgeç her geçişte açıkça gönderilir (boş değer = süzgeç yok); yoksa önceki süzgeç kalırdı.
+    public Task GoToListsAsync(Guid? categoryId = null) =>
+        GoAsync($"//{Routes.Main}/{Routes.Lists}?{Routes.CategoryParameter}={categoryId}");
+
+    public Task GoToSettingsAsync() => GoAsync(Routes.Settings);
 
     public Task GoToBudgetAsync() => GoAsync($"//{Routes.Main}/{Routes.Budget}");
 
@@ -56,7 +60,14 @@ public static class Routes
     public const string Setup = "setup";
     public const string Main = "main";
     public const string Lists = "lists";
+    public const string Categories = "categories";
     public const string Budget = "budget";
+
+    /// <summary>Liste sekmesine giderken kategori süzgecinin sorgu parametresi.</summary>
+    public const string CategoryParameter = "category";
+
+    /// <summary>Sekmelerin üstüne açılan ayarlar (AppShell.xaml.cs'te kayıtlı).</summary>
+    public const string Settings = "settings";
 
     /// <summary>Sekmelerin üstüne açılan ürün detayı (AppShell.xaml.cs'te kayıtlı).</summary>
     public const string Item = "item";

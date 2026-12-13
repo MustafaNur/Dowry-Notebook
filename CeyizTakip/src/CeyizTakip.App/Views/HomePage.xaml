@@ -16,7 +16,7 @@
             <ScrollView>
                 <VerticalStackLayout Padding="24,20,24,104" Spacing="32">
 
-                    <!-- ===== Karşılama: geri sayım etiketi, selam, çift adı, baş harfler ===== -->
+                    <!-- ===== Karşılama: geri sayım etiketi, selam, çift adı; baş harf düğmesi Ayarlar'ı açar ===== -->
                     <Grid ColumnDefinitions="*,Auto" ColumnSpacing="16">
                         <VerticalStackLayout Spacing="6">
                             <HorizontalStackLayout Spacing="8">
@@ -31,7 +31,11 @@
                         <Border Grid.Column="1" StrokeThickness="1" StrokeShape="Ellipse"
                                 Stroke="{toolkit:AppThemeResource Border}"
                                 WidthRequest="52" HeightRequest="52" VerticalOptions="Start"
-                                BackgroundColor="{toolkit:AppThemeResource Surface}">
+                                BackgroundColor="{toolkit:AppThemeResource Surface}"
+                                SemanticProperties.Description="{x:Static s:Strings.TabSettings}">
+                            <Border.GestureRecognizers>
+                                <TapGestureRecognizer Command="{Binding OpenSettingsCommand}" />
+                            </Border.GestureRecognizers>
                             <Label Text="{Binding Initials}" FontFamily="SerifSemiBold" FontSize="20"
                                    TextColor="{toolkit:AppThemeResource PrimaryDark}"
                                    HorizontalOptions="Center" VerticalOptions="Center" />
@@ -101,75 +105,6 @@
                                     </VerticalStackLayout>
                                 </Grid>
                             </Border>
-
-                            <!-- Kategori yolculuğu -->
-                            <VerticalStackLayout Spacing="12" IsVisible="{Binding HasCategories}">
-                                <BoxView Style="{StaticResource Divider}" />
-                                <Grid ColumnDefinitions="*,Auto">
-                                    <Label Text="{x:Static s:Strings.CategoryJourneyHeader}" Style="{StaticResource Header}" />
-                                    <Label Grid.Column="1" Text="{Binding CategoryCountText}" Style="{StaticResource Muted}"
-                                           FontSize="13" VerticalOptions="Center" />
-                                </Grid>
-
-                                <VerticalStackLayout Spacing="8" BindableLayout.ItemsSource="{Binding Categories}">
-                                    <BindableLayout.ItemTemplate>
-                                        <DataTemplate x:DataType="vm:CategoryTile">
-                                            <Border Stroke="{toolkit:AppThemeResource Border}" StrokeThickness="1"
-                                                    StrokeShape="RoundRectangle 12" Padding="14,12"
-                                                    BackgroundColor="{toolkit:AppThemeResource Background}">
-                                                <Border.Triggers>
-                                                    <!-- Tamamlanan kategori: adaçayı zemin -->
-                                                    <DataTrigger TargetType="Border" Binding="{Binding IsComplete}" Value="True">
-                                                        <Setter Property="BackgroundColor" Value="{toolkit:AppThemeResource SuccessTint}" />
-                                                        <Setter Property="StrokeThickness" Value="0" />
-                                                    </DataTrigger>
-                                                </Border.Triggers>
-                                                <Border.GestureRecognizers>
-                                                    <TapGestureRecognizer
-                                                        Command="{Binding OpenListsCommand, Source={RelativeSource AncestorType={x:Type vm:HomeViewModel}}, x:DataType=vm:HomeViewModel}" />
-                                                </Border.GestureRecognizers>
-
-                                                <VerticalStackLayout Spacing="8">
-                                                    <Grid ColumnDefinitions="*,Auto" ColumnSpacing="8">
-                                                        <HorizontalStackLayout Spacing="8">
-                                                            <Path Data="{StaticResource IconCheck}" Style="{StaticResource Icon}"
-                                                                  Stroke="{toolkit:AppThemeResource Success}" WidthRequest="16" HeightRequest="16"
-                                                                  IsVisible="{Binding IsComplete}" />
-                                                            <Label Text="{Binding Name}" FontFamily="SansSemiBold" FontSize="15"
-                                                                   LineBreakMode="TailTruncation" VerticalOptions="Center" />
-                                                        </HorizontalStackLayout>
-                                                        <Label Grid.Column="1" Text="{Binding PercentText}" Style="{StaticResource MoneySmall}"
-                                                               TextColor="{toolkit:AppThemeResource Primary}" VerticalOptions="Center"
-                                                               IsVisible="{Binding IsInProgress}" />
-                                                        <Label Grid.Column="1" Text="{Binding CompleteText}" Style="{StaticResource MoneySmall}"
-                                                               TextColor="{toolkit:AppThemeResource Success}" VerticalOptions="Center"
-                                                               IsVisible="{Binding IsComplete}" />
-                                                    </Grid>
-
-                                                    <Border StrokeThickness="0" StrokeShape="RoundRectangle 3" HeightRequest="6"
-                                                            BackgroundColor="{toolkit:AppThemeResource Border}" IsVisible="{Binding HasItems}">
-                                                        <Grid ColumnSpacing="0">
-                                                            <Grid.ColumnDefinitions>
-                                                                <ColumnDefinition Width="{Binding DoneWidth}" />
-                                                                <ColumnDefinition Width="{Binding RestWidth}" />
-                                                            </Grid.ColumnDefinitions>
-                                                            <BoxView Color="{toolkit:AppThemeResource Sage}" />
-                                                        </Grid>
-                                                    </Border>
-
-                                                    <Grid ColumnDefinitions="*,Auto" IsVisible="{Binding HasItems}">
-                                                        <Label Text="{Binding BoughtText}" Style="{StaticResource Muted}" FontSize="13" />
-                                                        <Label Grid.Column="1" Text="{Binding RemainingText}" Style="{StaticResource Muted}" FontSize="13" />
-                                                    </Grid>
-
-                                                    <Label Text="{x:Static s:Strings.CategoryEmpty}" Style="{StaticResource Muted}" FontSize="13"
-                                                           IsVisible="{Binding IsEmpty}" />
-                                                </VerticalStackLayout>
-                                            </Border>
-                                        </DataTemplate>
-                                    </BindableLayout.ItemTemplate>
-                                </VerticalStackLayout>
-                            </VerticalStackLayout>
 
                             <!-- Bütçe özeti: dokununca Bütçe sekmesi -->
                             <Border BackgroundColor="{toolkit:AppThemeResource SurfaceSunken}" StrokeThickness="0"

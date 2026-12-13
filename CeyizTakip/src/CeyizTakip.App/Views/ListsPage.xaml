@@ -10,7 +10,7 @@
              Shell.NavBarIsVisible="False"
              Title="{x:Static s:Strings.TabLists}">
 
-    <Grid RowDefinitions="Auto,Auto,Auto,*">
+    <Grid RowDefinitions="Auto,Auto,Auto,Auto,*">
 
         <!-- ===== Başlık: üst etiket, sayfa adı, özet ve + düğmesi ===== -->
         <Grid ColumnDefinitions="*,Auto" ColumnSpacing="16" Padding="24,20,24,12">
@@ -57,11 +57,29 @@
             </HorizontalStackLayout>
         </Grid>
 
-        <Label Grid.Row="2" Text="{Binding ErrorMessage}" IsVisible="{Binding HasError}"
+        <!-- ===== Kategori süzgeci (Kategoriler ekranından gelindiyse); çarpı süzgeci kaldırır ===== -->
+        <Border Grid.Row="2" IsVisible="{Binding HasCategoryFilter}" HorizontalOptions="Start"
+                Margin="24,12,24,0" Padding="16,0,6,0" HeightRequest="36" StrokeThickness="0"
+                StrokeShape="RoundRectangle 18" BackgroundColor="{toolkit:AppThemeResource PrimaryTint}">
+            <HorizontalStackLayout Spacing="4">
+                <Label Text="{Binding FilterCategoryName}" FontFamily="SansSemiBold" FontSize="14"
+                       TextColor="{toolkit:AppThemeResource PrimaryDark}" VerticalOptions="Center" />
+                <Grid WidthRequest="32" HeightRequest="32" VerticalOptions="Center"
+                      SemanticProperties.Description="{x:Static s:Strings.ClearCategoryFilter}">
+                    <Grid.GestureRecognizers>
+                        <TapGestureRecognizer Command="{Binding ClearCategoryFilterCommand}" />
+                    </Grid.GestureRecognizers>
+                    <Path Data="{StaticResource IconX}" Style="{StaticResource Icon}"
+                          Stroke="{toolkit:AppThemeResource PrimaryDark}" WidthRequest="16" HeightRequest="16" />
+                </Grid>
+            </HorizontalStackLayout>
+        </Border>
+
+        <Label Grid.Row="3" Text="{Binding ErrorMessage}" IsVisible="{Binding HasError}"
                Style="{StaticResource ErrorText}" Padding="24,8" />
 
         <!-- Aşağı çekince sunucuyla eşitler -->
-        <RefreshView Grid.Row="3" IsRefreshing="{Binding IsRefreshing}" Command="{Binding RefreshCommand}">
+        <RefreshView Grid.Row="4" IsRefreshing="{Binding IsRefreshing}" Command="{Binding RefreshCommand}">
             <CollectionView ItemsSource="{Binding Groups}" IsGrouped="True" SelectionMode="None">
 
                 <CollectionView.EmptyView>

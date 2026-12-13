@@ -125,6 +125,29 @@ public static class BudgetCalculator
             .ToList();
 
     /// <summary>
+    /// Kategoriler ekranı: silinmemiş her kategori sıra numarasına göre (ürünü olmasa da),
+    /// en sonda da varsa kategorisiz ürünler (silinmiş ya da bilinmeyen kategoriye bağlı olanlar dahil).
+    /// </summary>
+    public static IReadOnlyList<CategoryOverview> Overview(IEnumerable<Category> categories, IEnumerable<Item> items)
+    {
+        var known = categories.Where(c => !c.IsDeleted).OrderBy(c => c.SortOrder).ToList();
+        var knownIds = known.Select(c => c.Id).ToHashSet();
+        var groups = Active(items)
+            .GroupBy(i => i.CategoryId is { } id && knownIds.Contains(id) ? id : (Guid?)null)
+            .ToDictionary(g => g.Key ?? Guid.Empty, g => g.ToList());
+
+        CategoryOverview Build(Guid? id, List<Item> list) => new(
+            id, list.Count(i => i.Status == ItemStatus.Bought), list.Count, Spent(list) + Planned(list));
+
+        var result = known
+            .Select(c => Build(c.Id, groups.TryGetValue(c.Id, out var list) ? list : []))
+            .ToList();
+        if (groups.TryGetValue(Guid.Empty, out var uncategorized))
+            result.Add(Build(null, uncategorized));
+        return result;
+    }
+
+    /// <summary>
     /// Öne çıkan alınacaklar: önce tarihi (NeededBy) yakın olanlar, sonra yüksek öncelikliler.
     /// Düğüne 30 günden az kaldıysa yüksek öncelikli ürünler <see cref="FeaturedItem.IsUrgent"/> olur ve en üste çıkar.
     /// </summary>

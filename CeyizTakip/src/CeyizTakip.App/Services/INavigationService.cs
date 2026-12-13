@@ -8,11 +8,17 @@ public interface INavigationService
     Task GoToSetupAsync();
     Task GoToMainAsync();
 
-    /// <summary>Alt menüde "Listeler" sekmesine geçer.</summary>
-    Task GoToListsAsync();
+    /// <summary>
+    /// Alt menüde "Liste" sekmesine geçer. categoryId verilirse liste o kategoriye süzülür
+    /// (<see cref="Guid.Empty"/> = kategorisiz ürünler); verilmezse süzgeç kalkar.
+    /// </summary>
+    Task GoToListsAsync(Guid? categoryId = null);
 
     /// <summary>Alt menüde "Bütçe" sekmesine geçer.</summary>
     Task GoToBudgetAsync();
+
+    /// <summary>Ayarlar sayfasını sekmelerin üstüne açar (ana sayfadaki baş harf düğmesi).</summary>
+    Task GoToSettingsAsync();
 
     /// <summary>Ürün detayını açar. id boşsa yeni ürün.</summary>
     Task GoToItemAsync(Guid? id);

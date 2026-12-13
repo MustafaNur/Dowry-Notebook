@@ -8,7 +8,7 @@ using CommunityToolkit.Mvvm.Input;
 namespace CeyizTakip.App.ViewModels;
 
 /// <summary>
-/// Ana sayfa: düğüne kalan gün, tamamlanma durumu, bütçe özeti, kategoriler ve öne çıkan alınacaklar.
+/// Ana sayfa (Yolculuk): düğüne kalan gün, tamamlanma durumu, bütçe özeti ve öne çıkan alınacaklar.
 /// Veri cihazdaki kopyadan okunur; ilk açılışta arka planda sunucuyla eşitlenir.
 /// </summary>
 public sealed partial class HomeViewModel(
@@ -60,9 +60,6 @@ public sealed partial class HomeViewModel(
     public partial int RemainingCount { get; set; }
 
     [ObservableProperty]
-    public partial string CategoryCountText { get; set; } = string.Empty;
-
-    [ObservableProperty]
     public partial string CompletionPercentText { get; set; } = string.Format(Strings.CompletionPercentFormat, 0);
 
     [ObservableProperty]
@@ -85,12 +82,6 @@ public sealed partial class HomeViewModel(
     public partial string? OverBudgetText { get; set; }
 
     public bool IsOverBudget => OverBudgetText is not null;
-
-    [ObservableProperty]
-    [NotifyPropertyChangedFor(nameof(HasCategories))]
-    public partial IReadOnlyList<CategoryTile> Categories { get; set; } = [];
-
-    public bool HasCategories => Categories.Count > 0;
 
     [ObservableProperty]
     [NotifyPropertyChangedFor(nameof(HasFeatured), nameof(IsFeaturedEmpty))]
@@ -148,6 +139,9 @@ public sealed partial class HomeViewModel(
 
     [RelayCommand]
     private Task OpenBudgetAsync() => navigation.GoToBudgetAsync();
+
+    [RelayCommand]
+    private Task OpenSettingsAsync() => navigation.GoToSettingsAsync();
 
     /// <summary>Çeyiz bilgisini (tarih, bütçe) ve ürünleri sunucudan çeker.</summary>
     private async Task SyncAsync(bool showError)
@@ -234,16 +228,8 @@ public sealed partial class HomeViewModel(
             ? string.Format(Strings.OverBudgetFormat, Money.FormatWhole(summary.Planned - summary.Remaining))
             : null;
 
-        // Kategoriler
-        var categoryById = categories.ToDictionary(c => c.Id);
-        Categories = BudgetCalculator.ProgressByCategory(allItems)
-            .Select(p => p.CategoryId is { } id && categoryById.TryGetValue(id, out var c)
-                ? new CategoryTile(c.Icon ?? string.Empty, c.Name, p)
-                : new CategoryTile("📦", Strings.Uncategorized, p))
-            .ToList();
-        CategoryCountText = string.Format(Strings.CategoryJourneyCountFormat, Categories.Count);
-
         // Öne çıkan alınacaklar
+        var categoryById = categories.ToDictionary(c => c.Id);
         Featured = BudgetCalculator.FeaturedToBuy(allItems, couple.WeddingDate, today)
             .Select(f => new FeaturedRow(
                 f,
