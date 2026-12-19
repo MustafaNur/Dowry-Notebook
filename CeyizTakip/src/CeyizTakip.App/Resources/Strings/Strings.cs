@@ -71,6 +71,11 @@ public static class Strings
     public const string SelectedCountFormat = "{0} ürün seçili";
     public const string CategoryChipFormat = "{0} {1}";
     public const string FinishSetup = "Kurulumu tamamla";
+    public const string SetupInviteHint = "Eşiniz bu kodla şimdi katılabilir; kurulumu bitirmenizi bekler.";
+    public const string SetupWaitingTitle = "Eşin kurulumu tamamlıyor";
+    public const string SetupWaitingText = "Düğün tarihi, bütçe ve liste eşin tarafından hazırlanıyor. Bitince ortak listeniz burada kendiliğinden açılır.";
+    public const string SetupWaitingCheck = "Şimdi kontrol et";
+    public const string SetupWaitingDoItMyself = "Kurulumu ben yapayım";
     public const string BudgetInvalid = "Bütçeyi rakamla yazın (ör. 250.000 veya 1.250,50).";
     public const string WeddingDateRequired = "Lütfen düğün tarihini seçin.";
     public const string WeddingDateInPast = "Düğün tarihi bugünden önce olamaz.";

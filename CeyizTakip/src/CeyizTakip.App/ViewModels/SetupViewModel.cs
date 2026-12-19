@@ -18,7 +18,12 @@ public sealed partial class SetupViewModel : BaseViewModel
     private readonly ICoupleService _couples;
     private readonly IAuthService _auth;
     private readonly INavigationService _navigation;
+    private static readonly TimeSpan PollInterval = TimeSpan.FromSeconds(5);
+    private static readonly TimeSpan CopiedDisplayTime = TimeSpan.FromSeconds(2);
+
     private Guid? _coupleId;
+    private bool _setupByMe;
+    private CancellationTokenSource? _poll;
 
     public SetupViewModel(ICoupleService couples, IAuthService auth, INavigationService navigation)
     {
@@ -70,8 +75,109 @@ public sealed partial class SetupViewModel : BaseViewModel
             return;
         }
 
+        // Shell sayfayı saklar; başka bir hesapla/çeyizle gelindiyse önceki seçim geçerli olmaz.
+        if (_coupleId != couple.Id)
+            _setupByMe = false;
         _coupleId = couple.Id;
+        InviteCode = couple.InviteCode;
+
+        // Çeyizi oluşturan eş kurulumu yapar; davetle katılan eş onu bekler.
+        IsWaitingForPartner = !_setupByMe && couple.CreatedBy != _auth.CurrentUserId;
+        if (IsWaitingForPartner)
+            StartPolling();
     });
+
+    /// <summary>Eşin kurulum bitmeden katılabilmesi için gösterilen davet kodu.</summary>
+    [ObservableProperty]
+    public partial string InviteCode { get; set; } = string.Empty;
+
+    [ObservableProperty]
+    public partial string CopyText { get; set; } = Strings.Copy;
+
+    [RelayCommand]
+    private async Task CopyInviteCodeAsync()
+    {
+        if (string.IsNullOrEmpty(InviteCode))
+            return;
+
+        await Clipboard.Default.SetTextAsync(InviteCode);
+        CopyText = Strings.Copied;
+        await Task.Delay(CopiedDisplayTime);
+        CopyText = Strings.Copy;
+    }
+
+    /// <summary>Davetle katılan eş, çeyizi oluşturan eşin kurulumu bitirmesini bekliyor.</summary>
+    [ObservableProperty]
+    public partial bool IsWaitingForPartner { get; set; }
+
+    /// <summary>Bekleme ekranındaki "Şimdi kontrol et": kurulum bittiyse ana sayfaya gider.</summary>
+    [RelayCommand]
+    private Task CheckNowAsync() => RunAsync(async () =>
+    {
+        var couple = await _couples.GetMyCoupleAsync();
+        if (couple is null || couple.WeddingDate is not null)
+        {
+            StopPolling();
+            await _navigation.GoToStartAsync();
+        }
+    });
+
+    /// <summary>Eş kurulumu yapmıyorsa katılan eş de yapabilir (sunucu ikinci kurulumu yok sayar).</summary>
+    [RelayCommand]
+    private void SetupMyself()
+    {
+        _setupByMe = true;
+        IsWaitingForPartner = false;
+        StopPolling();
+    }
+
+    /// <summary>Sayfa kapanınca bekleme kontrolünü durdurur.</summary>
+    public void StopPolling()
+    {
+        _poll?.Cancel();
+        _poll?.Dispose();
+        _poll = null;
+    }
+
+    private void StartPolling()
+    {
+        StopPolling();
+        _poll = new CancellationTokenSource();
+        _ = PollAsync(_poll.Token);
+    }
+
+    // Eşin kurulumu bitirip bitirmediğine birkaç saniyede bir bakar (tek satırlık sorgu).
+    private async Task PollAsync(CancellationToken token)
+    {
+        using var timer = new PeriodicTimer(PollInterval);
+        try
+        {
+            while (await timer.WaitForNextTickAsync(token))
+            {
+                Couple? couple;
+                try
+                {
+                    couple = await _couples.GetMyCoupleAsync();
+                }
+                catch (Exception ex) when (ex is not OperationCanceledException)
+                {
+                    continue;   // bağlantı yoksa sonraki turda yeniden dener
+                }
+
+                if (token.IsCancellationRequested)
+                    return;
+                if (couple is null || couple.WeddingDate is not null)
+                {
+                    StopPolling();
+                    await _navigation.GoToStartAsync();
+                    return;
+                }
+            }
+        }
+        catch (OperationCanceledException)
+        {
+        }
+    }
 
     [RelayCommand]
     private void SelectCategory(TemplateCategoryChoice? category)
