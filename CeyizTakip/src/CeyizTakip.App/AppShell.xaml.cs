@@ -11,6 +11,7 @@ public partial class AppShell : Shell
 
         // Sekmelerde olmayan, üstüne açılan sayfalar
         Routing.RegisterRoute(Routes.Item, typeof(ItemDetailPage));
-        Routing.RegisterRoute(Routes.Settings, typeof(SettingsPage));
+        Routing.RegisterRoute(Routes.Categories, typeof(CategoriesPage));
+        Routing.RegisterRoute(Routes.Journey, typeof(JourneyPage));
     }
 }

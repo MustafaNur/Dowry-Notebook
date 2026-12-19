@@ -8,42 +8,42 @@ using CommunityToolkit.Mvvm.Input;
 namespace CeyizTakip.App.ViewModels;
 
 /// <summary>
-/// Ana sayfa (Yolculuk): düğüne kalan gün, tamamlanma durumu, bütçe özeti ve öne çıkan alınacaklar.
+/// Ana sayfa (tasarım: yolculuk_ana_ekran): düğüne kalan gün, yolculuk kartı (tamamlanma, alınan ürün,
+/// kalan bütçe), öncelikli eksikler ve son eklenenler. Hiç ürün yoksa boş durum (benim_eyiz_yolculu_um_bo_durum).
 /// Veri cihazdaki kopyadan okunur; ilk açılışta arka planda sunucuyla eşitlenir.
 /// </summary>
 public sealed partial class HomeViewModel(
     ICoupleService couples,
     IItemService items,
+    IAuthService auth,
     INavigationService navigation) : BaseViewModel
 {
+    private const int FeaturedCount = 3;
     private Couple? _couple;
     private bool _initialSyncDone;
 
     [ObservableProperty]
     public partial string CoupleName { get; set; } = string.Empty;
 
-    [ObservableProperty]
-    public partial string Initials { get; set; } = string.Empty;
-
-    // Geri sayım hapı: "Düğüne " + "182 gün" (kalın) + " kaldı". Gün yoksa yalnızca ön ek gösterilir.
-    [ObservableProperty]
-    public partial string CountdownPrefix { get; set; } = string.Empty;
-
-    [ObservableProperty]
-    public partial string CountdownValue { get; set; } = string.Empty;
-
-    [ObservableProperty]
-    public partial string CountdownSuffix { get; set; } = string.Empty;
-
-    /// <summary>Gösterge için 0–1 arası oran.</summary>
     /// <summary>Başlık üstündeki etiket: "DÜĞÜNE 182 GÜN KALDI" (Türkçe büyük harf).</summary>
     [ObservableProperty]
     public partial string CountdownOverline { get; set; } = string.Empty;
 
+    /// <summary>"Günaydın Ayşe, hazırlığın sakin bir ritimde ilerliyor."</summary>
     [ObservableProperty]
-    public partial double CompletionRatio { get; set; }
+    public partial string Headline { get; set; } = string.Empty;
 
-    // İlerleme çizgisi: dolu ve boş kısmın oranı (yıldız genişlik)
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(HasItems))]
+    public partial bool IsEmpty { get; set; }
+
+    public bool HasItems => !IsEmpty;
+
+    // ----- Yolculuk kartı -----
+
+    [ObservableProperty]
+    public partial string CompletionText { get; set; } = string.Format(Strings.JourneyCompleteFormat, 0);
+
     [ObservableProperty]
     public partial GridLength CompletionWidth { get; set; } = new(0, GridUnitType.Star);
 
@@ -51,25 +51,16 @@ public sealed partial class HomeViewModel(
     public partial GridLength CompletionRestWidth { get; set; } = new(1, GridUnitType.Star);
 
     [ObservableProperty]
-    public partial int TotalCount { get; set; }
-
-    [ObservableProperty]
     public partial int BoughtCount { get; set; }
 
     [ObservableProperty]
-    public partial int RemainingCount { get; set; }
+    public partial string TotalCountText { get; set; } = string.Format(Strings.BoughtItemsTotalFormat, 0);
 
     [ObservableProperty]
-    public partial string CompletionPercentText { get; set; } = string.Format(Strings.CompletionPercentFormat, 0);
+    public partial string RemainingBudgetText { get; set; } = Money.FormatWhole(0);
 
     [ObservableProperty]
-    public partial string CompletionCountText { get; set; } = string.Format(Strings.CompletionCountFormat, 0, 0);
-
-    [ObservableProperty]
-    public partial string SpentText { get; set; } = Money.FormatWhole(0);
-
-    [ObservableProperty]
-    public partial string TotalBudgetText { get; set; } = Money.FormatWhole(0);
+    public partial bool IsRemainingNegative { get; set; }
 
     [ObservableProperty]
     [NotifyPropertyChangedFor(nameof(HasMonthlyTarget))]
@@ -83,12 +74,25 @@ public sealed partial class HomeViewModel(
 
     public bool IsOverBudget => OverBudgetText is not null;
 
+    // ----- Listeler -----
+
     [ObservableProperty]
     [NotifyPropertyChangedFor(nameof(HasFeatured), nameof(IsFeaturedEmpty))]
-    public partial IReadOnlyList<FeaturedRow> Featured { get; set; } = [];
+    public partial IReadOnlyList<ItemRow> Featured { get; set; } = [];
 
     public bool HasFeatured => Featured.Count > 0;
     public bool IsFeaturedEmpty => !HasFeatured;
+
+    [ObservableProperty]
+    public partial IReadOnlyList<ItemRow> RecentlyAdded { get; set; } = [];
+
+    // ----- Boş durum -----
+
+    [ObservableProperty]
+    public partial IReadOnlyList<Category> EmptyCategories { get; set; } = [];
+
+    [ObservableProperty]
+    public partial string CategoryCountText { get; set; } = string.Empty;
 
     [ObservableProperty]
     public partial bool IsRefreshing { get; set; }
@@ -129,7 +133,7 @@ public sealed partial class HomeViewModel(
     }
 
     [RelayCommand]
-    private Task OpenItemAsync(FeaturedRow row) => navigation.GoToItemAsync(row.Id);
+    private Task OpenItemAsync(ItemRow row) => navigation.GoToItemAsync(row.Id);
 
     [RelayCommand]
     private Task AddItemAsync() => navigation.GoToItemAsync(null);
@@ -138,10 +142,16 @@ public sealed partial class HomeViewModel(
     private Task OpenListsAsync() => navigation.GoToListsAsync();
 
     [RelayCommand]
+    private Task OpenCategoryAsync(Category category) => navigation.GoToListsAsync(category.Id);
+
+    [RelayCommand]
     private Task OpenBudgetAsync() => navigation.GoToBudgetAsync();
 
     [RelayCommand]
-    private Task OpenSettingsAsync() => navigation.GoToSettingsAsync();
+    private Task OpenJourneyAsync() => navigation.GoToJourneyAsync();
+
+    [RelayCommand]
+    private Task OpenCategoriesAsync() => navigation.GoToCategoriesAsync();
 
     /// <summary>Çeyiz bilgisini (tarih, bütçe) ve ürünleri sunucudan çeker.</summary>
     private async Task SyncAsync(bool showError)
@@ -168,7 +178,7 @@ public sealed partial class HomeViewModel(
             _couple ??= await couples.GetCachedCoupleAsync();
             var categories = await items.GetCategoriesAsync();
             var allItems = await items.GetItemsAsync();
-            Rebuild(categories, allItems, DateOnly.FromDateTime(DateTime.Now));
+            Rebuild(categories, allItems, DateTime.Now);
         }
         catch (Exception ex)
         {
@@ -188,53 +198,64 @@ public sealed partial class HomeViewModel(
             await LoadAsync();
         });
 
-    private void Rebuild(IReadOnlyList<Category> categories, IReadOnlyList<Item> allItems, DateOnly today)
+    private void Rebuild(IReadOnlyList<Category> categories, IReadOnlyList<Item> allItems, DateTime now)
     {
         var couple = _couple ?? new Couple();
-
-        // Başlık
+        var today = DateOnly.FromDateTime(now);
         CoupleName = couple.Name;
-        Initials = CoupleInitials.From(couple.Name);
 
-        // Geri sayım
+        // Geri sayım ve selam
         var summary = BudgetCalculator.Summarize(couple, allItems, today);
-        (CountdownPrefix, CountdownValue, CountdownSuffix) = summary.DaysUntilWedding switch
+        var countdown = summary.DaysUntilWedding switch
         {
-            null => (Strings.WeddingDateMissing, string.Empty, string.Empty),
-            < 0 => (Strings.WeddingPassed, string.Empty, string.Empty),
-            0 => (Strings.WeddingIsToday, string.Empty, string.Empty),
-            int days => (Strings.DaysLeftPrefix, string.Format(Strings.DaysLeftFormat, days), Strings.DaysLeftSuffix)
+            null => Strings.WeddingDateMissing,
+            < 0 => Strings.WeddingPassed,
+            0 => Strings.WeddingIsToday,
+            int days => Strings.DaysLeftPrefix + string.Format(Strings.DaysLeftFormat, days) + Strings.DaysLeftSuffix
         };
-        CountdownOverline = TurkishText.ToUpper((CountdownPrefix + CountdownValue + CountdownSuffix).Trim());
+        CountdownOverline = TurkishText.ToUpper(countdown);
 
-        // Tamamlanma
+        var greeting = now.Hour switch
+        {
+            < 12 => Strings.GreetingMorning,
+            < 18 => Strings.GreetingDay,
+            _ => Strings.GreetingEvening
+        };
+        var name = auth.CurrentDisplayName?.Trim();
+        Headline = string.Format(Strings.HomeHeadlineFormat,
+            string.IsNullOrEmpty(name) ? greeting : $"{greeting} {name}");
+
+        IsEmpty = allItems.Count == 0;
+        EmptyCategories = categories;
+        CategoryCountText = string.Format(Strings.CategoryCountFormat, categories.Count);
+
+        // Yolculuk kartı
         var completion = BudgetCalculator.CompletionOf(allItems);
-        CompletionRatio = completion.Total == 0 ? 0 : (double)completion.Bought / completion.Total;
-        CompletionPercentText = string.Format(Strings.CompletionPercentFormat, completion.Percent);
-        CompletionCountText = string.Format(Strings.CompletionCountFormat, completion.Bought, completion.Total);
-        CompletionWidth = new GridLength(CompletionRatio, GridUnitType.Star);
-        CompletionRestWidth = new GridLength(1 - CompletionRatio, GridUnitType.Star);
-        TotalCount = completion.Total;
+        double ratio = completion.Total == 0 ? 0 : (double)completion.Bought / completion.Total;
+        CompletionText = string.Format(Strings.JourneyCompleteFormat, completion.Percent);
+        CompletionWidth = new GridLength(ratio, GridUnitType.Star);
+        CompletionRestWidth = new GridLength(1 - ratio, GridUnitType.Star);
         BoughtCount = completion.Bought;
-        RemainingCount = completion.Total - completion.Bought;
+        TotalCountText = string.Format(Strings.BoughtItemsTotalFormat, completion.Total);
 
-        // Bütçe
-        SpentText = Money.FormatWhole(summary.Spent);
-        TotalBudgetText = Money.FormatWhole(summary.TotalBudget);
+        RemainingBudgetText = Money.FormatWhole(summary.Remaining);
+        IsRemainingNegative = summary.Remaining < 0;
         MonthlyTargetText = summary.MonthlyTarget > 0
             ? string.Format(Strings.MonthlyTargetFormat, Money.FormatWhole(summary.MonthlyTarget))
             : null;
-        OverBudgetText = summary.IsOverBudget
+        OverBudgetText = summary.TotalBudget > 0 && summary.IsOverBudget
             ? string.Format(Strings.OverBudgetFormat, Money.FormatWhole(summary.Planned - summary.Remaining))
             : null;
 
-        // Öne çıkan alınacaklar
+        // Öncelikli eksikler ve son eklenenler
         var categoryById = categories.ToDictionary(c => c.Id);
-        Featured = BudgetCalculator.FeaturedToBuy(allItems, couple.WeddingDate, today)
-            .Select(f => new FeaturedRow(
-                f,
-                f.Item.CategoryId is { } id && categoryById.TryGetValue(id, out var c) ? c.Icon ?? "📦" : "📦",
-                today))
+        Category? CategoryOf(Item i) => i.CategoryId is { } id ? categoryById.GetValueOrDefault(id) : null;
+
+        Featured = BudgetCalculator.FeaturedToBuy(allItems, couple.WeddingDate, today, FeaturedCount)
+            .Select(f => new ItemRow(f.Item, CategoryOf(f.Item), f.IsUrgent))
+            .ToList();
+        RecentlyAdded = Journey.RecentlyAdded(allItems)
+            .Select(i => new ItemRow(i, CategoryOf(i)))
             .ToList();
     }
 }

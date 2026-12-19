@@ -21,7 +21,11 @@ public sealed class NavigationService(
     public Task GoToListsAsync(Guid? categoryId = null) =>
         GoAsync($"//{Routes.Main}/{Routes.Lists}?{Routes.CategoryParameter}={categoryId}");
 
-    public Task GoToSettingsAsync() => GoAsync(Routes.Settings);
+    public Task GoToSettingsAsync() => GoAsync("//" + Routes.Main + "/" + Routes.Settings);
+
+    public Task GoToCategoriesAsync() => GoAsync(Routes.Categories);
+
+    public Task GoToJourneyAsync() => GoAsync(Routes.Journey);
 
     public Task GoToBudgetAsync() => GoAsync($"//{Routes.Main}/{Routes.Budget}");
 
@@ -60,14 +64,19 @@ public static class Routes
     public const string Setup = "setup";
     public const string Main = "main";
     public const string Lists = "lists";
-    public const string Categories = "categories";
     public const string Budget = "budget";
+
+    /// <summary>Profil sekmesi (ayarlar).</summary>
+    public const string Settings = "settings";
+
+    /// <summary>Sekmelerin üstüne açılan Kategoriler (AppShell.xaml.cs'te kayıtlı).</summary>
+    public const string Categories = "categories";
+
+    /// <summary>Sekmelerin üstüne açılan "Benim Çeyiz Yolculuğum" (AppShell.xaml.cs'te kayıtlı).</summary>
+    public const string Journey = "journey";
 
     /// <summary>Liste sekmesine giderken kategori süzgecinin sorgu parametresi.</summary>
     public const string CategoryParameter = "category";
-
-    /// <summary>Sekmelerin üstüne açılan ayarlar (AppShell.xaml.cs'te kayıtlı).</summary>
-    public const string Settings = "settings";
 
     /// <summary>Sekmelerin üstüne açılan ürün detayı (AppShell.xaml.cs'te kayıtlı).</summary>
     public const string Item = "item";

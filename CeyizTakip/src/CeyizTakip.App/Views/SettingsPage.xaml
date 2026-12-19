@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8" ?>
-<!-- Ayarlar ekranı (tasarımda yok; Dowry-Notebook-Design dilinde uyarlandı) -->
+<!-- Profil sekmesi (ayarlar). Tasarımda ayrıntısı yok; aynı tasarım dilinde uyarlandı. -->
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              xmlns:toolkit="http://schemas.microsoft.com/dotnet/2022/maui/toolkit"
@@ -14,17 +14,9 @@
     <ScrollView>
         <VerticalStackLayout Padding="24,20,24,40" Spacing="16">
 
-            <Border Style="{StaticResource IconButton}" HorizontalOptions="Start"
-                    SemanticProperties.Description="{x:Static s:Strings.Back}">
-                <Border.GestureRecognizers>
-                    <TapGestureRecognizer Command="{Binding GoBackCommand}" />
-                </Border.GestureRecognizers>
-                <Path Data="{StaticResource IconArrowLeft}" Style="{StaticResource ButtonIcon}" />
-            </Border>
-
             <VerticalStackLayout Spacing="4">
                 <Label Text="{x:Static s:Strings.SettingsOverline}" Style="{StaticResource Overline}" />
-                <Label Text="{x:Static s:Strings.TabSettings}" Style="{StaticResource Title}" />
+                <Label Text="{x:Static s:Strings.SettingsTitle}" Style="{StaticResource DisplayTitle}" TextColor="{toolkit:AppThemeResource Primary}" />
             </VerticalStackLayout>
 
             <!-- ===== Çift kartı: baş harfler ve ad ===== -->

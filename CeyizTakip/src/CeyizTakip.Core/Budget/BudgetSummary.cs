@@ -9,7 +9,14 @@ public sealed record BudgetSummary(
     int? DaysUntilWedding,
     int MonthsRemaining,
     decimal MonthlyTarget,
-    bool IsOverBudget);
+    bool IsOverBudget)
+{
+    /// <summary>Harcananın alınan ürünlere düşen kısmı.</summary>
+    public decimal BoughtAmount { get; init; }
+
+    /// <summary>Harcananın siparişteki ürünlere düşen kısmı.</summary>
+    public decimal OrderedAmount { get; init; }
+}
 
 /// <summary>Bir kategorinin harcanan ve planlanan tutarı.</summary>
 public sealed record CategoryTotal(Guid? CategoryId, decimal Spent, decimal Planned)

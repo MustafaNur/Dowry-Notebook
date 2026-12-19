@@ -108,9 +108,31 @@ public sealed class ItemService(
     public async Task ToggleStatusAsync(Guid id)
     {
         var changed = await UpdateLocalItemAsync(id, row =>
-            row.Status = row.Status == ItemStatus.Bought.ToDb() ? ItemStatus.ToBuy.ToDb() : ItemStatus.Bought.ToDb());
+        {
+            var item = Mappers.ToModel(row);
+            item.ToggleBought(DateTimeOffset.UtcNow);
+            row.Status = item.Status.ToDb();
+            row.BoughtAt = item.BoughtAt;
+        });
         if (changed)
             SyncInBackground();
+    }
+
+    public async Task SetCategoryBudgetAsync(Guid categoryId, decimal? budget)
+    {
+        var db = await local.GetAsync();
+        var row = await db.FindAsync<LocalCategory>(categoryId);
+        if (row is null)
+            return;
+
+        row.BudgetKurus = CeyizTakip.Core.Budget.Money.ToKurus(budget);
+        row.UpdatedAt = DateTimeOffset.UtcNow;   // geçici; sunucu kendi saatini yazar
+        row.IsDirty = true;
+        row.LocalVersion++;
+        await db.UpdateAsync(row);
+
+        OnChanged();
+        SyncInBackground();
     }
 
     private async Task<bool> UpdateLocalItemAsync(Guid id, Action<LocalItem> change)

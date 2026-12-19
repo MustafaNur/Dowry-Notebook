@@ -30,6 +30,7 @@ public sealed class LocalCategory
     public string Name { get; set; } = string.Empty;
     public string? Icon { get; set; }
     public int SortOrder { get; set; }
+    public long? BudgetKurus { get; set; }
     public DateTimeOffset UpdatedAt { get; set; }
     public DateTimeOffset? DeletedAt { get; set; }
 
@@ -51,6 +52,7 @@ public sealed class LocalItem
     public string Priority { get; set; } = "normal";
     public string? NeededBy { get; set; }
     public string? Note { get; set; }
+    public DateTimeOffset? BoughtAt { get; set; }
     public Guid CreatedBy { get; set; }
     public Guid? UpdatedBy { get; set; }
     public DateTimeOffset CreatedAt { get; set; }

@@ -12,11 +12,11 @@ public static class Strings
     public const string Retry = "Tekrar dene";
 
     // Sekmeler
-    public const string TabHome = "Yolculuk";
+    public const string TabHome = "Ana Sayfa";
     public const string TabCategories = "Kategoriler";
-    public const string TabLists = "Liste";
-    public const string TabBudget = "Bütçe";
-    public const string TabSettings = "Ayarlar";
+    public const string TabLists = "Çeyiz Listem";
+    public const string TabBudget = "Bütçem";
+    public const string TabSettings = "Profil";
     public const string ComingSoon = "Bu ekran bir sonraki adımda hazırlanacak.";
 
     // Giriş / kayıt
@@ -116,7 +116,7 @@ public static class Strings
     public const string UrgentBadge = "Acil";
 
     // Bütçe
-    public const string BudgetOverline = "EV BÜTÇESİ";
+    public const string BudgetOverline = "TOPLAM BÜTÇE";
     public const string BudgetSpentSuffix = "harcandı";
     public const string BudgetMonthlyTargetOverline = "AYLIK HEDEF";
     public const string BudgetMonthlyTargetHint = "Kalan süre";
@@ -128,33 +128,33 @@ public static class Strings
     public const string BudgetMonthlyTarget = "Aylık hedef";
     public const string BudgetMonthsLeftFormat = " · {0} ay";
     public const string BudgetWithinNote = "Planlanan harcama kalan bütçenin içinde.";
-    public const string BudgetByCategoryHeader = "Kategori dağılımı";
+    public const string BudgetByCategoryHeader = "Kategori Bazlı Harcama";
     public const string BudgetNotSet = "Toplam bütçe girilmedi. Ayarlar'dan ekleyebilirsiniz.";
     public const string BudgetCategoriesEmpty = "Fiyatı girilmiş ürün yok. Ürünlere tahmini fiyat ekledikçe dağılım burada görünür.";
     public const string PercentFormat = "%{0}";
 
     // Kategoriler
-    public const string CategoriesOverline = "ÇEYİZ KATEGORİLERİ";
-    public const string CategoriesTitle = "Kategoriler";
-    public const string CategoriesSummaryFormat = "{0} kategori • {1} ürün";
+    public const string CategoriesOverline = "ODALAR & BÖLÜMLER";
+    public const string CategoriesTitle = "Yaşam Alanları";
+    public const string CategoriesSummaryFormat = "{0} bölüm • {1} parça";
     public const string CategoryProgressFormat = "{0} / {1} alındı";
     public const string CategoriesEmpty = "Henüz kategori yok. Kurulumda hazır listeden seçtiğiniz kategoriler burada görünür.";
 
     // Listeler
     public const string ClearCategoryFilter = "Kategori süzgecini kaldır";
     public const string ListsOverline = "ÇEYİZ & EV LİSTESİ";
-    public const string ListsTitle = "Alışveriş listesi";
-    public const string ListsSummaryFormat = "{0} eksik • {1} alındı";
+    public const string ListsTitle = "Çeyiz Listem";
+    public const string ListsSummaryFormat = "{0} alınacak • {1} alındı";
     public const string QuantityNeededFormat = "{0} adet gerekli";
     public const string QuantityFormat = "{0} adet";
     public const string BoughtBadge = "Alındı";
     public const string PriorityHighLabel = "Yüksek öncelik";
     public const string GroupCountFormat = "{0} ürün";
-    public const string ToBuyTabFormat = "Alınacaklar ({0})";
-    public const string BoughtTabFormat = "Alınanlar ({0})";
+    public const string ToBuyTabFormat = "Alınacak ({0})";
+    public const string BoughtTabFormat = "Alındı ({0})";
     public const string AddItem = "Ekle";
     public const string Uncategorized = "Diğer";
-    public const string EmptyToBuy = "Alınacak ürün kalmadı. Yeni ürün eklemek için sağ üstteki + düğmesine dokunun.";
+    public const string EmptyToBuy = "Alınacak ürün kalmadı. Yeni ürün eklemek için + düğmesine dokunun.";
     public const string EmptyBought = "Henüz alınan ürün yok. Bir ürünü aldığınızda yanındaki daireye dokunun.";
     public const string NeededByFormat = "Son tarih: {0}";
     public const string SyncFailed = "Eşitlenemedi. Değişiklikleriniz telefonda saklandı, bağlantı gelince gönderilecek.";
@@ -197,6 +197,7 @@ public static class Strings
     public const string Copy = "Kopyala";
     public const string Copied = "Kopyalandı";
     public const string SettingsOverline = "HESAP & ÇEYİZ";
+    public const string SettingsTitle = "Profil";
     public const string SettingsCoupleSection = "Çeyiz";
     public const string SettingsName = "Çeyiz adı";
     public const string SettingsNamePlaceholder = "ör. Ayşe & Can";
@@ -210,4 +211,77 @@ public static class Strings
     public const string NetworkError = "Sunucuya ulaşılamadı. İnternet bağlantınızı kontrol edin.";
     public const string UnknownError = "Beklenmeyen bir hata oluştu.";
     public const string MissingSettings = "Supabase ayarları bulunamadı. appsettings.json dosyasını ekleyin (bkz. appsettings.example.json).";
+    // Yeni tasarım (Contemporary Heirloom): ortak başlık
+    public const string Status = "Durum";
+    public const string StatusToBuy = "Alınacak";
+    public const string StatusOrdered = "Siparişte";
+    public const string StatusBought = "Alındı";
+    public const string BoughtOnFormat = "Alındı • {0}";
+    public const string ItemMetaFormat = "{0} • {1} adet";
+
+    // Ana sayfa
+    public const string HomeHeadlineFormat = "{0}, hazırlığın sakin bir ritimde ilerliyor.";
+    public const string GreetingMorning = "Günaydın";
+    public const string GreetingDay = "İyi günler";
+    public const string GreetingEvening = "İyi akşamlar";
+    public const string JourneyCardOverline = "BENİM ÇEYİZ YOLCULUĞUM";
+    public const string JourneyCompleteFormat = "%{0} Tamamlandı";
+    public const string OpenJourney = "Yolculuğu Aç";
+    public const string BoughtItemsLabel = "Alınan Ürün";
+    public const string BoughtItemsTotalFormat = " / {0} ürün";
+    public const string RemainingBudgetLabel = "Kalan Bütçe";
+    public const string PriorityMissingHeader = "Öncelikli Eksikler";
+    public const string AllList = "Tüm liste";
+    public const string RecentlyAddedHeader = "Son Eklenenler";
+    public const string CategoriesLink = "Kategoriler";
+    public const string EmptyOverline = "YENİ BAŞLANGIÇ";
+    public const string EmptyHeadline = "Hoş geldin, yeni evin için ilk adımı at.";
+    public const string EmptyIntro = "Beğendiğin parçaları ekledikçe çeyiz yolculuğun burada ilmek ilmek örülecek.";
+    public const string EmptyGuidance = "Henüz hiçbir kategoriye ürün eklenmedi. İlk parçanı seçerek yolculuğunu başlatabilirsin.";
+    public const string AddFirstItem = "İlk ürününü ekle";
+    public const string CategoryJourneyHeader = "Kategori Yolculuğu";
+    public const string CategoryCountFormat = "{0} kategori";
+
+    // Yolculuk sayfası
+    public const string JourneyOverline = "HAZIRLIK YOLCULUĞU";
+    public const string JourneyPageTitle = "Benim Çeyiz Yolculuğum";
+    public const string JourneyPageSubtitle = "Yeni evime doğru...";
+    public const string CompletedCategoriesHeader = "Tamamlanan Kategoriler";
+    public const string OngoingCategoriesHeader = "Devam Eden Kategoriler";
+    public const string CategoryCompleteFormat = "Tamamlandı • %{0}";
+    public const string CategoryBoughtFormat = "{0} alındı";
+    public const string CategoryLeftFormat = "{0} kalan";
+    public const string AddProduct = "Ürün ekle";
+    public const string MilestoneFirstPiece = "İlk Parça";
+    public const string MilestoneFirstCategory = "İlk Kategori";
+    public const string MilestoneFirstPieceTitle = "İlk parçan alındı!";
+    public const string MilestoneFirstPieceText = "Yolculuğun başladı. Her parça yeni evine bir adım.";
+    public const string MilestoneFirstCategoryTitle = "Bir kategoriyi tamamladın!";
+    public const string MilestoneFirstCategoryTextFormat = "{0} kategorisi hazır. Bir adım daha yaklaştın.";
+    public const string Milestone25Title = "Çeyizinin dörtte birini tamamladın!";
+    public const string Milestone50Title = "Çeyizinin yarısını tamamladın!";
+    public const string Milestone75Title = "Çeyizinin dörtte üçü hazır!";
+    public const string Milestone100Title = "Çeyizin tamamlandı!";
+    public const string MilestoneProgressText = "Güzel gidiyorsun. Bir adım daha yaklaştın.";
+    public const string Milestone100Text = "Bütün parçalar alındı. Yeni evinizde mutluluklar!";
+
+    // Kategoriler sayfası
+    public const string CategoriesIntro = "Her oda için seçtiğiniz parçaları ve kalan ihtiyaçları keşfedin.";
+    public const string CategoryAmountFormat = "Toplam {0}";
+
+    // Bütçe
+    public const string BudgetTotalSpent = "Toplam Harcama";
+    public const string BudgetRemainingLabel = "Kalan Bütçe";
+    public const string BudgetOrderedFormat = "{0} siparişte";
+    public const string BudgetPlannedLabel = "Planlanan alınacaklar";
+    public const string BudgetSpentOfFormat = "{0} / {1}";
+    public const string BudgetCategoryHint = "Bir kategoriye dokunup ona bütçe ayırabilirsiniz.";
+    public const string CategoryBudgetTitle = "Kategori bütçesi";
+    public const string CategoryBudgetMessageFormat = "{0} için ne kadar ayırıyorsunuz? Boş bırakırsanız bütçe kaldırılır.";
+    public const string RecentPurchasesHeader = "Son Harcamalar";
+    public const string RecentPurchasesEmpty = "Henüz alınan ürün yok.";
+
+    // Ürün detayı
+    public const string StatusHeader = "Durum";
+
 }

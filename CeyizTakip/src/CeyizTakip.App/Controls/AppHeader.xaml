@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Sekmelerin ortak başlığı (tasarım: "Shared Header"): solda uygulama adı, sağda çiftin adı; altında ince çizgi.
+     Tasarımdaki "Kişisel" anahtarı yok (iki eş aynı listeyi görür). -->
+<ContentView xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:toolkit="http://schemas.microsoft.com/dotnet/2022/maui/toolkit"
+             xmlns:s="clr-namespace:CeyizTakip.App.Resources.Strings"
+             xmlns:controls="clr-namespace:CeyizTakip.App.Controls"
+             x:Class="CeyizTakip.App.Controls.AppHeader"
+             x:Name="Root">
+    <VerticalStackLayout>
+        <Grid ColumnDefinitions="*,Auto" ColumnSpacing="8" Padding="24,20,24,14">
+            <Label Text="{x:Static s:Strings.AppName}" Style="{StaticResource BrandTitle}" />
+            <Border Grid.Column="1" StrokeShape="RoundRectangle 22" StrokeThickness="1" Padding="12,0"
+                    HeightRequest="40" Stroke="{toolkit:AppThemeResource Border}"
+                    BackgroundColor="{toolkit:AppThemeResource Surface}"
+                    IsVisible="{Binding HasCoupleName, Source={x:Reference Root}, x:DataType=controls:AppHeader}">
+                <HorizontalStackLayout Spacing="6">
+                    <Path Data="{StaticResource IconUsers}" Style="{StaticResource Icon}"
+                          Stroke="{toolkit:AppThemeResource Primary}" WidthRequest="16" HeightRequest="16" />
+                    <Label Text="{Binding CoupleName, Source={x:Reference Root}, x:DataType=controls:AppHeader}"
+                           FontSize="13" VerticalOptions="Center" LineBreakMode="TailTruncation"
+                           MaximumWidthRequest="180" />
+                </HorizontalStackLayout>
+            </Border>
+        </Grid>
+        <BoxView Style="{StaticResource Divider}" />
+    </VerticalStackLayout>
+</ContentView>

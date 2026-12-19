@@ -8,6 +8,8 @@ public class Category
     /// <summary>Kategori simgesi (emoji).</summary>
     public string? Icon { get; set; }
     public int SortOrder { get; set; }
+    /// <summary>Bu kategoriye ayrılan bütçe (TL). Boşsa ayrılmamış.</summary>
+    public decimal? Budget { get; set; }
     public DateTimeOffset UpdatedAt { get; set; }
     /// <summary>Doluysa kategori silinmiştir (yumuşak silme).</summary>
     public DateTimeOffset? DeletedAt { get; set; }

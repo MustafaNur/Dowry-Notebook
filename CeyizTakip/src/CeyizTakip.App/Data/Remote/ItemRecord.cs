@@ -42,6 +42,9 @@ public sealed class ItemRecord : BaseModel
     [Column("note")]
     public string? Note { get; set; }
 
+    [Column("bought_at")]
+    public DateTimeOffset? BoughtAt { get; set; }
+
     // Aşağıdakileri sunucu doldurur (varsayılan değer + trigger); gönderilmez.
     // created_by gönderilmediği için eşin eklediği ürünü güncellerken de
     // "created_by = auth.uid()" ekleme kuralına takılmayız.

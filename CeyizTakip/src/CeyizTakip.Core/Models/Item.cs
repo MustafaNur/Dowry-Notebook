@@ -19,6 +19,25 @@ public class Item
     /// <summary>En geç ne zamana alınmalı (boş olabilir).</summary>
     public DateOnly? NeededBy { get; set; }
     public string? Note { get; set; }
+    /// <summary>Alındı olarak işaretlendiği an (UTC). Alındı değilse boş.</summary>
+    public DateTimeOffset? BoughtAt { get; set; }
+
+    /// <summary>
+    /// Durumu değiştirir ve alınma zamanını buna göre ayarlar:
+    /// Alındı'ya geçince <paramref name="now"/> yazılır, Alındı'dan çıkınca boşaltılır.
+    /// </summary>
+    public void SetStatus(ItemStatus status, DateTimeOffset now)
+    {
+        if (status == ItemStatus.Bought && Status != ItemStatus.Bought)
+            BoughtAt = now;
+        else if (status != ItemStatus.Bought)
+            BoughtAt = null;
+        Status = status;
+    }
+
+    /// <summary>Listedeki daireye dokununca: Alındı → Alınacak; Alınacak ya da Siparişte → Alındı.</summary>
+    public void ToggleBought(DateTimeOffset now)
+        => SetStatus(Status == ItemStatus.Bought ? ItemStatus.ToBuy : ItemStatus.Bought, now);
 
     public Guid CreatedBy { get; set; }
     public Guid? UpdatedBy { get; set; }

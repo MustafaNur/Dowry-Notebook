@@ -5,55 +5,87 @@ using CeyizTakip.Core.Models;
 
 namespace CeyizTakip.App.ViewModels;
 
-/// <summary>Listede bir ürün satırı: gösterime hazır metinler.</summary>
-public sealed class ItemRow(Item item)
+/// <summary>
+/// Bir ürünün gösterime hazır hâli: liste satırı, ana sayfadaki "Öncelikli Eksikler" ve "Son Eklenenler",
+/// bütçedeki "Son Harcamalar". Fotoğraf olarak kategorinin tasarım fotoğrafı kullanılır (yoksa simge).
+/// </summary>
+public sealed class ItemRow
 {
     private static readonly CultureInfo Turkish = CultureInfo.GetCultureInfo("tr-TR");
 
-    public Guid Id => item.Id;
-    public string Name => item.Name;
-    public bool IsBought => item.Status == ItemStatus.Bought;
-    public bool IsHighPriority => item.Priority == ItemPriority.High && !IsBought;
+    public ItemRow(Item item, Category? category, bool isUrgent = false)
+    {
+        Id = item.Id;
+        Name = item.Name;
+        Status = item.Status;
+        Priority = item.Priority;
+        IsUrgent = isUrgent;
+
+        CategoryName = category?.Name ?? Strings.Uncategorized;
+        Photo = CategoryPhotos.For(category?.Name);
+        Icon = category?.Icon ?? "📦";
+
+        // Alındıysa ödenen (yoksa tahmini), değilse tahmini toplam fiyat
+        var unit = IsBought || IsOrdered ? item.ActualPrice ?? item.EstimatedPrice : item.EstimatedPrice;
+        PriceText = unit is { } price ? Money.FormatWhole(price * item.Quantity) : string.Empty;
+
+        var boughtDate = item.BoughtAt?.ToLocalTime().ToString("d MMMM", Turkish);
+        BoughtText = boughtDate is null ? Strings.StatusBought : string.Format(Strings.BoughtOnFormat, boughtDate);
+        PurchaseMetaText = boughtDate is null ? CategoryName : $"{CategoryName} • {boughtDate}";
+
+        var meta = string.Format(Strings.ItemMetaFormat, CategoryName, item.Quantity);
+        MetaText = item.NeededBy is { } date && !IsBought
+            ? $"{meta} • {string.Format(Strings.NeededByFormat, date.ToString("d MMMM", Turkish))}"
+            : meta;
+    }
+
+    public Guid Id { get; }
+    public string Name { get; }
+    public ItemStatus Status { get; }
+    public ItemPriority Priority { get; }
+
+    public bool IsBought => Status == ItemStatus.Bought;
+    public bool IsOrdered => Status == ItemStatus.Ordered;
+    public bool IsNotBought => !IsBought;
+
+    /// <summary>Düğüne 30 günden az kaldı ve ürün yüksek öncelikli (ana sayfada vurgulanır).</summary>
+    public bool IsUrgent { get; }
+
+    public string CategoryName { get; }
+
+    /// <summary>Kategori fotoğrafı (photo_*.webp) ya da null.</summary>
+    public string? Photo { get; }
+    public bool HasPhoto => Photo is not null;
+    public bool HasNoPhoto => Photo is null;
+    public string Icon { get; }
+
+    public string PriceText { get; }
+    public bool HasPrice => PriceText.Length > 0;
 
     /// <summary>Dairenin içindeki işaret.</summary>
     public string CheckMark => IsBought ? "✓" : string.Empty;
 
-    public string QuantityText => item.Quantity > 1 ? $"× {item.Quantity}" : string.Empty;
+    /// <summary>Durum yazısı (rozetin yanında): "Alınacak" ya da "Siparişte".</summary>
+    public string StatusText => IsOrdered ? Strings.StatusOrdered : Strings.StatusToBuy;
 
-    /// <summary>Alındıysa ödenen (yoksa tahmini), alınmadıysa tahmini toplam fiyat.</summary>
-    public string PriceText
+    /// <summary>"Alındı • 8 Ekim" (alınma tarihi bilinmiyorsa "Alındı").</summary>
+    public string BoughtText { get; }
+
+    /// <summary>Öncelik rozeti: Yüksek (kiremit) · Normal (yulaf) · Düşük (çerçeve).</summary>
+    public string PriorityText => Priority switch
     {
-        get
-        {
-            var unit = IsBought ? item.ActualPrice ?? item.EstimatedPrice : item.EstimatedPrice;
-            return unit is { } price ? Money.Format(price * item.Quantity) : string.Empty;
-        }
-    }
+        ItemPriority.High => Strings.PriorityHigh,
+        ItemPriority.Low => Strings.PriorityLow,
+        _ => Strings.PriorityNormal
+    };
 
-    public string NeededByText => item.NeededBy is { } date && !IsBought
-        ? string.Format(Strings.NeededByFormat, date.ToString("d MMMM", Turkish))
-        : string.Empty;
+    public bool IsHighPriority => Priority == ItemPriority.High;
+    public bool IsNormalPriority => Priority == ItemPriority.Normal;
+    public bool IsLowPriority => Priority == ItemPriority.Low;
 
-    public bool HasNeededBy => NeededByText.Length > 0;
+    /// <summary>Adın altındaki satır: "Mutfak • 1 adet" (+ son tarih).</summary>
+    public string MetaText { get; }
 
-    /// <summary>Adın altındaki satır: "2 adet gerekli • Son tarih: 3 Mart" ya da "1 adet".</summary>
-    public string DetailText
-    {
-        get
-        {
-            var quantity = string.Format(IsBought ? Strings.QuantityFormat : Strings.QuantityNeededFormat, item.Quantity);
-            return HasNeededBy ? $"{quantity} • {NeededByText}" : quantity;
-        }
-    }
-}
-
-/// <summary>Kategori başlığı ve altındaki ürünler.</summary>
-public sealed class ItemGroup(string title, IEnumerable<ItemRow> rows) : List<ItemRow>(rows)
-{
-    public string Title { get; } = title;
-
-    /// <summary>Başlık büyük harfle, Türkçe kurala göre ("EV TEKSTİLİ").</summary>
-    public string HeaderText => TurkishText.ToUpper(Title);
-
-    public string CountText => string.Format(Strings.GroupCountFormat, Count);
+    /// <summary>Son harcamalarda adın altındaki satır: "Mutfak • 8 Ekim".</summary>
+    public string PurchaseMetaText { get; }
 }

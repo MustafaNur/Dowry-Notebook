@@ -330,6 +330,35 @@
     </Style>
 
     <!-- ========== Kartlar ve satırlar ========== -->
+    <!-- Düşük öncelik: yalnızca çerçeve -->
+    <Style x:Key="BadgeOutline" TargetType="Border" BasedOn="{StaticResource Badge}">
+        <Setter Property="BackgroundColor" Value="{toolkit:AppThemeResource Clear}" />
+        <Setter Property="Stroke" Value="{toolkit:AppThemeResource Border}" />
+        <Setter Property="StrokeThickness" Value="1" />
+    </Style>
+
+    <!-- ========== Fotoğraf çerçeveleri (kategori fotoğrafı ya da simge) ========== -->
+    <Style x:Key="Thumb" TargetType="Border">
+        <Setter Property="StrokeThickness" Value="0" />
+        <Setter Property="StrokeShape" Value="RoundRectangle 12" />
+        <Setter Property="BackgroundColor" Value="{toolkit:AppThemeResource SurfaceSunken}" />
+    </Style>
+
+    <!-- Fotoğraf yerine kategori simgesi (emoji) -->
+    <Style x:Key="ThumbIcon" TargetType="Label">
+        <Setter Property="FontSize" Value="24" />
+        <Setter Property="HorizontalOptions" Value="Center" />
+        <Setter Property="VerticalOptions" Value="Center" />
+    </Style>
+
+    <!-- Başlıktaki uygulama adı -->
+    <Style x:Key="BrandTitle" TargetType="Label">
+        <Setter Property="FontFamily" Value="SerifSemiBold" />
+        <Setter Property="FontSize" Value="18" />
+        <Setter Property="TextColor" Value="{toolkit:AppThemeResource Primary}" />
+        <Setter Property="VerticalOptions" Value="Center" />
+    </Style>
+
     <Style x:Key="Card" TargetType="Border">
         <Setter Property="BackgroundColor" Value="{toolkit:AppThemeResource Surface}" />
         <Setter Property="Stroke" Value="{toolkit:AppThemeResource Border}" />

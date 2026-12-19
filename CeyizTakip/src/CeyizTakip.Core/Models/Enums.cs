@@ -1,9 +1,11 @@
 namespace CeyizTakip.Core.Models;
 
-/// <summary>Ürünün durumu. Veritabanında 'to_buy' | 'bought'.</summary>
+/// <summary>Ürünün durumu. Veritabanında 'to_buy' | 'ordered' | 'bought'.</summary>
 public enum ItemStatus
 {
     ToBuy,
+    /// <summary>Siparişte: parası ayrıldı (bütçede harcanana sayılır), henüz gelmedi (tamamlanmaya sayılmaz).</summary>
+    Ordered,
     Bought
 }
 

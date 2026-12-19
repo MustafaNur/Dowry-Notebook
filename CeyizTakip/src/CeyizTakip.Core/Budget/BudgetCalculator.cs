@@ -28,11 +28,24 @@ public static class BudgetCalculator
         return Math.Max(0, months);
     }
 
-    /// <summary>Harcanan = Σ (gerçek fiyat, yoksa tahmini) × adet; yalnızca alınanlar.</summary>
+    /// <summary>
+    /// Harcanan = Σ (gerçek fiyat, yoksa tahmini) × adet; alınanlar ve siparişteki ürünler
+    /// (siparişin parası ayrılmıştır). = <see cref="BoughtAmount"/> + <see cref="OrderedAmount"/>.
+    /// </summary>
     public static decimal Spent(IEnumerable<Item> items)
         => Active(items)
-            .Where(i => i.Status == ItemStatus.Bought)
-            .Sum(i => (i.ActualPrice ?? i.EstimatedPrice ?? 0m) * i.Quantity);
+            .Where(i => i.Status is ItemStatus.Bought or ItemStatus.Ordered)
+            .Sum(PaidPrice);
+
+    /// <summary>Alınanların tutarı: Σ (gerçek fiyat, yoksa tahmini) × adet.</summary>
+    public static decimal BoughtAmount(IEnumerable<Item> items)
+        => Active(items).Where(i => i.Status == ItemStatus.Bought).Sum(PaidPrice);
+
+    /// <summary>Siparişteki ürünlerin tutarı: Σ (gerçek fiyat, yoksa tahmini) × adet.</summary>
+    public static decimal OrderedAmount(IEnumerable<Item> items)
+        => Active(items).Where(i => i.Status == ItemStatus.Ordered).Sum(PaidPrice);
+
+    private static decimal PaidPrice(Item i) => (i.ActualPrice ?? i.EstimatedPrice ?? 0m) * i.Quantity;
 
     /// <summary>Planlanan = Σ tahmini fiyat × adet; yalnızca alınacaklar.</summary>
     public static decimal Planned(IEnumerable<Item> items)
@@ -73,7 +86,11 @@ public static class BudgetCalculator
             days,
             months,
             MonthlyTarget(remaining, months),
-            IsOverBudget(planned, remaining));
+            IsOverBudget(planned, remaining))
+        {
+            BoughtAmount = BoughtAmount(list),
+            OrderedAmount = OrderedAmount(list)
+        };
     }
 
     /// <summary>Kategori bazında harcanan/planlanan dağılımı (toplamı büyükten küçüğe).</summary>

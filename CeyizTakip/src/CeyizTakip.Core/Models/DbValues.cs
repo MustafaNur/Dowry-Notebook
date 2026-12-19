@@ -6,6 +6,7 @@ public static class DbValues
     public static string ToDb(this ItemStatus value) => value switch
     {
         ItemStatus.ToBuy => "to_buy",
+        ItemStatus.Ordered => "ordered",
         ItemStatus.Bought => "bought",
         _ => throw new ArgumentOutOfRangeException(nameof(value))
     };
@@ -28,6 +29,7 @@ public static class DbValues
     public static ItemStatus ParseStatus(string value) => value switch
     {
         "to_buy" => ItemStatus.ToBuy,
+        "ordered" => ItemStatus.Ordered,
         "bought" => ItemStatus.Bought,
         _ => throw new ArgumentException($"Bilinmeyen durum: {value}", nameof(value))
     };

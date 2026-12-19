@@ -24,7 +24,10 @@ public interface IItemService
     /// <summary>Yumuşak silme: deleted_at doldurulur.</summary>
     Task DeleteItemAsync(Guid id);
 
-    /// <summary>Alınacak ↔ alındı.</summary>
+    /// <summary>Kategoriye ayrılan bütçeyi değiştirir (null = bütçe yok).</summary>
+    Task SetCategoryBudgetAsync(Guid categoryId, decimal? budget);
+
+    /// <summary>Alındı → alınacak; alınacak ya da siparişte → alındı.</summary>
     Task ToggleStatusAsync(Guid id);
 
     /// <summary>

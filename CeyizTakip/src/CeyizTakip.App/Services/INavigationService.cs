@@ -9,7 +9,7 @@ public interface INavigationService
     Task GoToMainAsync();
 
     /// <summary>
-    /// Alt menüde "Liste" sekmesine geçer. categoryId verilirse liste o kategoriye süzülür
+    /// Alt menüde "Çeyiz Listem" sekmesine geçer. categoryId verilirse liste o kategoriye süzülür
     /// (<see cref="Guid.Empty"/> = kategorisiz ürünler); verilmezse süzgeç kalkar.
     /// </summary>
     Task GoToListsAsync(Guid? categoryId = null);
@@ -17,8 +17,14 @@ public interface INavigationService
     /// <summary>Alt menüde "Bütçe" sekmesine geçer.</summary>
     Task GoToBudgetAsync();
 
-    /// <summary>Ayarlar sayfasını sekmelerin üstüne açar (ana sayfadaki baş harf düğmesi).</summary>
+    /// <summary>Alt menüde "Profil" (ayarlar) sekmesine geçer.</summary>
     Task GoToSettingsAsync();
+
+    /// <summary>Kategoriler sayfasını sekmelerin üstüne açar.</summary>
+    Task GoToCategoriesAsync();
+
+    /// <summary>"Benim Çeyiz Yolculuğum" sayfasını sekmelerin üstüne açar.</summary>
+    Task GoToJourneyAsync();
 
     /// <summary>Ürün detayını açar. id boşsa yeni ürün.</summary>
     Task GoToItemAsync(Guid? id);

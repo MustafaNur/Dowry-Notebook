@@ -23,6 +23,9 @@ public sealed class CategoryRecord : BaseModel
     [Column("sort_order")]
     public int SortOrder { get; set; }
 
+    [Column("budget")]
+    public decimal? Budget { get; set; }
+
     // Sunucu yönetir (trigger), gönderilmez.
     [Column("updated_at", ignoreOnInsert: true, ignoreOnUpdate: true)]
     public DateTimeOffset UpdatedAt { get; set; }

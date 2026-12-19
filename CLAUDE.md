@@ -70,10 +70,10 @@ CeyizTakip/
 profiles      id (auth.users.id), display_name, created_at
 couples       id, name, wedding_date, total_budget, invite_code (unique), created_by, created_at
 couple_members couple_id, user_id, role ('owner' | 'partner'), joined_at   -- PK (couple_id, user_id)
-categories    id, couple_id, name, icon, sort_order, updated_at, deleted_at
+categories    id, couple_id, name, icon, sort_order, budget, updated_at, deleted_at
 items         id, couple_id, category_id, name, quantity,
               estimated_price, actual_price,
-              status ('to_buy' | 'bought'),
+              status ('to_buy' | 'ordered' | 'bought'), bought_at,
               priority ('high' | 'normal' | 'low'),
               needed_by (date, boş olabilir), note,
               created_by, updated_by, created_at, updated_at, deleted_at
@@ -105,7 +105,7 @@ Kurallar:
 ## 8. Düğün tarihine göre hesaplamalar (`CeyizTakip.Core/Budget`)
 
 - `KalanGun = wedding_date - bugün`
-- `Harcanan = Σ actual_price × quantity` (status = bought; actual_price boşsa estimated_price)
+- `Harcanan = Σ actual_price × quantity` (status = bought veya ordered; actual_price boşsa estimated_price)
 - `Planlanan = Σ estimated_price × quantity` (status = to_buy)
 - `Kalan = total_budget - Harcanan`
 - `AylıkHedef = Kalan / max(1, kalan ay sayısı)`
@@ -119,14 +119,17 @@ Bu fonksiyonların hepsinin birim testi olmalıdır.
 1. **Giriş / Kayıt**
 2. **Eşleşme**: "Yeni çeyiz oluştur" veya "Davet koduyla katıl"
 3. **Kurulum**: düğün tarihi, bütçe, şablondan kategori/ürün seçimi
-4. **Yolculuk** (ana sayfa): geri sayım, tamamlanma, bütçe özeti, öne çıkan alınacaklar
-5. **Kategoriler**: her kategori için tutar ve alınan / toplam; karta dokununca Liste o kategoriye süzülür
-6. **Liste**: üstte "Alınacaklar / Alınanlar" sekmeleri, kategoriye göre gruplu; tek dokunuşla durum değiştirme
-7. **Ürün detayı**: ekle / düzenle / sil
-8. **Bütçe**: özet + kategori dağılımı
-9. **Ayarlar**: düğün tarihi, bütçe, davet kodunu gösterme, çıkış. Sekme değil; Yolculuk'taki baş harf düğmesinden açılır.
+4. **Ana Sayfa**: geri sayım, yolculuk kartı (tamamlanma, alınan ürün, kalan bütçe), öncelikli eksikler, son eklenenler; ürün yoksa boş durum
+5. **Benim Çeyiz Yolculuğum** (üstüne açılır): ilerleme, kilometre taşı rozetleri, tamamlanan / devam eden kategoriler
+6. **Kategoriler** (üstüne açılır): kapak fotoğraflı kartlar, yüzde ve alınan / kalan; karta dokununca liste o kategoriye süzülür
+7. **Çeyiz Listem**: oda çipleri, "Alınacak / Alındı" sekmeleri, fotoğraflı düz liste; tek dokunuşla durum değiştirme
+8. **Ürün detayı**: ekle / düzenle / sil; durum üç seçenekli: Alınacak · Siparişte · Alındı
+9. **Bütçem**: toplam, alınan / siparişte / kalan çubuğu, kategori bazlı harcama (kategori bütçesi), son harcamalar
+10. **Profil**: çeyiz adı, düğün tarihi, bütçe, davet kodu, çıkış
 
-Alt menü (TabBar): Yolculuk · Kategoriler · Liste · Bütçe (tasarım: `Dowry-Notebook-Design/`).
+Alt menü (TabBar): Ana Sayfa · Çeyiz Listem · Bütçem · Profil (tasarım: Stitch "Contemporary Heirloom").
+Kategori fotoğrafları `Resources/Images/photo_*.webp` (kullanıcının verdiği tasarım görselleri); eşleşme `CategoryPhotos` (Core). Fotoğrafı olmayan kategoride simge gösterilir.
+MVP'ye kullanıcı isteğiyle eklenenler: "Siparişte" durumu (harcanana sayılır, tamamlanmaya sayılmaz), kategori bütçesi, kilometre taşları, son eklenenler / son harcamalar.
 
 ## 10. Kod kuralları
 

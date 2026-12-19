@@ -7,8 +7,8 @@ using CommunityToolkit.Mvvm.Input;
 
 namespace CeyizTakip.App.ViewModels;
 
-/// <summary>Seçim kutusunda bir kategori. Picker metni ToString'den alır.</summary>
-public sealed record CategoryOption(Guid? Id, string Title)
+/// <summary>Seçim kutusunda bir kategori. Picker metni ToString'den alır. Photo/Icon üstteki görsel içindir.</summary>
+public sealed record CategoryOption(Guid? Id, string Title, string? Photo = null, string Icon = "📦")
 {
     public override string ToString() => Title;
 }
@@ -64,8 +64,47 @@ public sealed partial class ItemDetailViewModel(
     [ObservableProperty]
     public partial string ActualPriceText { get; set; } = string.Empty;
 
+    /// <summary>Alınacak · Siparişte · Alındı.</summary>
     [ObservableProperty]
-    public partial bool IsBought { get; set; }
+    [NotifyPropertyChangedFor(nameof(IsToBuy), nameof(IsOrdered), nameof(IsBought), nameof(ShowActualPrice), nameof(ShowBoughtBadge))]
+    public partial ItemStatus Status { get; set; }
+
+    public bool IsToBuy => Status == ItemStatus.ToBuy;
+    public bool IsOrdered => Status == ItemStatus.Ordered;
+    public bool IsBought => Status == ItemStatus.Bought;
+
+    /// <summary>Ödenen fiyat siparişte ve alındıda sorulur.</summary>
+    public bool ShowActualPrice => !IsToBuy;
+
+    /// <summary>"Alındı • 8 Ekim" rozeti: kayıtlı ürün zaten alınmışsa.</summary>
+    public bool ShowBoughtBadge => IsBought && BoughtText is not null;
+
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(ShowBoughtBadge))]
+    public partial string? BoughtText { get; set; }
+
+    /// <summary>Üstteki görsel: seçili kategorinin fotoğrafı, yoksa simgesi.</summary>
+    public string? HeroPhoto => SelectedCategory?.Photo;
+    public bool HasHeroPhoto => HeroPhoto is not null;
+    public bool HasNoHeroPhoto => HeroPhoto is null;
+    public string HeroIcon => SelectedCategory?.Icon ?? "📦";
+
+    partial void OnSelectedCategoryChanged(CategoryOption? value)
+    {
+        OnPropertyChanged(nameof(HeroPhoto));
+        OnPropertyChanged(nameof(HasHeroPhoto));
+        OnPropertyChanged(nameof(HasNoHeroPhoto));
+        OnPropertyChanged(nameof(HeroIcon));
+    }
+
+    [RelayCommand]
+    private void SelectToBuy() => Status = ItemStatus.ToBuy;
+
+    [RelayCommand]
+    private void SelectOrdered() => Status = ItemStatus.Ordered;
+
+    [RelayCommand]
+    private void SelectBought() => Status = ItemStatus.Bought;
 
     [ObservableProperty]
     public partial PriorityOption? SelectedPriority { get; set; }
@@ -104,7 +143,7 @@ public sealed partial class ItemDetailViewModel(
     {
         var categories = await items.GetCategoriesAsync();
         Categories = categories
-            .Select(c => new CategoryOption(c.Id, $"{c.Icon} {c.Name}".Trim()))
+            .Select(c => new CategoryOption(c.Id, $"{c.Icon} {c.Name}".Trim(), CategoryPhotos.For(c.Name), c.Icon ?? "📦"))
             .Append(new CategoryOption(null, Strings.Uncategorized))
             .ToList();
 
@@ -125,7 +164,10 @@ public sealed partial class ItemDetailViewModel(
         Quantity = _original.Quantity;
         EstimatedPriceText = _original.EstimatedPrice is { } est ? Money.FormatPlain(est) : string.Empty;
         ActualPriceText = _original.ActualPrice is { } act ? Money.FormatPlain(act) : string.Empty;
-        IsBought = _original.Status == ItemStatus.Bought;
+        Status = _original.Status;
+        BoughtText = _original.BoughtAt is { } at
+            ? string.Format(Strings.BoughtOnFormat, at.ToLocalTime().ToString("d MMMM", System.Globalization.CultureInfo.GetCultureInfo("tr-TR")))
+            : null;
         SelectedPriority = Priorities.First(p => p.Value == _original.Priority);
         HasNeededBy = _original.NeededBy is not null;
         if (_original.NeededBy is { } date)
@@ -156,7 +198,7 @@ public sealed partial class ItemDetailViewModel(
         // Boş kutu = fiyat girilmemiş (0 değil).
         item.EstimatedPrice = string.IsNullOrWhiteSpace(EstimatedPriceText) ? null : estimated;
         item.ActualPrice = string.IsNullOrWhiteSpace(ActualPriceText) ? null : actual;
-        item.Status = IsBought ? ItemStatus.Bought : ItemStatus.ToBuy;
+        item.SetStatus(Status, DateTimeOffset.UtcNow);
         item.Priority = SelectedPriority?.Value ?? ItemPriority.Normal;
         item.NeededBy = HasNeededBy && NeededBy is { } d ? DateOnly.FromDateTime(d) : null;
         item.Note = string.IsNullOrWhiteSpace(Note) ? null : Note.Trim();

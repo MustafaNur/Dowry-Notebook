@@ -21,16 +21,16 @@
     <ShellContent Route="setup" Shell.NavBarIsVisible="False"
                   ContentTemplate="{DataTemplate views:SetupPage}" />
 
-    <!-- Giriş ve eşleşmeden sonraki ana uygulama: alt menü (tasarım: Yolculuk · Kategoriler · Liste · Bütçe).
-         Ayarlar sekme değil; ana sayfadaki baş harf düğmesinden açılır. -->
+    <!-- Giriş ve eşleşmeden sonraki ana uygulama: alt menü (tasarım: Ana Sayfa · Çeyiz Listem · Bütçem · Profil).
+         Kategoriler ve Yolculuk sekme değil; üstüne açılan sayfalardır (AppShell.xaml.cs). -->
     <TabBar Route="main">
         <ShellContent Title="{x:Static s:Strings.TabHome}" Route="home" Icon="tab_journey.png"
                       ContentTemplate="{DataTemplate views:HomePage}" />
-        <ShellContent Title="{x:Static s:Strings.TabCategories}" Route="categories" Icon="tab_categories.png"
-                      ContentTemplate="{DataTemplate views:CategoriesPage}" />
         <ShellContent Title="{x:Static s:Strings.TabLists}" Route="lists" Icon="tab_list.png"
                       ContentTemplate="{DataTemplate views:ListsPage}" />
         <ShellContent Title="{x:Static s:Strings.TabBudget}" Route="budget" Icon="tab_budget.png"
                       ContentTemplate="{DataTemplate views:BudgetPage}" />
+        <ShellContent Title="{x:Static s:Strings.TabSettings}" Route="settings" Icon="tab_profile.png"
+                      ContentTemplate="{DataTemplate views:SettingsPage}" />
     </TabBar>
 </Shell>

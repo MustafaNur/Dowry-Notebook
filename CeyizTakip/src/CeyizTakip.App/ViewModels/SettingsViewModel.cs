@@ -124,9 +124,6 @@ public sealed partial class SettingsViewModel(
     }
 
     [RelayCommand]
-    private Task GoBackAsync() => navigation.GoBackAsync();
-
-    [RelayCommand]
     private Task SaveAsync() => RunAsync(async () =>
     {
         SuccessMessage = null;

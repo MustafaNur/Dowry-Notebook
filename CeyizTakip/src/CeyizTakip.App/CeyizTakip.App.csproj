@@ -30,6 +30,8 @@
     <MauiSplashScreen Include="Resources\Splash\splash.svg" Color="#44313F" BaseSize="128,128" />
     <MauiFont Include="Resources\Fonts\*.ttf" />
     <MauiImage Include="Resources\Images\*.svg" BaseSize="24,24" />
+    <!-- Tasarım fotoğrafları (Stitch). Bitmap: yeniden boyutlandırılmaz, olduğu gibi pakete girer. -->
+    <MauiImage Include="Resources\Images\photo_*.webp" />
     <MauiAsset Include="Resources\Raw\**" LogicalName="%(RecursiveDir)%(Filename)%(Extension)" />
   </ItemGroup>
 

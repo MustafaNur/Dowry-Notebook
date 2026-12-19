@@ -1,21 +1,36 @@
+using CeyizTakip.App.Resources.Strings;
 using CeyizTakip.Core.Budget;
+using CeyizTakip.Core.Models;
 
 namespace CeyizTakip.App.ViewModels;
 
 /// <summary>
-/// Bütçe ekranındaki kategori satırı: simge, ad, toplam tutar ve iki renkli çubuk.
-/// Çubuk genişlikleri Grid sütunlarına "yıldız" oranı olarak verilir (harcanan · planlanan · boş).
+/// Bütçem'deki "Kategori Bazlı Harcama" satırı: ad, "harcanan / bütçe" ve adaçayı çubuk
+/// (kategori bütçesi aşıldıysa kırmızı). Bütçesi olmayan kategoride çubuk en büyük harcamaya göre ölçeklenir.
 /// </summary>
-public sealed class BudgetCategoryRow(string icon, string name, CategoryTotal total, decimal scale)
+public sealed class BudgetCategoryRow
 {
-    public string Icon { get; } = icon;
-    public string Name { get; } = name;
-    public string TotalText { get; } = Money.FormatWhole(total.Total);
+    public BudgetCategoryRow(Category? category, CategoryBudgetLine line, decimal fallbackScale)
+    {
+        CategoryId = line.CategoryId;
+        Name = category?.Name ?? Strings.Uncategorized;
+        Budget = line.Budget;
+        IsOver = line.IsOver;
+        AmountText = line.Budget is { } budget and > 0
+            ? string.Format(Strings.BudgetSpentOfFormat, Money.FormatWhole(line.Spent), Money.FormatWhole(budget))
+            : Money.FormatWhole(line.Spent);
 
-    public GridLength SpentWidth { get; } = Star(total.Spent, scale);
-    public GridLength PlannedWidth { get; } = Star(total.Planned, scale);
-    public GridLength RestWidth { get; } = Star(Math.Max(0m, scale - total.Total), scale, fallback: 1);
+        double fraction = Journey.BarFraction(line, fallbackScale);
+        DoneWidth = new GridLength(fraction, GridUnitType.Star);
+        RestWidth = new GridLength(1 - fraction, GridUnitType.Star);
+    }
 
-    private static GridLength Star(decimal part, decimal scale, double fallback = 0)
-        => new(scale > 0 ? (double)(part / scale) : fallback, GridUnitType.Star);
+    /// <summary>Kategori kimliği; kategorisiz harcama satırında boş (bütçe verilemez).</summary>
+    public Guid? CategoryId { get; }
+    public string Name { get; }
+    public decimal? Budget { get; }
+    public bool IsOver { get; }
+    public string AmountText { get; }
+    public GridLength DoneWidth { get; }
+    public GridLength RestWidth { get; }
 }

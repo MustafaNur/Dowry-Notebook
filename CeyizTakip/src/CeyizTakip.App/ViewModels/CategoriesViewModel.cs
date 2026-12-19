@@ -8,7 +8,7 @@ using CommunityToolkit.Mvvm.Input;
 namespace CeyizTakip.App.ViewModels;
 
 /// <summary>
-/// Kategoriler: her kategori için tutar ve alınan / toplam ürün; karta dokununca Liste o kategoriye süzülür.
+/// Kategoriler (tasarım: Stitch "Kategoriler", sekmelerin üstüne açılır): her kategori için tutar ve alınan / toplam ürün; karta dokununca Liste o kategoriye süzülür.
 /// Veri cihazdaki kopyadan okunur; aşağı çekince sunucuyla eşitlenir.
 /// </summary>
 public sealed partial class CategoriesViewModel(IItemService items, INavigationService navigation) : BaseViewModel
@@ -20,6 +20,17 @@ public sealed partial class CategoriesViewModel(IItemService items, INavigationS
     public partial IReadOnlyList<CategoryCard> Categories { get; set; } = [];
 
     public bool IsEmpty => Categories.Count == 0;
+
+    /// <summary>Tasarımdaki büyük ilk kart (tam genişlik fotoğraf): fotoğrafı olan ilk kategori.</summary>
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(HasFeatured))]
+    public partial CategoryCard? Featured { get; set; }
+
+    public bool HasFeatured => Featured is not null;
+
+    /// <summary>Diğer kartlar (yan yana fotoğraf ve bilgi).</summary>
+    [ObservableProperty]
+    public partial IReadOnlyList<CategoryCard> Others { get; set; } = [];
 
     /// <summary>Başlığın altındaki özet: "8 kategori • 52 ürün".</summary>
     [ObservableProperty]
@@ -55,6 +66,9 @@ public sealed partial class CategoriesViewModel(IItemService items, INavigationS
             IsRefreshing = false;
         }
     }
+
+    [RelayCommand]
+    private Task GoBackAsync() => navigation.GoBackAsync();
 
     [RelayCommand]
     private Task OpenCategoryAsync(CategoryCard card) =>
@@ -95,11 +109,13 @@ public sealed partial class CategoriesViewModel(IItemService items, INavigationS
 
     private void Rebuild(IReadOnlyList<Category> categories, IReadOnlyList<Item> allItems)
     {
-        var nameById = categories.ToDictionary(c => c.Id, c => c.Name);
+        var byId = categories.ToDictionary(c => c.Id);
         Categories = BudgetCalculator.Overview(categories, allItems)
-            .Select(o => new CategoryCard(
-                o.CategoryId is { } id ? nameById[id] : Strings.Uncategorized, o))
+            .Select(o => new CategoryCard(o.CategoryId is { } id ? byId[id] : null, o))
             .ToList();
+        // Büyük kart fotoğraflı olsun: fotoğrafı olan ilk kategori (yoksa ilk kategori)
+        Featured = Categories.FirstOrDefault(c => c.HasPhoto) ?? Categories.FirstOrDefault();
+        Others = Categories.Where(c => !ReferenceEquals(c, Featured)).ToList();
 
         int itemCount = allItems.Count(i => !i.IsDeleted);
         SummaryText = string.Format(Strings.CategoriesSummaryFormat, Categories.Count, itemCount);

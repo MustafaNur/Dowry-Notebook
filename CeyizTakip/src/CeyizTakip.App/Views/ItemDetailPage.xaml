@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8" ?>
-<!-- Ürün ekle / düzenle. Tasarımdaki okuma görünümü (Dowry-Notebook-Design/r_n_detay) fotoğraf, marka ve malzeme içerir; bunlar MVP dışında.
-     Bu form aynı dili kullanır: geri düğmeli sade başlık, çerçeveli alanlar, hap düğmeler. -->
+<!-- Ürün ekle / düzenle (tasarım: Stitch "Ürün Detayı"). Üstteki görsel kategorinin fotoğrafıdır (ürüne fotoğraf eklenemez,
+     MVP dışı). Marka/malzeme alanları yok; durum üç seçenekli: Alınacak · Siparişte · Alındı. -->
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              xmlns:toolkit="http://schemas.microsoft.com/dotnet/2022/maui/toolkit"
@@ -10,6 +10,7 @@
              x:Class="CeyizTakip.App.Views.ItemDetailPage"
              x:DataType="vm:ItemDetailViewModel"
              Shell.NavBarIsVisible="False"
+             Shell.TabBarIsVisible="False"
              Title="{Binding PageTitle}">
     <ScrollView>
         <VerticalStackLayout Padding="24,16,24,40" Spacing="20" MaximumWidthRequest="560">
@@ -23,9 +24,22 @@
                     </Border.GestureRecognizers>
                     <Path Data="{StaticResource IconArrowLeft}" Style="{StaticResource ButtonIcon}" />
                 </Border>
+                <!-- Kategori görseli -->
+                <Border StrokeThickness="0" StrokeShape="RoundRectangle 24" HeightRequest="200"
+                        BackgroundColor="{toolkit:AppThemeResource SurfaceSunken}">
+                    <Grid>
+                        <Label Text="{Binding HeroIcon}" FontSize="64" HorizontalOptions="Center" VerticalOptions="Center"
+                               IsVisible="{Binding HasNoHeroPhoto}" />
+                        <Image Source="{Binding HeroPhoto}" Aspect="AspectFill" IsVisible="{Binding HasHeroPhoto}" />
+                        <Border Style="{StaticResource BadgeSuccess}" Margin="12" VerticalOptions="Start"
+                                IsVisible="{Binding ShowBoughtBadge}">
+                            <Label Text="{Binding BoughtText}" Style="{StaticResource BadgeSuccessText}" />
+                        </Border>
+                    </Grid>
+                </Border>
                 <VerticalStackLayout Spacing="4">
                     <Label Text="{x:Static s:Strings.ItemOverline}" Style="{StaticResource Overline}" />
-                    <Label Text="{Binding PageTitle}" Style="{StaticResource Title}" />
+                    <Label Text="{Binding PageTitle}" Style="{StaticResource DisplayTitle}" TextColor="{toolkit:AppThemeResource Primary}" />
                 </VerticalStackLayout>
             </VerticalStackLayout>
 
@@ -77,13 +91,38 @@
                                              Keyboard="Numeric" FontFamily="Mono" />
                     </Border>
 
-                    <Grid ColumnDefinitions="*,Auto" Margin="0,8,0,0">
-                        <Label Text="{x:Static s:Strings.IsBought}" FontFamily="SansSemiBold" VerticalOptions="Center" />
-                        <Switch Grid.Column="1" IsToggled="{Binding IsBought}" />
-                    </Grid>
+                    <Label Text="{x:Static s:Strings.StatusHeader}" Style="{StaticResource FieldLabel}" Margin="0,8,0,0" />
+                    <Border Style="{StaticResource SegmentContainer}">
+                        <Grid ColumnDefinitions="*,*,*" ColumnSpacing="4">
+                            <Button Text="{x:Static s:Strings.StatusToBuy}" Style="{StaticResource SegmentButton}" Command="{Binding SelectToBuyCommand}">
+                                <Button.Triggers>
+                                    <DataTrigger TargetType="Button" Binding="{Binding IsToBuy}" Value="True">
+                                        <Setter Property="BackgroundColor" Value="{DynamicResource ThemeSurface}" />
+                                        <Setter Property="TextColor" Value="{DynamicResource ThemePrimary}" />
+                                    </DataTrigger>
+                                </Button.Triggers>
+                            </Button>
+                            <Button Grid.Column="1" Text="{x:Static s:Strings.StatusOrdered}" Style="{StaticResource SegmentButton}" Command="{Binding SelectOrderedCommand}">
+                                <Button.Triggers>
+                                    <DataTrigger TargetType="Button" Binding="{Binding IsOrdered}" Value="True">
+                                        <Setter Property="BackgroundColor" Value="{DynamicResource ThemeSurface}" />
+                                        <Setter Property="TextColor" Value="{DynamicResource ThemeAccentText}" />
+                                    </DataTrigger>
+                                </Button.Triggers>
+                            </Button>
+                            <Button Grid.Column="2" Text="{x:Static s:Strings.StatusBought}" Style="{StaticResource SegmentButton}" Command="{Binding SelectBoughtCommand}">
+                                <Button.Triggers>
+                                    <DataTrigger TargetType="Button" Binding="{Binding IsBought}" Value="True">
+                                        <Setter Property="BackgroundColor" Value="{DynamicResource ThemeSurface}" />
+                                        <Setter Property="TextColor" Value="{DynamicResource ThemeSuccess}" />
+                                    </DataTrigger>
+                                </Button.Triggers>
+                            </Button>
+                        </Grid>
+                    </Border>
 
-                    <Label Text="{x:Static s:Strings.ActualPrice}" Style="{StaticResource FieldLabel}" IsVisible="{Binding IsBought}" />
-                    <Border Style="{StaticResource FieldBorder}" IsVisible="{Binding IsBought}">
+                    <Label Text="{x:Static s:Strings.ActualPrice}" Style="{StaticResource FieldLabel}" IsVisible="{Binding ShowActualPrice}" Margin="0,8,0,0" />
+                    <Border Style="{StaticResource FieldBorder}" IsVisible="{Binding ShowActualPrice}">
                         <controls:PlainEntry Text="{Binding ActualPriceText}" Placeholder="{x:Static s:Strings.PricePlaceholder}"
                                              Keyboard="Numeric" FontFamily="Mono" />
                     </Border>

@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8" ?>
-<!-- Kategoriler (tasarım: Dowry-Notebook-Design/kategoriler). Tasarımdaki oda açıklamaları MVP dışında;
-     karta dokununca Liste sekmesi o kategoriye süzülür. -->
+<!-- Kategoriler (tasarım: Stitch "Kategoriler"): sekmelerin üstüne açılır. İlk kart tam genişlik fotoğraflı,
+     diğerleri yanda fotoğraf + bilgi. Fotoğrafı olmayan kategoride simge gösterilir. -->
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              xmlns:toolkit="http://schemas.microsoft.com/dotnet/2022/maui/toolkit"
@@ -9,84 +9,130 @@
              x:Class="CeyizTakip.App.Views.CategoriesPage"
              x:DataType="vm:CategoriesViewModel"
              Shell.NavBarIsVisible="False"
+             Shell.TabBarIsVisible="False"
              Title="{x:Static s:Strings.TabCategories}">
 
-    <Grid RowDefinitions="Auto,Auto,*">
+    <ContentPage.Resources>
+        <!-- Yüzde rozeti (fotoğrafın üstünde) -->
+        <Style x:Key="PhotoBadge" TargetType="Border" BasedOn="{StaticResource Badge}">
+            <Setter Property="BackgroundColor" Value="{toolkit:AppThemeResource Surface}" />
+            <Setter Property="HorizontalOptions" Value="End" />
+            <Setter Property="VerticalOptions" Value="Start" />
+            <Setter Property="Margin" Value="10" />
+        </Style>
+    </ContentPage.Resources>
 
-        <!-- ===== Başlık: üst etiket, sayfa adı, özet ===== -->
-        <VerticalStackLayout Padding="24,20,24,8" Spacing="4">
-            <Label Text="{x:Static s:Strings.CategoriesOverline}" Style="{StaticResource Overline}" />
-            <Label Text="{x:Static s:Strings.CategoriesTitle}" Style="{StaticResource Title}" />
-            <Label Text="{Binding SummaryText}" Style="{StaticResource MoneySmall}"
-                   TextColor="{toolkit:AppThemeResource TextSecondary}" />
-        </VerticalStackLayout>
+    <RefreshView IsRefreshing="{Binding IsRefreshing}" Command="{Binding RefreshCommand}">
+        <ScrollView>
+            <VerticalStackLayout Padding="24,20,24,40" Spacing="24">
 
-        <Label Grid.Row="1" Text="{Binding ErrorMessage}" IsVisible="{Binding HasError}"
-               Style="{StaticResource ErrorText}" Padding="24,8" />
+                <Border Style="{StaticResource IconButton}" HorizontalOptions="Start"
+                        SemanticProperties.Description="{x:Static s:Strings.Back}">
+                    <Border.GestureRecognizers>
+                        <TapGestureRecognizer Command="{Binding GoBackCommand}" />
+                    </Border.GestureRecognizers>
+                    <Path Data="{StaticResource IconArrowLeft}" Style="{StaticResource ButtonIcon}" />
+                </Border>
 
-        <!-- Aşağı çekince sunucuyla eşitler -->
-        <RefreshView Grid.Row="2" IsRefreshing="{Binding IsRefreshing}" Command="{Binding RefreshCommand}">
-            <CollectionView ItemsSource="{Binding Categories}" SelectionMode="None">
+                <VerticalStackLayout Spacing="6">
+                    <Label Text="{x:Static s:Strings.CategoriesOverline}" Style="{StaticResource Overline}" />
+                    <Label Text="{x:Static s:Strings.CategoriesTitle}" Style="{StaticResource DisplayTitle}"
+                           TextColor="{toolkit:AppThemeResource Primary}" />
+                    <Label Text="{x:Static s:Strings.CategoriesIntro}" Style="{StaticResource Muted}" />
+                    <Label Text="{Binding SummaryText}" Style="{StaticResource MoneySmall}"
+                           TextColor="{toolkit:AppThemeResource TextSecondary}" />
+                </VerticalStackLayout>
 
-                <CollectionView.EmptyView>
-                    <Label Text="{x:Static s:Strings.CategoriesEmpty}" Style="{StaticResource Muted}"
-                           HorizontalTextAlignment="Center" Padding="32,48" />
-                </CollectionView.EmptyView>
+                <Label Text="{Binding ErrorMessage}" IsVisible="{Binding HasError}" Style="{StaticResource ErrorText}" />
+                <Label Text="{x:Static s:Strings.CategoriesEmpty}" IsVisible="{Binding IsEmpty}" Style="{StaticResource Muted}" />
 
-                <!-- Kategori kartı: ad ve tutar · ilerleme çizgisi · alınan / toplam ve ok -->
-                <CollectionView.ItemTemplate>
-                    <DataTemplate x:DataType="vm:CategoryCard">
-                        <Grid Padding="24,6">
-                            <Border Style="{StaticResource Card}" Padding="20">
+                <!-- Büyük ilk kart -->
+                <Border Style="{StaticResource Card}" Padding="0" StrokeShape="RoundRectangle 24"
+                        IsVisible="{Binding HasFeatured}" BindingContext="{Binding Featured}" x:DataType="vm:CategoryCard">
+                    <Border.GestureRecognizers>
+                        <TapGestureRecognizer
+                            Command="{Binding OpenCategoryCommand, Source={RelativeSource AncestorType={x:Type vm:CategoriesViewModel}}, x:DataType=vm:CategoriesViewModel}"
+                            CommandParameter="{Binding .}" />
+                    </Border.GestureRecognizers>
+                    <VerticalStackLayout>
+                        <Grid HeightRequest="176" BackgroundColor="{toolkit:AppThemeResource SurfaceSunken}">
+                            <Label Text="{Binding Icon}" FontSize="56" HorizontalOptions="Center" VerticalOptions="Center"
+                                   IsVisible="{Binding HasNoPhoto}" />
+                            <Image Source="{Binding Photo}" Aspect="AspectFill" IsVisible="{Binding HasPhoto}" />
+                            <Border Style="{StaticResource PhotoBadge}">
+                                <Label Text="{Binding PercentText}" Style="{StaticResource BadgeText}" FontFamily="Mono" />
+                            </Border>
+                        </Grid>
+                        <VerticalStackLayout Padding="20,16,20,20" Spacing="10">
+                            <Grid ColumnDefinitions="*,Auto">
+                                <Label Text="{Binding Name}" FontFamily="SerifSemiBold" FontSize="22"
+                                       TextColor="{toolkit:AppThemeResource Primary}" />
+                                <Label Grid.Column="1" Text="{Binding AmountText}" Style="{StaticResource Money}"
+                                       VerticalOptions="Center" />
+                            </Grid>
+                            <Grid ColumnSpacing="0" HeightRequest="4">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="{Binding DoneWidth}" />
+                                    <ColumnDefinition Width="{Binding RestWidth}" />
+                                </Grid.ColumnDefinitions>
+                                <BoxView Color="{toolkit:AppThemeResource Sage}" CornerRadius="2" />
+                                <BoxView Grid.Column="1" Color="{toolkit:AppThemeResource Border}" CornerRadius="2" />
+                            </Grid>
+                            <HorizontalStackLayout Spacing="16">
+                                <Label Text="{Binding BoughtText}" FontSize="13" TextColor="{toolkit:AppThemeResource Success}" />
+                                <Label Text="{Binding LeftText}" Style="{StaticResource Muted}" FontSize="13" />
+                            </HorizontalStackLayout>
+                        </VerticalStackLayout>
+                    </VerticalStackLayout>
+                </Border>
+
+                <!-- Diğer kartlar: solda fotoğraf -->
+                <VerticalStackLayout Spacing="16" BindableLayout.ItemsSource="{Binding Others}">
+                    <BindableLayout.ItemTemplate>
+                        <DataTemplate x:DataType="vm:CategoryCard">
+                            <Border Style="{StaticResource Card}" Padding="0" StrokeShape="RoundRectangle 20">
                                 <Border.GestureRecognizers>
                                     <TapGestureRecognizer
                                         Command="{Binding OpenCategoryCommand, Source={RelativeSource AncestorType={x:Type vm:CategoriesViewModel}}, x:DataType=vm:CategoriesViewModel}"
                                         CommandParameter="{Binding .}" />
                                 </Border.GestureRecognizers>
-
-                                <VerticalStackLayout Spacing="14">
-                                    <Grid ColumnDefinitions="*,Auto" ColumnSpacing="12">
-                                        <Label Text="{Binding Name}" Style="{StaticResource Header}"
-                                               LineBreakMode="TailTruncation" VerticalOptions="Center" />
-                                        <Label Grid.Column="1" Text="{Binding AmountText}" Style="{StaticResource Money}"
-                                               TextColor="{toolkit:AppThemeResource Primary}" VerticalOptions="Center" />
+                                <Grid ColumnDefinitions="128,*" HeightRequest="144">
+                                    <Grid BackgroundColor="{toolkit:AppThemeResource SurfaceSunken}">
+                                        <Label Text="{Binding Icon}" FontSize="40" HorizontalOptions="Center" VerticalOptions="Center"
+                                               IsVisible="{Binding HasNoPhoto}" />
+                                        <Image Source="{Binding Photo}" Aspect="AspectFill" IsVisible="{Binding HasPhoto}" />
                                     </Grid>
-
-                                    <!-- İlerleme: yulaf zemin üstünde adaçayı dolgu -->
-                                    <Border StrokeThickness="0" StrokeShape="RoundRectangle 3" HeightRequest="6"
-                                            BackgroundColor="{toolkit:AppThemeResource Border}">
-                                        <Grid ColumnSpacing="0">
-                                            <Grid.ColumnDefinitions>
-                                                <ColumnDefinition Width="{Binding DoneWidth}" />
-                                                <ColumnDefinition Width="{Binding RestWidth}" />
-                                            </Grid.ColumnDefinitions>
-                                            <BoxView Color="{toolkit:AppThemeResource Sage}" />
+                                    <Grid Grid.Column="1" RowDefinitions="Auto,*,Auto" Padding="16,14" RowSpacing="6">
+                                        <Grid ColumnDefinitions="*,Auto" ColumnSpacing="8">
+                                            <Label Text="{Binding Name}" FontFamily="SerifSemiBold" FontSize="18"
+                                                   TextColor="{toolkit:AppThemeResource Primary}" LineBreakMode="TailTruncation" />
+                                            <Border Grid.Column="1" Style="{StaticResource Badge}">
+                                                <Label Text="{Binding PercentText}" Style="{StaticResource BadgeText}" FontFamily="Mono" />
+                                            </Border>
                                         </Grid>
-                                    </Border>
-
-                                    <Grid ColumnDefinitions="*,Auto" ColumnSpacing="12">
-                                        <HorizontalStackLayout Spacing="6" VerticalOptions="Center">
-                                            <Path Data="{StaticResource IconCheck}" Style="{StaticResource Icon}"
-                                                  Stroke="{toolkit:AppThemeResource Success}" WidthRequest="16" HeightRequest="16"
-                                                  IsVisible="{Binding IsComplete}" />
-                                            <Label Text="{Binding ProgressText}" Style="{StaticResource Muted}" FontSize="13"
-                                                   IsVisible="{Binding HasItems}" VerticalOptions="Center" />
-                                            <Label Text="{x:Static s:Strings.CategoryEmpty}" Style="{StaticResource Muted}" FontSize="13"
-                                                   IsVisible="{Binding IsEmpty}" VerticalOptions="Center" />
-                                        </HorizontalStackLayout>
-                                        <Path Grid.Column="1" Data="{StaticResource IconArrowRight}" Style="{StaticResource Icon}"
-                                              Stroke="{toolkit:AppThemeResource Primary}" WidthRequest="18" HeightRequest="18" />
+                                        <Label Grid.Row="1" Text="{Binding AmountText}" Style="{StaticResource MoneySmall}"
+                                               TextColor="{toolkit:AppThemeResource TextSecondary}" />
+                                        <VerticalStackLayout Grid.Row="2" Spacing="8">
+                                            <Grid ColumnSpacing="0" HeightRequest="4">
+                                                <Grid.ColumnDefinitions>
+                                                    <ColumnDefinition Width="{Binding DoneWidth}" />
+                                                    <ColumnDefinition Width="{Binding RestWidth}" />
+                                                </Grid.ColumnDefinitions>
+                                                <BoxView Color="{toolkit:AppThemeResource Sage}" CornerRadius="2" />
+                                                <BoxView Grid.Column="1" Color="{toolkit:AppThemeResource Border}" CornerRadius="2" />
+                                            </Grid>
+                                            <HorizontalStackLayout Spacing="12">
+                                                <Label Text="{Binding BoughtText}" FontSize="12" TextColor="{toolkit:AppThemeResource Success}" />
+                                                <Label Text="{Binding LeftText}" Style="{StaticResource Muted}" FontSize="12" />
+                                            </HorizontalStackLayout>
+                                        </VerticalStackLayout>
                                     </Grid>
-                                </VerticalStackLayout>
+                                </Grid>
                             </Border>
-                        </Grid>
-                    </DataTemplate>
-                </CollectionView.ItemTemplate>
-
-                <CollectionView.Footer>
-                    <BoxView HeightRequest="16" Color="{toolkit:AppThemeResource Clear}" />
-                </CollectionView.Footer>
-            </CollectionView>
-        </RefreshView>
-    </Grid>
+                        </DataTemplate>
+                    </BindableLayout.ItemTemplate>
+                </VerticalStackLayout>
+            </VerticalStackLayout>
+        </ScrollView>
+    </RefreshView>
 </ContentPage>
