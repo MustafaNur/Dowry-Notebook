@@ -2,7 +2,7 @@ namespace CeyizTakip.Core.Models;
 
 /// <summary>
 /// Kategori adından tasarım fotoğrafını seçer (Resources/Images/photo_*.webp).
-/// Ürünlere fotoğraf eklenemediği için (MVP dışı) ürün satırlarında da kategorinin fotoğrafı gösterilir.
+/// Kendi fotoğrafı olmayan ürünlerin satırlarında da kategorinin fotoğrafı gösterilir.
 /// Eşleşmeyen kategoriler için null döner; ekran o zaman sade bir renk kutusu ve kategori simgesi gösterir.
 /// </summary>
 public static class CategoryPhotos

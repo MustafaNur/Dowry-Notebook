@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8" ?>
-<!-- Ürün ekle / düzenle (tasarım: Stitch "Ürün Detayı"). Üstteki görsel kategorinin fotoğrafıdır (ürüne fotoğraf eklenemez,
-     MVP dışı). Marka/malzeme alanları yok; durum üç seçenekli: Alınacak · Siparişte · Alındı. -->
+<!-- Ürün ekle / düzenle (tasarım: Stitch "Ürün Detayı"). Üstteki görsel ürünün kendi fotoğrafıdır; yoksa kategorinin
+     fotoğrafı. Sağ alttaki düğme fotoğraf çeker / seçer / kaldırır. Marka/malzeme alanları yok;
+     durum üç seçenekli: Alınacak · Siparişte · Alındı. -->
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              xmlns:toolkit="http://schemas.microsoft.com/dotnet/2022/maui/toolkit"
@@ -24,7 +25,7 @@
                     </Border.GestureRecognizers>
                     <Path Data="{StaticResource IconArrowLeft}" Style="{StaticResource ButtonIcon}" />
                 </Border>
-                <!-- Kategori görseli -->
+                <!-- Ürün ya da kategori görseli -->
                 <Border StrokeThickness="0" StrokeShape="RoundRectangle 24" HeightRequest="200"
                         BackgroundColor="{toolkit:AppThemeResource SurfaceSunken}">
                     <Grid>
@@ -34,6 +35,22 @@
                         <Border Style="{StaticResource BadgeSuccess}" Margin="12" VerticalOptions="Start"
                                 IsVisible="{Binding ShowBoughtBadge}">
                             <Label Text="{Binding BoughtText}" Style="{StaticResource BadgeSuccessText}" />
+                        </Border>
+                        <!-- Fotoğraf ekle / değiştir -->
+                        <Border Margin="12" Padding="14,0" HeightRequest="44" MinimumWidthRequest="44"
+                                HorizontalOptions="End" VerticalOptions="End"
+                                StrokeShape="RoundRectangle 22" StrokeThickness="1"
+                                Stroke="{toolkit:AppThemeResource Border}"
+                                BackgroundColor="{toolkit:AppThemeResource Surface}"
+                                SemanticProperties.Description="{Binding PhotoButtonText}">
+                            <Border.GestureRecognizers>
+                                <TapGestureRecognizer Command="{Binding ChoosePhotoCommand}" />
+                            </Border.GestureRecognizers>
+                            <HorizontalStackLayout Spacing="8" VerticalOptions="Center">
+                                <Path Data="{StaticResource IconCamera}" Style="{StaticResource ButtonIcon}" WidthRequest="18" HeightRequest="18" />
+                                <Label Text="{Binding PhotoButtonText}" FontFamily="SansMedium" FontSize="13" VerticalOptions="Center"
+                                       TextColor="{toolkit:AppThemeResource TextPrimary}" />
+                            </HorizontalStackLayout>
                         </Border>
                     </Grid>
                 </Border>

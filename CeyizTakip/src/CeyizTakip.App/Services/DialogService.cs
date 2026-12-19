@@ -8,6 +8,9 @@ public interface IDialogService
     /// <summary>Tek satırlık metin ister. Vazgeçilirse null döner.</summary>
     Task<string?> PromptAsync(string title, string message, string accept, string cancel,
         string? initialValue = null, Keyboard? keyboard = null);
+
+    /// <summary>Alttan açılan seçenek listesi. Seçilen metni, vazgeçilirse null döner.</summary>
+    Task<string?> ChooseAsync(string title, string cancel, string? destruction, params string[] options);
 }
 
 public sealed class DialogService : IDialogService
@@ -21,4 +24,11 @@ public sealed class DialogService : IDialogService
         MainThread.InvokeOnMainThreadAsync(() =>
             Shell.Current.DisplayPromptAsync(title, message, accept, cancel,
                 initialValue: initialValue ?? string.Empty, keyboard: keyboard ?? Keyboard.Default));
+
+    public async Task<string?> ChooseAsync(string title, string cancel, string? destruction, params string[] options)
+    {
+        var choice = await MainThread.InvokeOnMainThreadAsync(() =>
+            Shell.Current.DisplayActionSheetAsync(title, cancel, destruction, options));
+        return choice is null || choice == cancel ? null : choice;
+    }
 }

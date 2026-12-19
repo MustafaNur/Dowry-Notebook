@@ -23,7 +23,7 @@ Evlenecek çiftlerin çeyizlerini birlikte takip edip bütçe oluşturabildiği 
 8. Ana sayfa: düğüne kalan gün, bütçe özeti, öne çıkan alınacaklar
 9. Çevrimdışı görüntüleme (yerel kopya), bağlantı gelince eşitleme
 
-**Yok (sonraki sürümler):** fotoğraf, mağaza/link takibi, bildirimler, ikiden fazla üye, aile üyeleri, Google/Apple ile giriş, dışa aktarma (PDF/Excel), çoklu dil.
+**Yok (sonraki sürümler):** mağaza/link takibi, bildirimler, ikiden fazla üye, aile üyeleri, Google/Apple ile giriş, dışa aktarma (PDF/Excel), çoklu dil.
 
 ## 3. Teknoloji
 
@@ -75,7 +75,7 @@ items         id, couple_id, category_id, name, quantity,
               estimated_price, actual_price,
               status ('to_buy' | 'ordered' | 'bought'), bought_at,
               priority ('high' | 'normal' | 'low'),
-              needed_by (date, boş olabilir), note,
+              needed_by (date, boş olabilir), note, photo_path (Storage yolu, boş olabilir),
               created_by, updated_by, created_at, updated_at, deleted_at
 ```
 
@@ -123,13 +123,14 @@ Bu fonksiyonların hepsinin birim testi olmalıdır.
 5. **Benim Çeyiz Yolculuğum** (üstüne açılır): ilerleme, kilometre taşı rozetleri, tamamlanan / devam eden kategoriler
 6. **Kategoriler** (üstüne açılır): kapak fotoğraflı kartlar, yüzde ve alınan / kalan; karta dokununca liste o kategoriye süzülür
 7. **Çeyiz Listem**: oda çipleri, "Alınacak / Alındı" sekmeleri, fotoğraflı düz liste; tek dokunuşla durum değiştirme
-8. **Ürün detayı**: ekle / düzenle / sil; durum üç seçenekli: Alınacak · Siparişte · Alındı
+8. **Ürün detayı**: ekle / düzenle / sil; ürün fotoğrafı (çek / galeriden seç / kaldır); durum üç seçenekli: Alınacak · Siparişte · Alındı
 9. **Bütçem**: toplam, alınan / siparişte / kalan çubuğu, kategori bazlı harcama (kategori bütçesi), son harcamalar
 10. **Profil**: çeyiz adı, düğün tarihi, bütçe, davet kodu, çıkış
 
 Alt menü (TabBar): Ana Sayfa · Çeyiz Listem · Bütçem · Profil (tasarım: Stitch "Contemporary Heirloom").
 Kategori fotoğrafları `Resources/Images/photo_*.webp` (kullanıcının verdiği tasarım görselleri); eşleşme `CategoryPhotos` (Core). Fotoğrafı olmayan kategoride simge gösterilir.
-MVP'ye kullanıcı isteğiyle eklenenler: "Siparişte" durumu (harcanana sayılır, tamamlanmaya sayılmaz), kategori bütçesi, kilometre taşları, son eklenenler / son harcamalar.
+Ürün fotoğrafı (kullanıcı ekler): özel Storage kovası `item-photos`, yol `<couple_id>/<item_id>/<rastgele>.jpg` (`ItemPhotoPath`, Core); erişim yalnızca çiftin klasörüne. `MediaPicker` ~1280 px / %80 JPEG küçültür (kova sınırı 1 MB). Fotoğraf önce cihaza (`AppData/photos`) kaydedilir, eşitlemede ürün satırından önce yüklenir; eşin telefonu eksikleri indirir. Değiştirilen / kaldırılan fotoğraf Storage'dan silinir. Satırlarda öncelik: ürün fotoğrafı → kategori fotoğrafı → simge.
+MVP'ye kullanıcı isteğiyle eklenenler: "Siparişte" durumu (harcanana sayılır, tamamlanmaya sayılmaz), kategori bütçesi, kilometre taşları, son eklenenler / son harcamalar, ürün fotoğrafı.
 
 ## 10. Kod kuralları
 

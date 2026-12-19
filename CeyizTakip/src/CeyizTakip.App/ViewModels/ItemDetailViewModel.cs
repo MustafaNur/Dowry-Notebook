@@ -26,9 +26,16 @@ public sealed record PriorityOption(ItemPriority Value, string Title)
 public sealed partial class ItemDetailViewModel(
     IItemService items,
     INavigationService navigation,
-    IDialogService dialogs) : BaseViewModel, IQueryAttributable
+    IDialogService dialogs,
+    IPhotoService photos) : BaseViewModel, IQueryAttributable
 {
     private Item? _original;
+
+    /// <summary>Yeni ürünün id'si: fotoğraf yolu kaydetmeden önce gerektiği için burada üretilir.</summary>
+    private Guid _newItemId = Guid.NewGuid();
+
+    /// <summary>Bu ekranda seçilip henüz kaydedilmemiş fotoğraf (değiştirilirse cihazdan silinir).</summary>
+    private string? _unsavedPhoto;
 
     public IReadOnlyList<PriorityOption> Priorities { get; } =
     [
@@ -83,8 +90,16 @@ public sealed partial class ItemDetailViewModel(
     [NotifyPropertyChangedFor(nameof(ShowBoughtBadge))]
     public partial string? BoughtText { get; set; }
 
-    /// <summary>Üstteki görsel: seçili kategorinin fotoğrafı, yoksa simgesi.</summary>
-    public string? HeroPhoto => SelectedCategory?.Photo;
+    /// <summary>Ürünün fotoğrafı (Storage yolu). Boşsa üstte kategori görseli gösterilir.</summary>
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(HeroPhoto), nameof(HasHeroPhoto), nameof(HasNoHeroPhoto), nameof(HasUserPhoto), nameof(PhotoButtonText))]
+    public partial string? PhotoPath { get; set; }
+
+    public bool HasUserPhoto => PhotoPath is not null;
+    public string PhotoButtonText => HasUserPhoto ? Strings.PhotoChange : Strings.PhotoAdd;
+
+    /// <summary>Üstteki görsel: ürünün fotoğrafı, yoksa seçili kategorinin fotoğrafı, o da yoksa simgesi.</summary>
+    public string? HeroPhoto => PhotoStore.CachedFile(PhotoPath) ?? SelectedCategory?.Photo;
     public bool HasHeroPhoto => HeroPhoto is not null;
     public bool HasNoHeroPhoto => HeroPhoto is null;
     public string HeroIcon => SelectedCategory?.Icon ?? "📦";
@@ -95,6 +110,39 @@ public sealed partial class ItemDetailViewModel(
         OnPropertyChanged(nameof(HasHeroPhoto));
         OnPropertyChanged(nameof(HasNoHeroPhoto));
         OnPropertyChanged(nameof(HeroIcon));
+    }
+
+    [RelayCommand]
+    private Task ChoosePhotoAsync() => RunAsync(async () =>
+    {
+        var choice = await dialogs.ChooseAsync(Strings.PhotoPickTitle, Strings.Cancel,
+            HasUserPhoto ? Strings.PhotoRemove : null,
+            Strings.PhotoFromCamera, Strings.PhotoFromGallery);
+        if (choice is null)
+            return;
+
+        if (choice == Strings.PhotoRemove)
+        {
+            ReplaceUnsavedPhoto(null);
+            PhotoPath = null;
+            return;
+        }
+
+        var source = choice == Strings.PhotoFromCamera ? PhotoSource.Camera : PhotoSource.Gallery;
+        var path = await photos.TakeAsync(source, _original?.Id ?? _newItemId);
+        if (path is null)
+            return;   // vazgeçildi
+
+        ReplaceUnsavedPhoto(path);
+        PhotoPath = path;
+    });
+
+    /// <summary>Kaydedilmemiş önceki seçimi cihazdan siler (kayıtlı fotoğrafa dokunmaz; onu kaydetme işi halleder).</summary>
+    private void ReplaceUnsavedPhoto(string? next)
+    {
+        if (_unsavedPhoto is { } old && old != next && File.Exists(PhotoStore.LocalFile(old)))
+            File.Delete(PhotoStore.LocalFile(old));
+        _unsavedPhoto = next;
     }
 
     [RelayCommand]
@@ -149,6 +197,8 @@ public sealed partial class ItemDetailViewModel(
 
         if (id is null)
         {
+            _newItemId = Guid.NewGuid();
+            PhotoPath = null;
             IsNew = true;
             PageTitle = Strings.NewItemTitle;
             SelectedPriority = Priorities[1];
@@ -173,6 +223,7 @@ public sealed partial class ItemDetailViewModel(
         if (_original.NeededBy is { } date)
             NeededBy = date.ToDateTime(TimeOnly.MinValue);
         Note = _original.Note ?? string.Empty;
+        PhotoPath = _original.PhotoPath;
     });
 
     [RelayCommand]
@@ -191,7 +242,7 @@ public sealed partial class ItemDetailViewModel(
             throw new AppException(Strings.PriceInvalid);
 
         // Düzenlemede eski nesne kopyalanır; böylece oluşturma bilgileri korunur.
-        var item = _original ?? new Item();
+        var item = _original ?? new Item { Id = _newItemId };
         item.Name = name;
         item.CategoryId = SelectedCategory?.Id;
         item.Quantity = quantity;
@@ -202,8 +253,10 @@ public sealed partial class ItemDetailViewModel(
         item.Priority = SelectedPriority?.Value ?? ItemPriority.Normal;
         item.NeededBy = HasNeededBy && NeededBy is { } d ? DateOnly.FromDateTime(d) : null;
         item.Note = string.IsNullOrWhiteSpace(Note) ? null : Note.Trim();
+        item.PhotoPath = PhotoPath;
 
         await items.SaveItemAsync(item);
+        _unsavedPhoto = null;   // artık kayıtlı
         await navigation.GoBackAsync();
     });
 

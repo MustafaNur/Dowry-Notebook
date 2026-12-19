@@ -19,5 +19,9 @@
     </array>
     <key>XSAppIconAssets</key>
     <string>Assets.xcassets/appicon.appiconset</string>
+    <key>NSCameraUsageDescription</key>
+    <string>Çeyiz ürünlerinize fotoğraf eklemek için kamera kullanılır.</string>
+    <key>NSPhotoLibraryUsageDescription</key>
+    <string>Çeyiz ürünlerinize galeriden fotoğraf eklemek için kullanılır.</string>
 </dict>
 </plist>

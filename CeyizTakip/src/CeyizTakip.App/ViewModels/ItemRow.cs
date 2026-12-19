@@ -1,5 +1,6 @@
 using System.Globalization;
 using CeyizTakip.App.Resources.Strings;
+using CeyizTakip.App.Services;
 using CeyizTakip.Core.Budget;
 using CeyizTakip.Core.Models;
 
@@ -7,7 +8,7 @@ namespace CeyizTakip.App.ViewModels;
 
 /// <summary>
 /// Bir ürünün gösterime hazır hâli: liste satırı, ana sayfadaki "Öncelikli Eksikler" ve "Son Eklenenler",
-/// bütçedeki "Son Harcamalar". Fotoğraf olarak kategorinin tasarım fotoğrafı kullanılır (yoksa simge).
+/// bütçedeki "Son Harcamalar". Fotoğraf: ürünün kendi fotoğrafı (cihazdaysa), yoksa kategorinin tasarım fotoğrafı, o da yoksa simge.
 /// </summary>
 public sealed class ItemRow
 {
@@ -22,7 +23,7 @@ public sealed class ItemRow
         IsUrgent = isUrgent;
 
         CategoryName = category?.Name ?? Strings.Uncategorized;
-        Photo = CategoryPhotos.For(category?.Name);
+        Photo = PhotoStore.CachedFile(item.PhotoPath) ?? CategoryPhotos.For(category?.Name);
         Icon = category?.Icon ?? "📦";
 
         // Alındıysa ödenen (yoksa tahmini), değilse tahmini toplam fiyat
@@ -53,7 +54,7 @@ public sealed class ItemRow
 
     public string CategoryName { get; }
 
-    /// <summary>Kategori fotoğrafı (photo_*.webp) ya da null.</summary>
+    /// <summary>Ürün fotoğrafının cihazdaki dosyası, kategori fotoğrafı (photo_*.webp) ya da null.</summary>
     public string? Photo { get; }
     public bool HasPhoto => Photo is not null;
     public bool HasNoPhoto => Photo is null;

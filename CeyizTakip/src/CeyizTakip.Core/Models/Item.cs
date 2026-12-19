@@ -21,6 +21,8 @@ public class Item
     public string? Note { get; set; }
     /// <summary>Alındı olarak işaretlendiği an (UTC). Alındı değilse boş.</summary>
     public DateTimeOffset? BoughtAt { get; set; }
+    /// <summary>Kullanıcının eklediği fotoğrafın Storage yolu (bkz. <see cref="ItemPhotoPath"/>). Boşsa fotoğraf yok.</summary>
+    public string? PhotoPath { get; set; }
 
     /// <summary>
     /// Durumu değiştirir ve alınma zamanını buna göre ayarlar:

@@ -52,6 +52,7 @@ public sealed class AuthService(
         // Önce yerel kopya silinir: sonra bu telefonda başka biri giriş yaparsa eski listeyi görmesin.
         // (Gönderilmemiş değişiklikler de silinir; çıkış bunu kabul etmek demektir.)
         await local.ClearAsync();
+        PhotoStore.Clear();
         await client.Auth.SignOut();
     }
 }

@@ -25,7 +25,7 @@ public sealed class LocalDatabase
                 var path = Path.Combine(FileSystem.AppDataDirectory, FileName);
                 var connection = new SQLiteAsyncConnection(path,
                     SQLiteOpenFlags.ReadWrite | SQLiteOpenFlags.Create | SQLiteOpenFlags.SharedCache);
-                await connection.CreateTablesAsync<LocalCouple, LocalCategory, LocalItem, SyncState>();
+                await connection.CreateTablesAsync<LocalCouple, LocalCategory, LocalItem, SyncState, LocalPhotoDelete>();
                 _connection = connection;
             }
             return _connection;
@@ -46,6 +46,7 @@ public sealed class LocalDatabase
             tran.DeleteAll<LocalCategory>();
             tran.DeleteAll<LocalCouple>();
             tran.DeleteAll<SyncState>();
+            tran.DeleteAll<LocalPhotoDelete>();
         });
     }
 }

@@ -66,7 +66,7 @@ public static class Mappers
     {
         Id = r.Id, CoupleId = r.CoupleId, CategoryId = r.CategoryId, Name = r.Name, Quantity = r.Quantity,
         EstimatedPriceKurus = Money.ToKurus(r.EstimatedPrice), ActualPriceKurus = Money.ToKurus(r.ActualPrice),
-        Status = r.Status, Priority = r.Priority, NeededBy = ToDateText(ParseDate(r.NeededBy)), Note = r.Note, BoughtAt = r.BoughtAt,
+        Status = r.Status, Priority = r.Priority, NeededBy = ToDateText(ParseDate(r.NeededBy)), Note = r.Note, BoughtAt = r.BoughtAt, PhotoPath = r.PhotoPath,
         CreatedBy = r.CreatedBy, UpdatedBy = r.UpdatedBy, CreatedAt = r.CreatedAt, UpdatedAt = r.UpdatedAt,
         DeletedAt = r.DeletedAt
     };
@@ -75,7 +75,7 @@ public static class Mappers
     {
         Id = i.Id, CoupleId = i.CoupleId, CategoryId = i.CategoryId, Name = i.Name, Quantity = i.Quantity,
         EstimatedPriceKurus = Money.ToKurus(i.EstimatedPrice), ActualPriceKurus = Money.ToKurus(i.ActualPrice),
-        Status = i.Status.ToDb(), Priority = i.Priority.ToDb(), NeededBy = ToDateText(i.NeededBy), Note = i.Note, BoughtAt = i.BoughtAt,
+        Status = i.Status.ToDb(), Priority = i.Priority.ToDb(), NeededBy = ToDateText(i.NeededBy), Note = i.Note, BoughtAt = i.BoughtAt, PhotoPath = i.PhotoPath,
         CreatedBy = i.CreatedBy, UpdatedBy = i.UpdatedBy, CreatedAt = i.CreatedAt, UpdatedAt = i.UpdatedAt,
         DeletedAt = i.DeletedAt
     };
@@ -84,7 +84,7 @@ public static class Mappers
     {
         Id = i.Id, CoupleId = i.CoupleId, CategoryId = i.CategoryId, Name = i.Name, Quantity = i.Quantity,
         EstimatedPrice = Money.FromKurus(i.EstimatedPriceKurus), ActualPrice = Money.FromKurus(i.ActualPriceKurus),
-        Status = i.Status, Priority = i.Priority, NeededBy = i.NeededBy, Note = i.Note, BoughtAt = i.BoughtAt, DeletedAt = i.DeletedAt
+        Status = i.Status, Priority = i.Priority, NeededBy = i.NeededBy, Note = i.Note, BoughtAt = i.BoughtAt, PhotoPath = i.PhotoPath, DeletedAt = i.DeletedAt
     };
 
     public static Item ToModel(LocalItem i) => new()
@@ -92,7 +92,7 @@ public static class Mappers
         Id = i.Id, CoupleId = i.CoupleId, CategoryId = i.CategoryId, Name = i.Name, Quantity = i.Quantity,
         EstimatedPrice = Money.FromKurus(i.EstimatedPriceKurus), ActualPrice = Money.FromKurus(i.ActualPriceKurus),
         Status = DbValues.ParseStatus(i.Status), Priority = DbValues.ParsePriority(i.Priority),
-        NeededBy = ParseDate(i.NeededBy), Note = i.Note, BoughtAt = i.BoughtAt, CreatedBy = i.CreatedBy, UpdatedBy = i.UpdatedBy,
+        NeededBy = ParseDate(i.NeededBy), Note = i.Note, BoughtAt = i.BoughtAt, PhotoPath = i.PhotoPath, CreatedBy = i.CreatedBy, UpdatedBy = i.UpdatedBy,
         CreatedAt = i.CreatedAt, UpdatedAt = i.UpdatedAt, DeletedAt = i.DeletedAt
     };
 }

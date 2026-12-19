@@ -190,6 +190,17 @@ public static class Strings
     public const string PriceInvalid = "Fiyatı rakamla yazın (ör. 1.250 veya 1.250,50).";
     public const string ItemNotFound = "Ürün bulunamadı; silinmiş olabilir.";
 
+    // Ürün fotoğrafı
+    public const string PhotoAdd = "Fotoğraf ekle";
+    public const string PhotoChange = "Fotoğrafı değiştir";
+    public const string PhotoPickTitle = "Ürün fotoğrafı";
+    public const string PhotoFromCamera = "Fotoğraf çek";
+    public const string PhotoFromGallery = "Galeriden seç";
+    public const string PhotoRemove = "Fotoğrafı kaldır";
+    public const string PhotoCameraUnavailable = "Bu cihazda kamera kullanılamıyor. Galeriden seçmeyi deneyin.";
+    public const string PhotoPermissionDenied = "Fotoğraf için izin verilmedi. Telefon ayarlarından uygulamaya kamera izni verebilirsiniz.";
+    public const string PhotoTooLarge = "Fotoğraf çok büyük. Başka bir fotoğraf seçin.";
+
     // Ayarlar
     public const string InviteCodeLabel = "Davet kodu";
     public const string InviteCodeHint = "Eşiniz bu kodla çeyize katılabilir.";

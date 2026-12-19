@@ -21,7 +21,8 @@ public sealed class ItemService(
     Supabase.Client client,
     LocalDatabase local,
     ICoupleService couples,
-    IAuthService auth) : IItemService
+    IAuthService auth,
+    IPhotoService photos) : IItemService
 {
     private const string ItemsStampKey = "items.pulled_until";
     private const string CategoriesStampKey = "categories.pulled_until";
@@ -93,6 +94,19 @@ public sealed class ItemService(
         var row = Mappers.ToLocal(item);
         row.IsDirty = true;
         row.LocalVersion = (existing?.LocalVersion ?? 0) + 1;
+
+        // Fotoğraf: yeni yol "yüklenecek" işaretlenir; eski fotoğraf silinmek üzere sıraya girer.
+        if (existing?.PhotoPath != row.PhotoPath)
+        {
+            row.PhotoUploadPending = row.PhotoPath is not null;
+            if (existing?.PhotoPath is { } oldPath)
+                await QueuePhotoDeleteAsync(oldPath);
+        }
+        else
+        {
+            row.PhotoUploadPending = existing?.PhotoUploadPending ?? false;
+        }
+
         await db.InsertOrReplaceAsync(row);
 
         OnChanged();
@@ -101,8 +115,40 @@ public sealed class ItemService(
 
     public async Task DeleteItemAsync(Guid id)
     {
-        if (await UpdateLocalItemAsync(id, row => row.DeletedAt = DateTimeOffset.UtcNow))
+        string? photoPath = null;
+        var changed = await UpdateLocalItemAsync(id, row =>
+        {
+            row.DeletedAt = DateTimeOffset.UtcNow;
+            photoPath = row.PhotoPath;
+            row.PhotoPath = null;
+            row.PhotoUploadPending = false;
+        });
+        if (photoPath is not null)
+            await QueuePhotoDeleteAsync(photoPath);
+        if (changed)
             SyncInBackground();
+    }
+
+    /// <summary>Fotoğrafı cihazdan hemen, Storage'dan bir sonraki eşitlemede siler.</summary>
+    private async Task QueuePhotoDeleteAsync(string path)
+    {
+        var db = await local.GetAsync();
+        await db.InsertOrReplaceAsync(new LocalPhotoDelete { Path = path });
+        DeleteLocalPhoto(path);
+    }
+
+    private static void DeleteLocalPhoto(string path)
+    {
+        try
+        {
+            var file = PhotoStore.LocalFile(path);
+            if (File.Exists(file))
+                File.Delete(file);
+        }
+        catch (IOException)
+        {
+            // Dosya o an açıksa kalır; zararsız.
+        }
     }
 
     public async Task ToggleStatusAsync(Guid id)
@@ -168,6 +214,7 @@ public sealed class ItemService(
             // Çiftin kendisini de tazele (düğün tarihi / bütçe eşi tarafından değişmiş olabilir).
             await couples.GetMyCoupleAsync();
             var pulled = await PullCategoriesAsync(couple.Id) | await PullItemsAsync(couple.Id);
+            pulled |= await DownloadMissingPhotosAsync(couple.Id);
             if (pulled)
                 OnChanged();
         }
@@ -204,6 +251,17 @@ public sealed class ItemService(
         }
 
         var items = await db.Table<LocalItem>().Where(i => i.IsDirty).ToListAsync();
+
+        // Önce fotoğraflar: photo_path sunucuya, dosya Storage'da olmadan gitmesin
+        // (yoksa eşin telefonu olmayan bir dosyayı indirmeye çalışır). Yükleme hata verirse
+        // eşitleme durur; satır "bekliyor" kalır ve sonra yeniden denenir.
+        foreach (var i in items.Where(i => i.PhotoUploadPending))
+        {
+            if (i.PhotoPath is { } path && i.DeletedAt is null)
+                await photos.UploadAsync(path);
+            await db.ExecuteAsync("UPDATE items SET PhotoUploadPending = 0 WHERE Id = ? AND PhotoPath IS ?", i.Id, i.PhotoPath);
+        }
+
         if (items.Count > 0)
         {
             await client.From<ItemRecord>().Upsert(items.Select(Mappers.ToRecord).ToList());
@@ -211,6 +269,36 @@ public sealed class ItemService(
             foreach (var i in items)
                 await db.ExecuteAsync("UPDATE items SET IsDirty = 0 WHERE Id = ? AND LocalVersion = ?", i.Id, i.LocalVersion);
         }
+
+        // Eski fotoğraflar: satırlar gönderildikten sonra (eşin telefonu artık yeni yolu görür).
+        var deletes = await db.Table<LocalPhotoDelete>().ToListAsync();
+        if (deletes.Count > 0)
+        {
+            try
+            {
+                await photos.DeleteRemoteAsync(deletes.Select(d => d.Path).ToList());
+                foreach (var d in deletes)
+                    await db.DeleteAsync<LocalPhotoDelete>(d.Path);
+            }
+            catch (Exception ex)
+            {
+                // Silinemedi: kota için önemli ama acil değil, sonra yeniden denenir.
+                System.Diagnostics.Debug.WriteLine($"Eski fotoğraflar silinemedi: {ex.Message}");
+            }
+        }
+    }
+
+    /// <summary>Çiftin ürünlerinde olup cihazda bulunmayan fotoğrafları indirir.</summary>
+    private async Task<bool> DownloadMissingPhotosAsync(Guid coupleId)
+    {
+        var db = await local.GetAsync();
+        var paths = (await db.Table<LocalItem>()
+                .Where(i => i.CoupleId == coupleId && i.DeletedAt == null && i.PhotoPath != null)
+                .ToListAsync())
+            .Select(i => i.PhotoPath!)
+            .Where(p => ItemPhotoPath.IsValidFor(p, coupleId) && PhotoStore.CachedFile(p) is null)
+            .ToList();
+        return paths.Count > 0 && await photos.DownloadMissingAsync(paths);
     }
 
     private async Task<bool> PullCategoriesAsync(Guid coupleId)
@@ -259,6 +347,9 @@ public sealed class ItemService(
             var existing = await db.FindAsync<LocalItem>(record.Id);
             if (existing is { IsDirty: true } || existing?.UpdatedAt == record.UpdatedAt)
                 continue;
+
+            if (existing?.PhotoPath is { } oldPath && oldPath != record.PhotoPath)
+                DeleteLocalPhoto(oldPath);   // eş fotoğrafı değiştirdi / kaldırdı
 
             var row = Mappers.ToLocal(record);
             row.LocalVersion = existing?.LocalVersion ?? 0;

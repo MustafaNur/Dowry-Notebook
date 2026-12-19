@@ -82,6 +82,7 @@ public static class MauiProgram
         services.AddSingleton<IAuthService, AuthService>();
         services.AddSingleton<ICoupleService, CoupleService>();
         services.AddSingleton<IItemService, ItemService>();
+        services.AddSingleton<IPhotoService, PhotoService>();
         services.AddSingleton<IRealtimeService, RealtimeService>();
         services.AddSingleton<IDialogService, DialogService>();
         services.AddSingleton<INavigationService, NavigationService>();

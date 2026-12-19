@@ -45,6 +45,10 @@ public sealed class ItemRecord : BaseModel
     [Column("bought_at")]
     public DateTimeOffset? BoughtAt { get; set; }
 
+    /// <summary>Storage'daki fotoğraf yolu ("item-photos" kovası) ya da null.</summary>
+    [Column("photo_path")]
+    public string? PhotoPath { get; set; }
+
     // Aşağıdakileri sunucu doldurur (varsayılan değer + trigger); gönderilmez.
     // created_by gönderilmediği için eşin eklediği ürünü güncellerken de
     // "created_by = auth.uid()" ekleme kuralına takılmayız.

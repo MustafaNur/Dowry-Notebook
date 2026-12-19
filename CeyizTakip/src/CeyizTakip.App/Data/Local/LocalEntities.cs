@@ -53,6 +53,9 @@ public sealed class LocalItem
     public string? NeededBy { get; set; }
     public string? Note { get; set; }
     public DateTimeOffset? BoughtAt { get; set; }
+    public string? PhotoPath { get; set; }
+    /// <summary>Fotoğraf cihazda var ama henüz Storage'a yüklenmedi (yüklenmeden satır gönderilmez).</summary>
+    public bool PhotoUploadPending { get; set; }
     public Guid CreatedBy { get; set; }
     public Guid? UpdatedBy { get; set; }
     public DateTimeOffset CreatedAt { get; set; }
@@ -61,6 +64,13 @@ public sealed class LocalItem
 
     [Indexed] public bool IsDirty { get; set; }
     public long LocalVersion { get; set; }
+}
+
+/// <summary>Storage'dan silinmeyi bekleyen eski fotoğraf (değiştirilen / kaldırılan / ürünü silinen).</summary>
+[Table("photo_deletes")]
+public sealed class LocalPhotoDelete
+{
+    [PrimaryKey] public string Path { get; set; } = string.Empty;
 }
 
 /// <summary>Eşitleme durumu (ör. en son çekilen updated_at).</summary>
