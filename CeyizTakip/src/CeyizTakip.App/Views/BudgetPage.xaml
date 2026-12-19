@@ -76,7 +76,7 @@
                                     <Label.Triggers>
                                         <!-- Bütçe aşıldıysa kalan eksiye düşer: kırmızı -->
                                         <DataTrigger TargetType="Label" Binding="{Binding IsRemainingNegative}" Value="True">
-                                            <Setter Property="TextColor" Value="{toolkit:AppThemeResource Danger}" />
+                                            <Setter Property="TextColor" Value="{DynamicResource ThemeDanger}" />
                                         </DataTrigger>
                                     </Label.Triggers>
                                 </Label>

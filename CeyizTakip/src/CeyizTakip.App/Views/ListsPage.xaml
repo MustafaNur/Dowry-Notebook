@@ -38,7 +38,7 @@
                     <Button Text="{Binding ToBuyTabText}" Command="{Binding SelectToBuyCommand}" Style="{StaticResource UnderlineTab}">
                         <Button.Triggers>
                             <DataTrigger TargetType="Button" Binding="{Binding ShowToBuy}" Value="True">
-                                <Setter Property="TextColor" Value="{toolkit:AppThemeResource Primary}" />
+                                <Setter Property="TextColor" Value="{DynamicResource ThemePrimary}" />
                             </DataTrigger>
                         </Button.Triggers>
                     </Button>
@@ -48,7 +48,7 @@
                     <Button Text="{Binding BoughtTabText}" Command="{Binding SelectBoughtCommand}" Style="{StaticResource UnderlineTab}">
                         <Button.Triggers>
                             <DataTrigger TargetType="Button" Binding="{Binding ShowBought}" Value="True">
-                                <Setter Property="TextColor" Value="{toolkit:AppThemeResource Primary}" />
+                                <Setter Property="TextColor" Value="{DynamicResource ThemePrimary}" />
                             </DataTrigger>
                         </Button.Triggers>
                     </Button>
@@ -113,8 +113,8 @@
                                             CommandParameter="{Binding .}">
                                         <Button.Triggers>
                                             <DataTrigger TargetType="Button" Binding="{Binding IsBought}" Value="True">
-                                                <Setter Property="BackgroundColor" Value="{toolkit:AppThemeResource Sage}" />
-                                                <Setter Property="BorderColor" Value="{toolkit:AppThemeResource Sage}" />
+                                                <Setter Property="BackgroundColor" Value="{DynamicResource ThemeSage}" />
+                                                <Setter Property="BorderColor" Value="{DynamicResource ThemeSage}" />
                                             </DataTrigger>
                                         </Button.Triggers>
                                     </Button>
@@ -136,7 +136,7 @@
                                        TextColor="{toolkit:AppThemeResource Primary}" VerticalOptions="Center">
                                     <Label.Triggers>
                                         <DataTrigger TargetType="Label" Binding="{Binding IsBought}" Value="True">
-                                            <Setter Property="TextColor" Value="{toolkit:AppThemeResource TextSecondary}" />
+                                            <Setter Property="TextColor" Value="{DynamicResource ThemeTextSecondary}" />
                                         </DataTrigger>
                                     </Label.Triggers>
                                 </Label>

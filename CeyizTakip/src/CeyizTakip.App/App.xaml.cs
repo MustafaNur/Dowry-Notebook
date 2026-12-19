@@ -1,3 +1,4 @@
+using CeyizTakip.App.Resources.Styles;
 using CeyizTakip.App.Services;
 
 namespace CeyizTakip.App;
@@ -10,6 +11,7 @@ public partial class App : Application
     public App(AppShell shell, IRealtimeService realtime)
     {
         InitializeComponent();
+        ThemeColors.Register(this);   // tetikleyicilerdeki {DynamicResource ThemeX} renkleri
         _shell = shell;
         _realtime = realtime;
     }

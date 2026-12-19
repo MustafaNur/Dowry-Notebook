@@ -8,6 +8,8 @@
     Tasarımda yalnızca açık tema var; koyu tema tonları aynı paletten türetildi.
     Her renk açık (Light) ve koyu (Dark) tonuyla tanımlıdır; telefon koyu moddaysa koyu ton kullanılır.
     Sayfalarda sabit renk yazılmaz: {toolkit:AppThemeResource AnahtarAdı} ya da hazır stiller kullanılır.
+    İSTİSNA: DataTrigger / VisualState içindeki Setter'larda {DynamicResource ThemeAnahtarAdı} yazılır
+    (ör. ThemePrimary); AppThemeResource orada tema değişince güncellenmez. Bkz. ThemeColors.cs.
 -->
 <ResourceDictionary xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
                     xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"

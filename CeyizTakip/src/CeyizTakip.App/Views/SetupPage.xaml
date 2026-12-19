@@ -90,9 +90,9 @@
                                             CommandParameter="{Binding .}">
                                         <Button.Triggers>
                                             <DataTrigger TargetType="Button" Binding="{Binding IsCurrent}" Value="True">
-                                                <Setter Property="BackgroundColor" Value="{toolkit:AppThemeResource Primary}" />
-                                                <Setter Property="TextColor" Value="{toolkit:AppThemeResource OnPrimary}" />
-                                                <Setter Property="BorderColor" Value="{toolkit:AppThemeResource Primary}" />
+                                                <Setter Property="BackgroundColor" Value="{DynamicResource ThemePrimary}" />
+                                                <Setter Property="TextColor" Value="{DynamicResource ThemeOnPrimary}" />
+                                                <Setter Property="BorderColor" Value="{DynamicResource ThemePrimary}" />
                                             </DataTrigger>
                                         </Button.Triggers>
                                     </Button>
@@ -126,8 +126,8 @@
                                     BackgroundColor="{toolkit:AppThemeResource Clear}" VerticalOptions="Center">
                                 <Border.Triggers>
                                     <DataTrigger TargetType="Border" Binding="{Binding IsSelected}" Value="True">
-                                        <Setter Property="BackgroundColor" Value="{toolkit:AppThemeResource Primary}" />
-                                        <Setter Property="Stroke" Value="{toolkit:AppThemeResource Primary}" />
+                                        <Setter Property="BackgroundColor" Value="{DynamicResource ThemePrimary}" />
+                                        <Setter Property="Stroke" Value="{DynamicResource ThemePrimary}" />
                                     </DataTrigger>
                                 </Border.Triggers>
                                 <Path Data="{StaticResource IconCheck}" Style="{StaticResource Icon}"
@@ -139,7 +139,7 @@
                                    TextColor="{toolkit:AppThemeResource TextSecondary}">
                                 <Label.Triggers>
                                     <DataTrigger TargetType="Label" Binding="{Binding IsSelected}" Value="True">
-                                        <Setter Property="TextColor" Value="{toolkit:AppThemeResource TextPrimary}" />
+                                        <Setter Property="TextColor" Value="{DynamicResource ThemeTextPrimary}" />
                                         <Setter Property="FontFamily" Value="SansSemiBold" />
                                     </DataTrigger>
                                 </Label.Triggers>

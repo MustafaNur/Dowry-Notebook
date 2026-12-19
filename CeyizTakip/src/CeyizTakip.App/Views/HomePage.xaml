@@ -175,7 +175,7 @@
                                                 <Ellipse Fill="{toolkit:AppThemeResource Accent}" WidthRequest="8" HeightRequest="8" VerticalOptions="Center">
                                                     <Ellipse.Triggers>
                                                         <DataTrigger TargetType="Ellipse" Binding="{Binding IsUrgent}" Value="True">
-                                                            <Setter Property="Fill" Value="{toolkit:AppThemeResource Danger}" />
+                                                            <Setter Property="Fill" Value="{DynamicResource ThemeDanger}" />
                                                         </DataTrigger>
                                                     </Ellipse.Triggers>
                                                 </Ellipse>

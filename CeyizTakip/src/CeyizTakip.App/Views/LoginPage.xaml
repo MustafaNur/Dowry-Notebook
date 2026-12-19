@@ -75,7 +75,7 @@
                             Style="{StaticResource UnderlineTab}">
                         <Button.Triggers>
                             <DataTrigger TargetType="Button" Binding="{Binding IsLoginMode}" Value="True">
-                                <Setter Property="TextColor" Value="{toolkit:AppThemeResource Primary}" />
+                                <Setter Property="TextColor" Value="{DynamicResource ThemePrimary}" />
                             </DataTrigger>
                         </Button.Triggers>
                     </Button>
@@ -86,7 +86,7 @@
                             Style="{StaticResource UnderlineTab}">
                         <Button.Triggers>
                             <DataTrigger TargetType="Button" Binding="{Binding IsRegisterMode}" Value="True">
-                                <Setter Property="TextColor" Value="{toolkit:AppThemeResource Primary}" />
+                                <Setter Property="TextColor" Value="{DynamicResource ThemePrimary}" />
                             </DataTrigger>
                         </Button.Triggers>
                     </Button>

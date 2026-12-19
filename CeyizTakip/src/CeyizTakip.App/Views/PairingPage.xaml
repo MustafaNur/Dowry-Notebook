@@ -82,7 +82,7 @@
                                             Stroke="{toolkit:AppThemeResource Border}">
                                         <Border.Triggers>
                                             <DataTrigger TargetType="Border" Binding="{Binding IsFilled}" Value="True">
-                                                <Setter Property="Stroke" Value="{toolkit:AppThemeResource Primary}" />
+                                                <Setter Property="Stroke" Value="{DynamicResource ThemePrimary}" />
                                             </DataTrigger>
                                         </Border.Triggers>
                                         <Label Text="{Binding Text}" FontFamily="Mono" FontSize="22"
